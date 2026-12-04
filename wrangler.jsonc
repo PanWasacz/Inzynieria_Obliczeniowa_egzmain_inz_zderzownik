@@ -1,0 +1,11 @@
+// Konfiguracja Cloudflare Workers: strona to wyłącznie pliki statyczne (bez kodu serwera).
+// Nazwa musi się zgadzać z nazwą Workera w panelu Cloudflare.
+{
+  "name": "inzynieria-obliczeniowa-egzmain-inz-zderzownik",
+  "compatibility_date": "2026-11-01",
+  // przed wysyłką kopiujemy do dist/ tylko pliki strony — reszta repo (Python, .git) nie trafia na serwer
+  "build": {
+    "command": "node -e \"const f=require('fs');f.rmSync('dist',{recursive:true,force:true});for(const p of ['index.html','strona','data'])f.cpSync(p,'dist/'+p,{recursive:true})\""
+  },
+  "assets": { "directory": "./dist" }
+}

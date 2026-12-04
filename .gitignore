@@ -18,3 +18,5 @@ Thumbs.db
 
 # Lokalne ustawienia Claude Code
 .claude/
+.wrangler/
+dist/

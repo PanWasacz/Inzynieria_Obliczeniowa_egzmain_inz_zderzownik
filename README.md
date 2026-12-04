@@ -175,13 +175,13 @@ Powodzenia na egzaminie! 🎓
    git push -u origin main
    ```
 
-2. Cloudflare → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**,
-   wybierz repozytorium i ustaw:
-   - Framework preset: **None**
-   - Build command: *(puste)*
-   - Build output directory: **`/`**
+2. Cloudflare → **Workers & Pages** → **Create** → **Import a repository**,
+   wybierz repozytorium. Ustawienia zostaw domyślne (Deploy command:
+   `npx wrangler deploy`). Resztę robi `wrangler.jsonc`: kopiuje do `dist/`
+   tylko `index.html`, `strona/` i `data/` i wysyła wyłącznie ten folder.
+   Nazwa Workera w panelu musi się zgadzać z `name` w `wrangler.jsonc`.
 
-3. Każdy `git push` na `main` sam aktualizuje stronę (`<nazwa>.pages.dev`).
+3. Każdy `git push` na `main` sam aktualizuje stronę (`<nazwa>.<konto>.workers.dev`).
 
 Nie używaj „Direct Upload” (przeciągnięcia folderu): wtedy na serwer trafiłby
 też Twój `zderzenia.db` i `.venv`. Przez Gita idzie tylko to, czego nie
