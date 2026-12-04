@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ skrot }} — Zderzeniownik{% endblock %}
+{% block content %}
+
+<div class="mb-3">
+  <a href="{{ url_for('skroty') }}" style="color:var(--tn-muted);font-size:.88rem;">
+    ← Słownik skrótów
+  </a>
+</div>
+
+<div class="tn-card p-4">
+
+  <!-- Nagłówek -->
+  <div class="d-flex align-items-start gap-3 mb-4">
+    <div style="font-size:2.2rem;font-weight:800;color:var(--tn-accent);line-height:1;">{{ skrot }}</div>
+    <div>
+      <div style="font-size:1.15rem;font-weight:600;color:var(--tn-text);">{{ info.ang }}</div>
+      <div style="color:var(--tn-muted);">{{ info.pol }}</div>
+    </div>
+  </div>
+
+  <!-- Opis -->
+  <h6 style="color:var(--tn-muted);font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;">Opis</h6>
+  <p style="line-height:1.75;color:var(--tn-text);margin-bottom:1.5rem;">{{ info.opis }}</p>
+
+  <!-- Przykład -->
+  <h6 style="color:var(--tn-muted);font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;">Przykład użycia</h6>
+  <pre style="margin-bottom:1.5rem;">{{ info.przyklad }}</pre>
+
+  <!-- Uwaga -->
+  {% if info.uwaga %}
+  <h6 style="color:var(--tn-muted);font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;">Uwaga / kontekst</h6>
+  <p style="color:var(--tn-muted);font-size:.92rem;line-height:1.65;">{{ info.uwaga }}</p>
+  {% endif %}
+
+</div>
+
+{% endblock %}

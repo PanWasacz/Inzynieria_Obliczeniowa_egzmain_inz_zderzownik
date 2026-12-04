@@ -1,0 +1,20 @@
+# Twój prywatny postęp nauki — nikt inny nie powinien go widzieć/nadpisywać
+zderzenia.db
+kopia_zapasowa*.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Edytory / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Lokalne ustawienia Claude Code
+.claude/

@@ -1,0 +1,862 @@
+[
+  {
+    "rozdzial": "1. Podstawy informatyki",
+    "temat": "Algorytm - poprawność częściowa vs całkowita",
+    "fakt": "częściowa: JEŚLI się zatrzyma, wynik jest OK; całkowita: ZAWSZE się zatrzyma I wynik jest OK"
+  },
+  {
+    "rozdzial": "1. Podstawy informatyki",
+    "temat": "Metoda dziel i zwyciężaj",
+    "fakt": "dzieli problem na niezależne podproblemy tego samego typu i scala częściowe rozwiązania"
+  },
+  {
+    "rozdzial": "1. Podstawy informatyki",
+    "temat": "Algorytm zachłanny",
+    "fakt": "w każdym kroku wybiera lokalnie najlepszą opcję; w ogólności NIE gwarantuje optimum globalnego (wyjątki z dowodem: Kruskal, Prim, Dijkstra, kodowanie Huffmana)"
+  },
+  {
+    "rozdzial": "1. Podstawy informatyki",
+    "temat": "Złożoność O(log n)",
+    "fakt": "typowa dla wyszukiwania binarnego - za każdym krokiem problem maleje o połowę"
+  },
+  {
+    "rozdzial": "1. Podstawy informatyki",
+    "temat": "Złożoność O(n!)",
+    "fakt": "przegląd wszystkich permutacji, np. problem komiwojażera"
+  },
+  {
+    "rozdzial": "1. Podstawy informatyki",
+    "temat": "Notacje O, Ω, Θ — UWAGA korekta",
+    "fakt": "to granice wzrostu funkcji (górna/dolna/dokładna) - to NIE są synonimy best/average/worst case!"
+  },
+  {
+    "rozdzial": "1. Podstawy informatyki",
+    "temat": "Bit i bajt",
+    "fakt": "bit to najmniejsza jednostka informacji cyfrowej; 8 bitów = 1 bajt"
+  },
+  {
+    "rozdzial": "1. Podstawy informatyki",
+    "temat": "Entropia informacyjna",
+    "fakt": "średnia ilość informacji na symbol źródła (Shannon), w bitach; największa, gdy symbole są jednakowo prawdopodobne; entropia zerowa = źródło w pełni przewidywalne; to dolna granica średniej długości kodu bezstratnego"
+  },
+  {
+    "rozdzial": "1. Podstawy informatyki",
+    "temat": "Kompresja bezstratna vs stratna",
+    "fakt": "bezstratna (ZIP, PNG) nie traci danych; stratna (MP3, JPG) traci część danych"
+  },
+  {
+    "rozdzial": "1. Podstawy informatyki",
+    "temat": "System szesnastkowy",
+    "fakt": "podstawa 16, cyfry 0-9 oraz A-F"
+  },
+  {
+    "rozdzial": "1. Podstawy informatyki",
+    "temat": "Klasy P, NP i NP-zupełne",
+    "fakt": "P - rozwiązywalne w czasie wielomianowym; NP - rozwiązanie da się szybko SPRAWDZIĆ; NP-zupełne (komiwojażer, plecak) - najtrudniejsze w NP, nie znamy dla nich algorytmu wielomianowego; czy P = NP - otwarty problem"
+  },
+  {
+    "rozdzial": "1. Podstawy informatyki",
+    "temat": "Kod uzupełnień do dwóch (U2)",
+    "fakt": "najstarszy bit ma wagę ujemną; na n bitach zakres od -2^(n-1) do 2^(n-1)-1, np. 8 bitów: -128..127; liczba przeciwna = negacja bitów + 1; jedno zero, dodawanie jak dla liczb bez znaku"
+  },
+  {
+    "rozdzial": "1. Podstawy informatyki",
+    "temat": "Liczby zmiennoprzecinkowe IEEE 754",
+    "fakt": "znak, wykładnik i mantysa (float 32 bity, double 64 bity); większość ułamków dziesiętnych (np. 0,1) nie ma dokładnej reprezentacji - liczb zmiennoprzecinkowych nie porównuje się przez =="
+  },
+  {
+    "rozdzial": "2. Podstawy programowania",
+    "temat": "Kompilacja vs interpretacja",
+    "fakt": "kompilator tłumaczy cały program na kod maszynowy PRZED uruchomieniem; interpreter wykonuje go instrukcja po instrukcji w trakcie działania; pośrednio: kod bajtowy + maszyna wirtualna z JIT (Java, C#)"
+  },
+  {
+    "rozdzial": "2. Podstawy programowania",
+    "temat": "Konsolidacja statyczna vs dynamiczna",
+    "fakt": "statyczna kopiuje kod bibliotek do pliku wykonywalnego (większy plik, brak zależności); dynamiczna dołącza biblioteki (.dll/.so) przy ładowaniu lub w trakcie działania (mniejszy plik, biblioteka współdzielona)"
+  },
+  {
+    "rozdzial": "2. Podstawy programowania",
+    "temat": "Wskaźnik NULL",
+    "fakt": "niezainicjowany wskaźnik powinien wskazywać NULL, nigdy losowy adres pamięci"
+  },
+  {
+    "rozdzial": "2. Podstawy programowania",
+    "temat": "malloc / calloc / realloc",
+    "fakt": "malloc(rozmiar) - pamięć niezainicjowana; calloc(liczba, rozmiar) - pamięć wyzerowana; realloc(wskaźnik, nowy_rozmiar) - zmiana rozmiaru (może przenieść blok); każdej alokacji musi towarzyszyć free()"
+  },
+  {
+    "rozdzial": "2. Podstawy programowania",
+    "temat": "Tablica a wskaźnik w C",
+    "fakt": "nazwa tablicy NIE jest wskaźnikiem, ale w większości wyrażeń jest niejawnie zamieniana na wskaźnik do pierwszego elementu; dlatego do funkcji tablica trafia jako wskaźnik (bez informacji o rozmiarze)"
+  },
+  {
+    "rozdzial": "2. Podstawy programowania",
+    "temat": "sizeof",
+    "fakt": "zwraca rozmiar typu/obiektu w bajtach (liczony w czasie kompilacji); sizeof(t)/sizeof(t[0]) daje liczbę elementów tylko tam, gdzie t jest prawdziwą tablicą - NIE w funkcji, która dostała ją jako parametr (tam to wskaźnik)"
+  },
+  {
+    "rozdzial": "2. Podstawy programowania",
+    "temat": "Zmienna static",
+    "fakt": "lokalna static istnieje przez cały czas działania programu i zachowuje wartość między wywołaniami funkcji; globalna static jest widoczna tylko w swoim pliku"
+  },
+  {
+    "rozdzial": "2. Podstawy programowania",
+    "temat": "Preprocesor",
+    "fakt": "przetwarza dyrektywy zaczynające się od # (np. #include) jeszcze przed kompilacją"
+  },
+  {
+    "rozdzial": "2. Podstawy programowania",
+    "temat": "AOS vs SOA",
+    "fakt": "AOS = tablica struktur; SOA = struktura tablic - SOA zwykle wydajniejsza dla obliczeń masowych"
+  },
+  {
+    "rozdzial": "3. Architektury komputerów",
+    "temat": "Wąskie gardło von Neumanna",
+    "fakt": "wspólna magistrala danych i instrukcji ogranicza przepustowość procesora"
+  },
+  {
+    "rozdzial": "3. Architektury komputerów",
+    "temat": "Architektura harwardzka",
+    "fakt": "oddzielna pamięć i magistrale dla danych i instrukcji - szybsza, stosowana w mikrokontrolerach i DSP"
+  },
+  {
+    "rozdzial": "3. Architektury komputerów",
+    "temat": "CISC vs RISC",
+    "fakt": "CISC = złożone, wielocyklowe instrukcje (x86); RISC = proste instrukcje, zwykle 1 cykl (ARM, RISC-V); UWAGA: współczesne procesory x86 (CISC) wewnętrznie tłumaczą instrukcje na proste mikro-operacje przypominające RISC"
+  },
+  {
+    "rozdzial": "3. Architektury komputerów",
+    "temat": "Cache L1 / L2 / L3",
+    "fakt": "L1 najszybszy i najmniejszy (na rdzeń); L3 największy, współdzielony między rdzeniami"
+  },
+  {
+    "rozdzial": "3. Architektury komputerów",
+    "temat": "Cache hit vs cache miss",
+    "fakt": "miss = danych nie ma w cache, trzeba iść do wolniejszej pamięci - RZĄD WIELKOŚCI nawet 100x wolniej (RAM ~50-100ns vs cache ~1-4ns), nie sztywna liczba"
+  },
+  {
+    "rozdzial": "3. Architektury komputerów",
+    "temat": "Lokalność czasowa i przestrzenna",
+    "fakt": "czasowa: dane użyte niedawno prawdopodobnie zostaną wkrótce użyte znowu; przestrzenna: po użyciu danej prawdopodobnie użyte będą dane leżące obok niej (dlatego cache ładuje całe linie)"
+  },
+  {
+    "rozdzial": "3. Architektury komputerów",
+    "temat": "Pipelining (potokowanie)",
+    "fakt": "nakładanie faz fetch/decode/execute/mem/writeback wielu instrukcji jednocześnie"
+  },
+  {
+    "rozdzial": "3. Architektury komputerów",
+    "temat": "Branch prediction",
+    "fakt": "błędna predykcja skoku wymusza opróżnienie potoku - koszt kilku-kilkunastu cykli"
+  },
+  {
+    "rozdzial": "3. Architektury komputerów",
+    "temat": "TLB",
+    "fakt": "cache tłumaczeń adresów wirtualnych na fizyczne, przyspiesza działanie MMU"
+  },
+  {
+    "rozdzial": "3. Architektury komputerów",
+    "temat": "Rejestr PC (licznik rozkazów)",
+    "fakt": "przechowuje adres NASTĘPNEJ instrukcji do wykonania"
+  },
+  {
+    "rozdzial": "4. Algorytmy i struktury danych",
+    "temat": "Stos (LIFO)",
+    "fakt": "push/pop - ostatni wstawiony element jest pierwszym zdjętym"
+  },
+  {
+    "rozdzial": "4. Algorytmy i struktury danych",
+    "temat": "Kolejka (FIFO)",
+    "fakt": "push na koniec, pop z początku - pierwszy wstawiony jest pierwszym obsłużonym"
+  },
+  {
+    "rozdzial": "4. Algorytmy i struktury danych",
+    "temat": "Algorytm Kruskala",
+    "fakt": "zachłanny; sortuje krawędzie rosnąco i dodaje je, jeśli nie tworzą cyklu (buduje MST)"
+  },
+  {
+    "rozdzial": "4. Algorytmy i struktury danych",
+    "temat": "Algorytm Prima",
+    "fakt": "rozrasta jedno drzewo od węzła startowego, zawsze dodając najtańszą krawędź na granicy drzewa"
+  },
+  {
+    "rozdzial": "4. Algorytmy i struktury danych",
+    "temat": "Algorytm Dijkstry",
+    "fakt": "najkrótsze ścieżki z jednego źródła - WYMAGA nieujemnych wag krawędzi"
+  },
+  {
+    "rozdzial": "4. Algorytmy i struktury danych",
+    "temat": "Algorytm Forda-Bellmana — UWAGA korekta",
+    "fakt": "działa z ujemnymi wagami krawędzi, ale BEZ ujemnych CYKLI wagowych (nie: bez cykli w ogóle)"
+  },
+  {
+    "rozdzial": "4. Algorytmy i struktury danych",
+    "temat": "Sortowanie bąbelkowe",
+    "fakt": "O(n²) w przypadku średnim i pesymistycznym; z flagą 'była zamiana' kończy w O(n) dla danych już posortowanych; stabilne, w miejscu, w praktyce wolne"
+  },
+  {
+    "rozdzial": "4. Algorytmy i struktury danych",
+    "temat": "Sortowanie przez scalanie (merge sort)",
+    "fakt": "dziel i zwyciężaj, złożoność O(n log n), wymaga dodatkowej pamięci O(n)"
+  },
+  {
+    "rozdzial": "4. Algorytmy i struktury danych",
+    "temat": "Sortowanie szybkie (quicksort)",
+    "fakt": "wybiera pivot, dzieli tablicę na mniejsze/większe od niego, rekurencja na częściach; średnio O(n log n), pesymistycznie O(n²) (np. zły pivot na posortowanych danych); niestabilne"
+  },
+  {
+    "rozdzial": "4. Algorytmy i struktury danych",
+    "temat": "Wyszukiwanie binarne",
+    "fakt": "wymaga posortowanej tablicy, złożoność O(log n)"
+  },
+  {
+    "rozdzial": "4. Algorytmy i struktury danych",
+    "temat": "Drzewo",
+    "fakt": "graf acykliczny i spójny - ma korzeń, liście, rodziców i dzieci"
+  },
+  {
+    "rozdzial": "4. Algorytmy i struktury danych",
+    "temat": "Tablica mieszająca (hash table)",
+    "fakt": "funkcja skrótu zamienia klucz na indeks; wyszukiwanie średnio O(1), pesymistycznie O(n); kolizje rozwiązuje się listami lub adresowaniem otwartym"
+  },
+  {
+    "rozdzial": "4. Algorytmy i struktury danych",
+    "temat": "BFS vs DFS",
+    "fakt": "BFS (wszerz) używa kolejki i znajduje najkrótsze ścieżki w grafie bez wag; DFS (w głąb) używa stosu/rekurencji - wykrywanie cykli, sortowanie topologiczne; oba O(V+E)"
+  },
+  {
+    "rozdzial": "5. Systemy operacyjne",
+    "temat": "Stronicowanie",
+    "fakt": "eliminuje fragmentację zewnętrzną, ale wprowadza fragmentację wewnętrzną"
+  },
+  {
+    "rozdzial": "5. Systemy operacyjne",
+    "temat": "Segmentacja",
+    "fakt": "dzieli pamięć logiczną na nazwane segmenty o różnej długości - tak jak 'widzi' ją programista"
+  },
+  {
+    "rozdzial": "5. Systemy operacyjne",
+    "temat": "Planowanie FCFS",
+    "fakt": "pierwszy zgłoszony - pierwszy obsłużony; niewywłaszczający; powoduje efekt konwoju"
+  },
+  {
+    "rozdzial": "5. Systemy operacyjne",
+    "temat": "Planowanie SJF",
+    "fakt": "najpierw najkrótsze zadanie; DOWIEDZIONO, że minimalizuje ŚREDNI czas oczekiwania wśród algorytmów niewywłaszczających (nie jest \"optymalne\" pod każdym względem) - problem: trudno przewidzieć długość zadania z góry"
+  },
+  {
+    "rozdzial": "5. Systemy operacyjne",
+    "temat": "Planowanie Round-Robin",
+    "fakt": "każdy proces dostaje kwant czasu, po czym wraca na koniec kolejki gotowych"
+  },
+  {
+    "rozdzial": "5. Systemy operacyjne",
+    "temat": "Semafor",
+    "fakt": "specjalna zmienna całkowita z niepodzielnymi operacjami P (czekaj/zmniejsz) i V (zwiększ/obudź)"
+  },
+  {
+    "rozdzial": "5. Systemy operacyjne",
+    "temat": "Monitor",
+    "fakt": "tylko jeden proces naraz może być w środku; ma kolejki condition z operacjami wait/signal"
+  },
+  {
+    "rozdzial": "5. Systemy operacyjne",
+    "temat": "Proces vs wątek",
+    "fakt": "wątki tego samego procesu współdzielą pamięć i zasoby; procesy są od siebie niezależne"
+  },
+  {
+    "rozdzial": "5. Systemy operacyjne",
+    "temat": "Fragmentacja wewnętrzna vs zewnętrzna",
+    "fakt": "wewnętrzna = zmarnowane miejsce WEWNĄTRZ przydzielonego bloku; zewnętrzna = wolne miejsce rozproszone MIĘDZY blokami"
+  },
+  {
+    "rozdzial": "5. Systemy operacyjne",
+    "temat": "SIGKILL vs SIGTERM",
+    "fakt": "SIGTERM to prośba o zakończenie - proces może ją przechwycić i posprzątać; SIGKILL zabija natychmiast, nie da się go przechwycić ani zignorować"
+  },
+  {
+    "rozdzial": "5. Systemy operacyjne",
+    "temat": "Warunki Coffmana (zakleszczenie)",
+    "fakt": "zakleszczenie wymaga jednocześnie 4 warunków: wzajemne wykluczanie, przetrzymywanie i oczekiwanie, brak wywłaszczania zasobów, czekanie cykliczne - wystarczy złamać jeden"
+  },
+  {
+    "rozdzial": "6. Programowanie obiektowe",
+    "temat": "Enkapsulacja",
+    "fakt": "ukrywanie danych obiektu, dostęp do nich tylko przez kontrolowane metody"
+  },
+  {
+    "rozdzial": "6. Programowanie obiektowe",
+    "temat": "Dziedziczenie public/protected/private (C++)",
+    "fakt": "określa, jak zmieniają się modyfikatory dostępu składowych bazy w klasie pochodnej"
+  },
+  {
+    "rozdzial": "6. Programowanie obiektowe",
+    "temat": "Klasa abstrakcyjna",
+    "fakt": "ma choć jedną metodę czysto wirtualną (=0); nie można tworzyć jej obiektów"
+  },
+  {
+    "rozdzial": "6. Programowanie obiektowe",
+    "temat": "Polimorfizm",
+    "fakt": "wymaga: funkcji wirtualnych + relacji dziedziczenia + wywołania przez wskaźnik/referencję klasy bazowej"
+  },
+  {
+    "rozdzial": "6. Programowanie obiektowe",
+    "temat": "static_cast vs dynamic_cast",
+    "fakt": "static_cast sprawdzany w czasie kompilacji, bez kontroli typu w runtime (rzutowanie w dół może być błędne); dynamic_cast sprawdza typ w runtime (wymaga klasy polimorficznej): dla wskaźnika zwraca nullptr, dla referencji rzuca std::bad_cast"
+  },
+  {
+    "rozdzial": "6. Programowanie obiektowe",
+    "temat": "Funkcja zaprzyjaźniona (friend)",
+    "fakt": "nie jest metodą klasy, ale ma dostęp do jej pól prywatnych i chronionych"
+  },
+  {
+    "rozdzial": "6. Programowanie obiektowe",
+    "temat": "Problem diamentu",
+    "fakt": "przy dziedziczeniu wielokrotnym klasa pochodna dostaje dwie kopie wspólnego przodka - rozwiązuje dziedziczenie wirtualne"
+  },
+  {
+    "rozdzial": "6. Programowanie obiektowe",
+    "temat": "std::vector",
+    "fakt": "dynamiczna, ciągła tablica - szybki dostęp indeksowy i szybkie push_back"
+  },
+  {
+    "rozdzial": "6. Programowanie obiektowe",
+    "temat": "std::map",
+    "fakt": "kontener asocjacyjny (drzewo) - pary klucz-wartość posortowane po kluczu"
+  },
+  {
+    "rozdzial": "6. Programowanie obiektowe",
+    "temat": "Iterator",
+    "fakt": "obiekt 'udający' wskaźnik, ujednolica dostęp do różnych kontenerów (begin()/end())"
+  },
+  {
+    "rozdzial": "7. Podstawy baz danych",
+    "temat": "DDL vs DML",
+    "fakt": "DDL definiuje strukturę (CREATE/ALTER/DROP); DML manipuluje danymi (INSERT/UPDATE/DELETE)"
+  },
+  {
+    "rozdzial": "7. Podstawy baz danych",
+    "temat": "TRUNCATE vs DELETE",
+    "fakt": "TRUNCATE (DDL) usuwa wszystkie wiersze naraz, bez WHERE i zwykle bez wyzwalaczy - szybciej niż DELETE; DELETE (DML) usuwa wiersze wiersz po wierszu, może mieć WHERE; obie zostawiają samą tabelę"
+  },
+  {
+    "rozdzial": "7. Podstawy baz danych",
+    "temat": "COMMIT vs ROLLBACK",
+    "fakt": "COMMIT zatwierdza transakcję na stałe; ROLLBACK cofa zmiany, ale nie zadziała już po COMMIT"
+  },
+  {
+    "rozdzial": "7. Podstawy baz danych",
+    "temat": "Złączenie naturalne",
+    "fakt": "łączy relacje po wspólnych kolumnach o tej samej nazwie i zostawia tylko jedną ich kopię"
+  },
+  {
+    "rozdzial": "7. Podstawy baz danych",
+    "temat": "Selekcja (algebra relacji)",
+    "fakt": "wybiera z relacji tylko wiersze spełniające podany warunek"
+  },
+  {
+    "rozdzial": "7. Podstawy baz danych",
+    "temat": "Rzutowanie (algebra relacji)",
+    "fakt": "wybiera z relacji tylko wskazane kolumny"
+  },
+  {
+    "rozdzial": "7. Podstawy baz danych",
+    "temat": "Krotka porzucona (dangling tuple)",
+    "fakt": "wiersz z jednej relacji, do którego przy złączeniu nie pasuje żaden wiersz z drugiej"
+  },
+  {
+    "rozdzial": "7. Podstawy baz danych",
+    "temat": "Bazy klucz-wartość",
+    "fakt": "np. Redis, DynamoDB - proste pary klucz-wartość, bardzo szybki dostęp"
+  },
+  {
+    "rozdzial": "7. Podstawy baz danych",
+    "temat": "Bazy grafowe",
+    "fakt": "np. Neo4j - dane jako węzły i relacje, dobre dla mocno powiązanych danych"
+  },
+  {
+    "rozdzial": "7. Podstawy baz danych",
+    "temat": "Bazy kolumnowe",
+    "fakt": "rodziny kolumn (wide-column), np. Cassandra, HBase: wiersze z elastycznym zestawem kolumn, rozproszone, bardzo szybki zapis; nie mylić z kolumnowymi bazami analitycznymi (ClickHouse), które fizycznie zapisują dane kolumnami"
+  },
+  {
+    "rozdzial": "7. Podstawy baz danych",
+    "temat": "ACID",
+    "fakt": "Atomowość (wszystko albo nic), Spójność (więzy zachowane), Izolacja (transakcje sobie nie przeszkadzają), Trwałość (zatwierdzone zmiany przetrwają awarię)"
+  },
+  {
+    "rozdzial": "7. Podstawy baz danych",
+    "temat": "Normalizacja 1NF / 2NF / 3NF",
+    "fakt": "1NF - wartości atomowe; 2NF - 1NF + każdy atrybut niekluczowy zależy od CAŁEGO klucza; 3NF - 2NF + brak zależności przechodnich (atrybut niekluczowy nie zależy od innego niekluczowego)"
+  },
+  {
+    "rozdzial": "8. Projektowanie oprogramowania",
+    "temat": "SOLID - S (Single Responsibility)",
+    "fakt": "klasa powinna mieć tylko jeden powód do zmiany"
+  },
+  {
+    "rozdzial": "8. Projektowanie oprogramowania",
+    "temat": "SOLID - O (Open/Closed)",
+    "fakt": "klasy otwarte na rozszerzanie, zamknięte na modyfikację"
+  },
+  {
+    "rozdzial": "8. Projektowanie oprogramowania",
+    "temat": "SOLID - L (Liskov Substitution)",
+    "fakt": "obiekt klasy pochodnej musi dać się podstawić zamiast bazowej bez psucia programu"
+  },
+  {
+    "rozdzial": "8. Projektowanie oprogramowania",
+    "temat": "SOLID - D (Dependency Inversion)",
+    "fakt": "zależ od abstrakcji, nie od konkretnych, niskopoziomowych implementacji"
+  },
+  {
+    "rozdzial": "8. Projektowanie oprogramowania",
+    "temat": "GRASP - Low Coupling / High Cohesion",
+    "fakt": "mało powiązań między klasami + każda klasa robi jedną, spójną rzecz"
+  },
+  {
+    "rozdzial": "8. Projektowanie oprogramowania",
+    "temat": "Wzorzec Singleton",
+    "fakt": "gwarantuje, że w programie istnieje tylko jeden obiekt danej klasy"
+  },
+  {
+    "rozdzial": "8. Projektowanie oprogramowania",
+    "temat": "Wzorzec Fabryka (Factory)",
+    "fakt": "Metoda wytwórcza: tworzy obiekt przez metodę, a podklasa decyduje, jaką konkretną klasę utworzyć; całą RODZINĘ powiązanych obiektów tworzy dopiero Fabryka abstrakcyjna"
+  },
+  {
+    "rozdzial": "8. Projektowanie oprogramowania",
+    "temat": "Wzorzec Builder",
+    "fakt": "oddziela proces budowania złożonego obiektu od jego reprezentacji"
+  },
+  {
+    "rozdzial": "8. Projektowanie oprogramowania",
+    "temat": "Diagram klas UML",
+    "fakt": "pokazuje statyczną strukturę systemu - klasy, atrybuty i relacje"
+  },
+  {
+    "rozdzial": "8. Projektowanie oprogramowania",
+    "temat": "Diagram sekwencji UML",
+    "fakt": "pokazuje komunikaty między obiektami w czasie (obiekty na osi X, czas na osi Y)"
+  },
+  {
+    "rozdzial": "8. Projektowanie oprogramowania",
+    "temat": "Model kaskadowy (Waterfall)",
+    "fakt": "sekwencyjne fazy bez powrotu do poprzednich - słabo reaguje na zmiany"
+  },
+  {
+    "rozdzial": "8. Projektowanie oprogramowania",
+    "temat": "Scrum",
+    "fakt": "sprinty 1-4 tygodnie; role: Product Owner, Scrum Master, Developerzy; artefakty: Product Backlog, Sprint Backlog, Przyrost; zdarzenia: planowanie, Daily Scrum, przegląd, retrospektywa"
+  },
+  {
+    "rozdzial": "8. Projektowanie oprogramowania",
+    "temat": "SOLID - I (Interface Segregation)",
+    "fakt": "wiele małych, wyspecjalizowanych interfejsów zamiast jednego dużego - klient nie powinien zależeć od metod, których nie używa"
+  },
+  {
+    "rozdzial": "9. Sieci komputerowe",
+    "temat": "Model OSI - 7 warstw",
+    "fakt": "fizyczna, łącza danych, sieciowa, transportowa, sesji, prezentacji, aplikacji"
+  },
+  {
+    "rozdzial": "9. Sieci komputerowe",
+    "temat": "Adres MAC vs IP",
+    "fakt": "MAC = 48-bit, sprzętowy, lokalny (warstwa 2); IP = logiczny, umożliwia routing (warstwa 3)"
+  },
+  {
+    "rozdzial": "9. Sieci komputerowe",
+    "temat": "TCP vs UDP",
+    "fakt": "TCP jest połączeniowy i niezawodny (retransmisje); UDP jest bezpołączeniowy"
+  },
+  {
+    "rozdzial": "9. Sieci komputerowe",
+    "temat": "UDP niezawodność — UWAGA korekta",
+    "fakt": "UDP jest ZAWODNY (best-effort) - nie 'nieniezawodny', bo to podwójne przeczenie i błąd"
+  },
+  {
+    "rozdzial": "9. Sieci komputerowe",
+    "temat": "Three-way handshake TCP",
+    "fakt": "nawiązanie połączenia: SYN → SYN-ACK → ACK"
+  },
+  {
+    "rozdzial": "9. Sieci komputerowe",
+    "temat": "DNS",
+    "fakt": "tłumaczy nazwy domen na adresy IP, działa jako hierarchiczny system serwerów"
+  },
+  {
+    "rozdzial": "9. Sieci komputerowe",
+    "temat": "ARP",
+    "fakt": "tłumaczy znany adres IP na nieznany adres MAC w sieci lokalnej"
+  },
+  {
+    "rozdzial": "9. Sieci komputerowe",
+    "temat": "ICMP",
+    "fakt": "protokół diagnostyczny (ping, traceroute), zgłasza błędy typu 'Destination Unreachable'"
+  },
+  {
+    "rozdzial": "9. Sieci komputerowe",
+    "temat": "Port",
+    "fakt": "16-bitowa liczba (0-65535) identyfikująca proces/usługę na urządzeniu"
+  },
+  {
+    "rozdzial": "9. Sieci komputerowe",
+    "temat": "Maska podsieci",
+    "fakt": "określa, która część adresu IP to sieć, a która to host"
+  },
+  {
+    "rozdzial": "9. Sieci komputerowe",
+    "temat": "Model TCP/IP",
+    "fakt": "4 warstwy: dostępu do sieci, internetu (IP), transportowa (TCP/UDP), aplikacji (HTTP, DNS); w odróżnieniu od 7-warstwowego OSI to model faktycznie używany w Internecie"
+  },
+  {
+    "rozdzial": "10. Metody numeryczne",
+    "temat": "Interpolacja vs aproksymacja",
+    "fakt": "interpolacja PRZECHODZI dokładnie przez punkty danych; aproksymacja tylko się do nich zbliża"
+  },
+  {
+    "rozdzial": "10. Metody numeryczne",
+    "temat": "Interpolacja Lagrange'a",
+    "fakt": "wielomian przechodzący dokładnie przez zadane punkty - trzeba liczyć od nowa po dodaniu węzła"
+  },
+  {
+    "rozdzial": "10. Metody numeryczne",
+    "temat": "Interpolacja Newtona",
+    "fakt": "pozwala dodawać kolejne węzły bez przeliczania wszystkiego (ilorazy różnicowe)"
+  },
+  {
+    "rozdzial": "10. Metody numeryczne",
+    "temat": "Metoda najmniejszych kwadratów",
+    "fakt": "minimalizuje sumę kwadratów odchyleń między danymi a funkcją aproksymującą"
+  },
+  {
+    "rozdzial": "10. Metody numeryczne",
+    "temat": "Metoda bisekcji",
+    "fakt": "dzieli przedział na pół; zbieżna, ale wolna; wymaga f(a)*f(b)<0"
+  },
+  {
+    "rozdzial": "10. Metody numeryczne",
+    "temat": "Metoda Newtona-Raphsona (stycznych)",
+    "fakt": "wymaga pochodnej; blisko pierwiastka zbieżność kwadratowa (liczba poprawnych cyfr się podwaja), ale bez dobrego punktu startowego może się rozbiec - w przeciwieństwie do bisekcji"
+  },
+  {
+    "rozdzial": "10. Metody numeryczne",
+    "temat": "Metoda Eulera (równania różniczkowe)",
+    "fakt": "nowa wartość = stara + krok × pochodna na początku kroku; metoda rzędu 1 (błąd globalny ~h), najprostsza, ale mało dokładna i przy dużym kroku niestabilna"
+  },
+  {
+    "rozdzial": "10. Metody numeryczne",
+    "temat": "Metoda Rungego-Kutty (RK4)",
+    "fakt": "liczy 4 przybliżenia nachylenia w jednym kroku i bierze ich średnią ważoną; rząd 4 (błąd globalny ~h⁴) - najpopularniejsza metoda ogólnego przeznaczenia"
+  },
+  {
+    "rozdzial": "10. Metody numeryczne",
+    "temat": "Rozkład LU",
+    "fakt": "A = L·U (macierz dolno- i górnotrójkątna); rozwiązanie przez dwa proste podstawienia"
+  },
+  {
+    "rozdzial": "10. Metody numeryczne",
+    "temat": "Efekt Rungego",
+    "fakt": "interpolacja wielomianem wysokiego stopnia na RÓWNOODLEGŁYCH węzłach daje silne oscylacje przy końcach przedziału; lekarstwo: węzły Czebyszewa albo funkcje sklejane (splajny)"
+  },
+  {
+    "rozdzial": "10. Metody numeryczne",
+    "temat": "Uwarunkowanie vs stabilność",
+    "fakt": "uwarunkowanie to cecha ZADANIA (czy mała zmiana danych mocno zmienia wynik, np. wskaźnik uwarunkowania macierzy); stabilność to cecha ALGORYTMU (czy nie wzmacnia błędów zaokrągleń)"
+  },
+  {
+    "rozdzial": "11. Programowanie aplikacji użytkowych",
+    "temat": "MVC",
+    "fakt": "rozdziela Model (dane), View (widok) i Controller (logikę sterowania)"
+  },
+  {
+    "rozdzial": "11. Programowanie aplikacji użytkowych",
+    "temat": "MVVM",
+    "fakt": "Model-View-ViewModel (z WPF/.NET): widok jest powiązany z ViewModelem przez wiązanie danych (data binding), ViewModel nie zna widoku; dziś też Android Jetpack, Angular, Vue"
+  },
+  {
+    "rozdzial": "11. Programowanie aplikacji użytkowych",
+    "temat": "Monolit vs mikroserwisy",
+    "fakt": "monolit to jedna spójna aplikacja; mikroserwisy to wiele małych, niezależnie skalowalnych usług"
+  },
+  {
+    "rozdzial": "11. Programowanie aplikacji użytkowych",
+    "temat": "Java Swing vs JavaFX",
+    "fakt": "Swing rysuje własne komponenty (lekkie, nienatywne); JavaFX to nowszy następca: widok można opisać w FXML, styl w CSS, ma grafikę sceny i animacje"
+  },
+  {
+    "rozdzial": "11. Programowanie aplikacji użytkowych",
+    "temat": "Przenośność oprogramowania",
+    "fakt": "najłatwiej przenieść kod interpretowany; najtrudniej kod mocno zależny od sprzętu"
+  },
+  {
+    "rozdzial": "11. Programowanie aplikacji użytkowych",
+    "temat": "Architektura SOA",
+    "fakt": "integruje niezależne usługi realizujące cele biznesowe - pomost między monolitem a mikroserwisami"
+  },
+  {
+    "rozdzial": "12. Modelowanie matematyczne",
+    "temat": "Równanie ciągłości",
+    "fakt": "zasada zachowania masy - zmiana masy w objętości = bilans przepływu przez jej granice"
+  },
+  {
+    "rozdzial": "12. Modelowanie matematyczne",
+    "temat": "Twierdzenie Greena-Gaussa-Ostrogradskiego",
+    "fakt": "całka objętościowa z dywergencji pola = strumień tego pola przez powierzchnię zamkniętą ograniczającą obszar; używane do wyprowadzania praw zachowania i w MOS/MES"
+  },
+  {
+    "rozdzial": "12. Modelowanie matematyczne",
+    "temat": "Dywergencja pola",
+    "fakt": "dodatnia = więcej wypływa niż wpływa; ujemna = odwrotnie; zerowa = bilans równy"
+  },
+  {
+    "rozdzial": "12. Modelowanie matematyczne",
+    "temat": "MRS (różnice skończone)",
+    "fakt": "zastępuje pochodne w równaniu ilorazami różnicowymi na siatce punktów"
+  },
+  {
+    "rozdzial": "12. Modelowanie matematyczne",
+    "temat": "MES (elementy skończone)",
+    "fakt": "sformułowanie całkowe (słabe); dzieli obszar na elementy (triangulacja) i funkcje kształtu"
+  },
+  {
+    "rozdzial": "12. Modelowanie matematyczne",
+    "temat": "MOS (objętości skończone)",
+    "fakt": "bilans strumieni przez ścianki małych objętości kontrolnych"
+  },
+  {
+    "rozdzial": "12. Modelowanie matematyczne",
+    "temat": "Adaptacja h vs p",
+    "fakt": "h = zagęszczanie siatki (mniejsze elementy); p = wyższy stopień wielomianu funkcji kształtu"
+  },
+  {
+    "rozdzial": "12. Modelowanie matematyczne",
+    "temat": "Zbieżność metody numerycznej",
+    "fakt": "rozwiązanie numeryczne dąży do dokładnego przy zagęszczaniu siatki/kroku; twierdzenie Laxa (zagadnienia liniowe): zgodność + stabilność ⇔ zbieżność"
+  },
+  {
+    "rozdzial": "12. Modelowanie matematyczne",
+    "temat": "Warunki brzegowe Dirichleta i Neumanna",
+    "fakt": "Dirichleta - zadana wartość na brzegu (np. temperatura); Neumanna - zadana pochodna normalna, czyli strumień (np. strumień ciepła, izolacja = 0); Robina - kombinacja (konwekcja)"
+  },
+  {
+    "rozdzial": "13. Statystyczna analiza danych",
+    "temat": "Skośność rozkładu",
+    "fakt": "miara asymetrii rozkładu: dodatnia = długi prawy ogon, ujemna = długi lewy ogon; rozkład symetryczny ma skośność 0"
+  },
+  {
+    "rozdzial": "13. Statystyczna analiza danych",
+    "temat": "Kurtoza",
+    "fakt": "miara 'smukłości' rozkładu; kurtoza NADWYŻKOWA (excess - tak liczy większość programów, np. Python/R) dla rozkładu normalnego = 0, ale klasyczna kurtoza Pearsona dla rozkładu normalnego = 3 - sprawdź, której definicji używa prowadzący"
+  },
+  {
+    "rozdzial": "13. Statystyczna analiza danych",
+    "temat": "Przedział ufności",
+    "fakt": "przedział wyznaczony z próby metodą, która w (1-α)·100% powtórzeń obejmuje prawdziwy parametr populacji (np. 95%); węższy dla większej próby i mniejszej zmienności"
+  },
+  {
+    "rozdzial": "13. Statystyczna analiza danych",
+    "temat": "Rozkład normalny",
+    "fakt": "symetryczny 'dzwon'; średnia = mediana = moda; opisany przez μ i σ"
+  },
+  {
+    "rozdzial": "13. Statystyczna analiza danych",
+    "temat": "Błąd I rodzaju",
+    "fakt": "odrzucenie PRAWDZIWEJ hipotezy zerowej (fałszywy alarm) - prawdopodobieństwo to poziom istotności α"
+  },
+  {
+    "rozdzial": "13. Statystyczna analiza danych",
+    "temat": "Błąd II rodzaju",
+    "fakt": "NIEODRZUCENIE fałszywej hipotezy zerowej (przeoczenie realnego efektu); jego prawdopodobieństwo β, a moc testu = 1-β"
+  },
+  {
+    "rozdzial": "13. Statystyczna analiza danych",
+    "temat": "Korelacja Pearsona",
+    "fakt": "mierzy siłę LINIOWEJ zależności zmiennych ilościowych, wartości od -1 do 1; wrażliwa na wartości odstające; test istotności zakłada normalność; korelacja ≠ przyczynowość"
+  },
+  {
+    "rozdzial": "13. Statystyczna analiza danych",
+    "temat": "Test Shapiro-Wilka",
+    "fakt": "sprawdza normalność rozkładu, dobry nawet dla małych prób"
+  },
+  {
+    "rozdzial": "13. Statystyczna analiza danych",
+    "temat": "Wykres ramka-wąsy (boxplot)",
+    "fakt": "pokazuje medianę, kwartyle i wartości odstające"
+  },
+  {
+    "rozdzial": "13. Statystyczna analiza danych",
+    "temat": "p-wartość",
+    "fakt": "prawdopodobieństwo uzyskania wyniku co najmniej tak skrajnego jak obserwowany, PRZY ZAŁOŻENIU prawdziwości H0; gdy p < α, odrzucamy H0; to NIE jest prawdopodobieństwo, że H0 jest prawdziwa"
+  },
+  {
+    "rozdzial": "14. Przetwarzanie równoległe i rozproszone",
+    "temat": "Zakleszczenie (deadlock)",
+    "fakt": "procesy czekają wzajemnie na siebie - żaden nigdy się nie kończy"
+  },
+  {
+    "rozdzial": "14. Przetwarzanie równoległe i rozproszone",
+    "temat": "Zagłodzenie (starvation)",
+    "fakt": "proces nigdy nie dostaje potrzebnego zasobu (np. problem ucztujących filozofów)"
+  },
+  {
+    "rozdzial": "14. Przetwarzanie równoległe i rozproszone",
+    "temat": "Livelock",
+    "fakt": "procesy w kółko 'grzecznie' reagują na siebie, marnują cykle, ale formalnie nie utykają"
+  },
+  {
+    "rozdzial": "14. Przetwarzanie równoległe i rozproszone",
+    "temat": "Race condition",
+    "fakt": "wynik zależy od kolejności/czasu wykonania wątków - potrzebne wzajemne wykluczanie"
+  },
+  {
+    "rozdzial": "14. Przetwarzanie równoległe i rozproszone",
+    "temat": "Prawo Amdahla",
+    "fakt": "przyspieszenie ograniczone przez sekwencyjną część programu, nawet przy nieskończonej liczbie procesorów"
+  },
+  {
+    "rozdzial": "14. Przetwarzanie równoległe i rozproszone",
+    "temat": "Prawo Gustafsona",
+    "fakt": "przy rosnącym rozmiarze zadania przyspieszenie rośnie z liczbą procesorów - koryguje pesymizm Amdahla"
+  },
+  {
+    "rozdzial": "14. Przetwarzanie równoległe i rozproszone",
+    "temat": "OpenMP: shared vs private",
+    "fakt": "shared = zmienna wspólna dla wątków; private = osobna kopia dla każdego wątku"
+  },
+  {
+    "rozdzial": "14. Przetwarzanie równoległe i rozproszone",
+    "temat": "MPI",
+    "fakt": "Message Passing Interface — standard send/recv między procesami na osobnych węzłach klastra; każdy proces ma osobną pamięć (inaczej niż OpenMP)"
+  },
+  {
+    "rozdzial": "14. Przetwarzanie równoległe i rozproszone",
+    "temat": "SIMD vs MIMD",
+    "fakt": "SIMD = jedna instrukcja na wiele danych; MIMD = różne instrukcje na różne dane"
+  },
+  {
+    "rozdzial": "14. Przetwarzanie równoległe i rozproszone",
+    "temat": "Przyspieszenie i efektywność",
+    "fakt": "przyspieszenie S = czas sekwencyjny / czas na p procesorach (idealnie p); efektywność E = S / p (idealnie 1)"
+  },
+  {
+    "rozdzial": "15. Optymalizacja",
+    "temat": "Minimum globalne vs lokalne",
+    "fakt": "globalne = najlepsze w całej dziedzinie; lokalne = najlepsze tylko w pewnym otoczeniu"
+  },
+  {
+    "rozdzial": "15. Optymalizacja",
+    "temat": "Metody deterministyczne vs stochastyczne",
+    "fakt": "deterministyczne dają zawsze ten sam wynik z tych samych danych; stochastyczne wprowadzają losowość"
+  },
+  {
+    "rozdzial": "15. Optymalizacja",
+    "temat": "Metoda najszybszego spadku",
+    "fakt": "kierunek przeciwny do gradientu, a długość kroku dobierana minimalizacją wzdłuż tego kierunku; kolejne kierunki są prostopadłe, więc w wąskich dolinach 'zygzakuje'"
+  },
+  {
+    "rozdzial": "15. Optymalizacja",
+    "temat": "Metoda Newtona (optymalizacja)",
+    "fakt": "przybliża funkcję celu rozwinięciem Taylora 2. rzędu (gradient + hesjan) i skacze do minimum tej paraboli; bardzo szybka blisko minimum, ale hesjan jest kosztowny, a daleko od minimum metoda może się rozbiec"
+  },
+  {
+    "rozdzial": "15. Optymalizacja",
+    "temat": "Metoda Neldera-Meada",
+    "fakt": "bezgradientowa; operuje na sympleksie przez odbicie, ekspansję, zawężenie i redukcję"
+  },
+  {
+    "rozdzial": "15. Optymalizacja",
+    "temat": "Metoda Hooke'a-Jeevesa",
+    "fakt": "etap próbny (badanie kierunków) + etap roboczy (skok w stronę poprawy)"
+  },
+  {
+    "rozdzial": "15. Optymalizacja",
+    "temat": "Metoda Powella",
+    "fakt": "minimalizacja wzdłuż kierunków sprzężonych, po jednym kierunku na iterację"
+  },
+  {
+    "rozdzial": "15. Optymalizacja",
+    "temat": "Metoda gradientów sprzężonych",
+    "fakt": "nowy kierunek łączy antygradient z poprzednim kierunkiem, więc kierunki są sprzężone - brak zygzakowania; dla funkcji kwadratowej n zmiennych minimum w najwyżej n krokach; mało pamięci"
+  },
+  {
+    "rozdzial": "15. Optymalizacja",
+    "temat": "Algorytm genetyczny",
+    "fakt": "populacja rozwiązań oceniana funkcją przystosowania; selekcja wybiera rodziców, krzyżowanie łączy ich cechy, mutacja dodaje losowe zmiany i utrzymuje różnorodność; elitaryzm zachowuje najlepszego"
+  },
+  {
+    "rozdzial": "15. Optymalizacja",
+    "temat": "Front Pareto",
+    "fakt": "w optymalizacji wielokryterialnej zbiór rozwiązań niezdominowanych: nie da się poprawić jednego kryterium bez pogorszenia innego; wybór z frontu należy do decydenta"
+  },
+  {
+    "rozdzial": "16. Wizualizacja danych",
+    "temat": "Grafika rastrowa vs wektorowa",
+    "fakt": "rastrowa to siatka pikseli (traci jakość przy powiększeniu); wektorowa to wzory matematyczne (skaluje się bez utraty jakości)"
+  },
+  {
+    "rozdzial": "16. Wizualizacja danych",
+    "temat": "Głębia koloru",
+    "fakt": "liczba bitów na piksel; 24-bit daje ok. 16,7 mln kolorów (RGB)"
+  },
+  {
+    "rozdzial": "16. Wizualizacja danych",
+    "temat": "Rozdzielczość (ppi)",
+    "fakt": "liczba pikseli przypadająca na cal długości obrazu"
+  },
+  {
+    "rozdzial": "16. Wizualizacja danych",
+    "temat": "Teksturowanie",
+    "fakt": "nakładanie płaskich obrazów (tekstur) na trójwymiarowy szkielet bryły"
+  },
+  {
+    "rozdzial": "16. Wizualizacja danych",
+    "temat": "Mapowanie wypukłości (bump mapping)",
+    "fakt": "symuluje chropowatość powierzchni manipulując światłem, bez zmiany geometrii"
+  },
+  {
+    "rozdzial": "16. Wizualizacja danych",
+    "temat": "Rendering czasu rzeczywistego vs offline",
+    "fakt": "czasu rzeczywistego = szybko, ale uproszczona jakość; offline (CGI) = wysoka jakość, długi czas"
+  },
+  {
+    "rozdzial": "16. Wizualizacja danych",
+    "temat": "Z-bufor",
+    "fakt": "dla każdego piksela pamięta głębokość najbliższego dotąd obiektu i rysuje nowy tylko, gdy jest bliżej; prosty, sprzętowy, niezależny od kolejności rysowania, kosztem pamięci na bufor"
+  },
+  {
+    "rozdzial": "16. Wizualizacja danych",
+    "temat": "Cieniowanie płaskie / Gourauda / Phonga",
+    "fakt": "płaskie - jeden kolor na ścianę; Gourauda - oświetlenie w wierzchołkach, kolory interpolowane; Phonga - interpolowane normalne i oświetlenie w każdym pikselu (najładniejsze, najdroższe)"
+  },
+  {
+    "rozdzial": "17. Narzędzia modelowania w inżynierii",
+    "temat": "CAD",
+    "fakt": "projektowanie geometrii 2D/3D, np. SolidWorks, AutoCAD"
+  },
+  {
+    "rozdzial": "17. Narzędzia modelowania w inżynierii",
+    "temat": "CAM",
+    "fakt": "zamienia model 3D na ścieżki narzędzi / G-code dla obrabiarek CNC"
+  },
+  {
+    "rozdzial": "17. Narzędzia modelowania w inżynierii",
+    "temat": "CAE",
+    "fakt": "analiza i symulacja (MES/CFD) zachowania modelu pod obciążeniem"
+  },
+  {
+    "rozdzial": "17. Narzędzia modelowania w inżynierii",
+    "temat": "MES vs MEB",
+    "fakt": "MES dzieli CAŁY obszar na elementy; MEB (elementy brzegowe) dyskretyzuje tylko BRZEG - dobre dla obszarów nieskończonych"
+  },
+  {
+    "rozdzial": "17. Narzędzia modelowania w inżynierii",
+    "temat": "Analiza modalna (CAE)",
+    "fakt": "wyznacza częstotliwości i postacie drgań własnych konstrukcji"
+  },
+  {
+    "rozdzial": "17. Narzędzia modelowania w inżynierii",
+    "temat": "Dobór narzędzia CAx",
+    "fakt": "zależy od rodzaju zagadnienia, wymaganej dokładności, kosztu licencji i integracji CAD/CAM/CAE"
+  }
+]

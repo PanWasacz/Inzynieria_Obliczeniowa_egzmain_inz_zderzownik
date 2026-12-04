@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% block title %}Karta {{ idx+1 }}/{{ total }} — Zderzeniownik{% endblock %}
+{% block content %}
+
+<!-- Pasek postępu -->
+<div class="d-flex align-items-center gap-3 mb-3" style="font-size:.88rem;color:var(--tn-muted);">
+  <span>Karta <strong style="color:var(--tn-text);">{{ idx+1 }}</strong>/{{ total }}</span>
+  <div class="flex-grow-1">
+    <div class="progress" style="height:6px;border-radius:3px;">
+      <div class="progress-bar" style="width:{{ ((idx / total) * 100)|round|int }}%;background:var(--tn-accent);"></div>
+    </div>
+  </div>
+  <span>powtórzone: {{ ct_pow }}&nbsp; nowe: {{ ct_new }}</span>
+</div>
+
+<!-- Karta -->
+<div class="tn-card p-4 mb-3">
+
+  <!-- Nagłówek karty -->
+  <div class="d-flex align-items-start justify-content-between mb-2">
+    <span style="color:var(--tn-muted);font-size:.82rem;">
+      #{{ karta.id }} &nbsp;·&nbsp; {{ karta.rozdzial }}
+      {% if jest_nowa %}<span class="badge-skrot ms-2">NOWE</span>{% endif %}
+    </span>
+    {% if phase == 'nauka' %}
+    <span style="color:var(--tn-info);font-size:.82rem;font-weight:600;">🆕 Pierwsza ekspozycja</span>
+    {% endif %}
+  </div>
+
+  <!-- Temat (zawsze widoczny) -->
+  <h2 class="mb-3" style="font-size:1.55rem;font-weight:700;color:var(--tn-text);">
+    {{ karta.temat }}
+  </h2>
+
+  <!-- Skróty wykryte w temacie/fakcie -->
+  {% if acronyms %}
+  <div class="mb-3">
+    {% for skrot, info in acronyms.items() %}
+    <a href="{{ url_for('skrot_detail', skrot=skrot) }}" class="badge-skrot me-1 text-decoration-none"
+       title="{{ info.ang }}">
+      {{ skrot }} = {{ info.ang }}
+    </a>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- ── TRYB NAUKA: pokaż fakt od razu ── -->
+  {% if phase == 'nauka' %}
+  <div class="tn-alert-ok mb-4" style="font-size:1rem;line-height:1.6;">
+    {{ karta.fakt }}
+  </div>
+  <form method="post" action="{{ url_for('sesja_tryb_test') }}">
+    <button type="submit" class="btn btn-tn-warn">Zapamiętałem(-am), przetestuj mnie →</button>
+  </form>
+
+  <!-- ── TRYB TEST: odsłoń ── -->
+  {% elif phase == 'test' %}
+  <div style="color:var(--tn-muted);font-style:italic;margin-bottom:1.5rem;">
+    Spróbuj sobie przypomnieć fakt, zanim klikniesz „Odsłoń"…
+  </div>
+  <form method="post" action="{{ url_for('sesja_odkryj') }}">
+    <button type="submit" class="btn btn-tn-primary">👁 Odsłoń odpowiedź</button>
+  </form>
+
+  <!-- ── TRYB REVEAL: ocena ── -->
+  {% elif phase == 'reveal' %}
+  <!-- Fakt -->
+  <div class="tn-card p-3 mb-3" style="border-color:rgba(122,162,247,.3);font-size:1.05rem;line-height:1.65;">
+    <div style="color:var(--tn-muted);font-size:.78rem;margin-bottom:6px;">FAKT</div>
+    {{ karta.fakt }}
+  </div>
+
+  <!-- Zderzenie / mnemonic -->
+  <form method="post" action="{{ url_for('sesja_ocena') }}">
+    {% if karta.mnemonik %}
+    <div class="tn-card p-3 mb-4" style="border-color:rgba(224,175,104,.3);">
+      <div style="color:var(--tn-warn);font-size:.78rem;margin-bottom:6px;">💥 TWOJE ZDERZENIE</div>
+      <div style="font-size:1rem;font-weight:600;color:var(--tn-warn);">{{ karta.mnemonik }}</div>
+    </div>
+    <input type="hidden" name="mnemonik" value="">
+    {% else %}
+    <div class="tn-card p-3 mb-3" style="border-color:rgba(115,218,202,.25);">
+      <div style="color:var(--tn-info);font-size:.78rem;margin-bottom:8px;">
+        💥 ZDERZENIE — wpisz własne skojarzenie (opcjonalnie)
+      </div>
+      <textarea name="mnemonik" class="form-control mb-2" rows="3"
+        placeholder="Absurdalna scena łącząca pojęcie z faktem…"></textarea>
+      <button type="button" id="btn-iskra" class="btn btn-outline-muted btn-sm"
+              data-id="{{ karta.id }}">🎲 Wylosuj iskrę inspiracji</button>
+      <div id="iskra-box" class="mt-2" style="color:var(--tn-info);font-size:.88rem;display:none;"></div>
+    </div>
+    {% endif %}
+
+    <!-- Ocena -->
+    <div style="color:var(--tn-muted);font-size:.85rem;margin-bottom:10px;">Jak poszło?</div>
+    <div class="d-flex gap-2 flex-wrap">
+      <button type="submit" name="ocena" value="1" class="btn btn-tn-danger flex-grow-1" style="min-width:120px;">
+        😵 Nie pamiętam
+      </button>
+      <button type="submit" name="ocena" value="2" class="btn btn-tn-warn flex-grow-1" style="min-width:120px;">
+        😬 Trudne
+      </button>
+      <button type="submit" name="ocena" value="3" class="btn btn-tn-primary flex-grow-1" style="min-width:120px;">
+        🙂 Dobrze
+      </button>
+      <button type="submit" name="ocena" value="4" class="btn btn-tn-ok flex-grow-1" style="min-width:120px;">
+        😎 Łatwo
+      </button>
+    </div>
+  </form>
+  {% endif %}
+
+</div>
+
+<!-- Link: wyjście z sesji -->
+<div style="font-size:.82rem;">
+  <a href="{{ url_for('sesja_koniec') }}" style="color:var(--tn-muted);">Przerwij sesję</a>
+</div>
+
+{% endblock %}
+{% block scripts %}
+<script>
+const btnIskra = document.getElementById('btn-iskra');
+if (btnIskra) {
+  btnIskra.addEventListener('click', () => {
+    const id = btnIskra.dataset.id;
+    btnIskra.disabled = true;
+    btnIskra.textContent = '⏳ Losuję…';
+    fetch(`/iskra/${id}`)
+      .then(r => r.json())
+      .then(data => {
+        const box = document.getElementById('iskra-box');
+        box.textContent = data.iskra || data.error;
+        box.style.display = 'block';
+        btnIskra.textContent = '🎲 Losuj jeszcze raz';
+        btnIskra.disabled = false;
+      })
+      .catch(() => { btnIskra.disabled = false; btnIskra.textContent = '🎲 Wylosuj iskrę'; });
+  });
+}
+</script>
+{% endblock %}

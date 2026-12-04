@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pl" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Zderzeniownik{% endblock %}</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <style>
+    :root {
+      --tn-bg:      #1a1b26;
+      --tn-sidebar: #16161e;
+      --tn-panel:   #1f2335;
+      --tn-border:  rgba(255,255,255,0.08);
+      --tn-text:    #c0caf5;
+      --tn-muted:   #565f89;
+      --tn-accent:  #7aa2f7;
+      --tn-warn:    #e0af68;
+      --tn-ok:      #9ece6a;
+      --tn-danger:  #f7768e;
+      --tn-info:    #73daca;
+    }
+    body          { background: var(--tn-bg); color: var(--tn-text); min-height: 100vh; font-size: 0.95rem; }
+    /* sidebar */
+    .tn-sidebar   { background: var(--tn-sidebar); min-height: 100vh; width: 230px; flex-shrink: 0; }
+    .tn-brand     { color: var(--tn-accent); font-size: 1.15rem; font-weight: 700; }
+    .tn-sidebar .nav-link { color: var(--tn-text); border-radius: 8px; padding: 6px 12px; margin: 2px 4px; }
+    .tn-sidebar .nav-link:hover  { background: rgba(122,162,247,.15); color: var(--tn-accent); }
+    .tn-sidebar .nav-link.active { background: rgba(122,162,247,.2);  color: var(--tn-accent); font-weight: 600; }
+    /* cards */
+    .tn-card      { background: var(--tn-panel); border: 1px solid var(--tn-border); border-radius: 10px; }
+    /* stat pill */
+    .stat-big     { font-size: 2.8rem; font-weight: 700; line-height: 1; }
+    /* progress */
+    .progress     { background: rgba(255,255,255,.08); }
+    /* code */
+    pre, code     { background: rgba(0,0,0,.35); border-radius: 6px; color: var(--tn-ok); font-size: 0.85em; }
+    pre           { padding: 12px 16px; white-space: pre-wrap; border: 1px solid var(--tn-border); }
+    /* badge skrót */
+    .badge-skrot  { background: rgba(122,162,247,.15); color: var(--tn-accent);
+                    border: 1px solid rgba(122,162,247,.3); font-size: .8em; border-radius: 4px; padding: 1px 6px; }
+    /* form */
+    .form-control, .form-select { background: var(--tn-panel); border-color: var(--tn-border); color: var(--tn-text); }
+    .form-control:focus, .form-select:focus { background: var(--tn-panel); border-color: var(--tn-accent); color: var(--tn-text); box-shadow: 0 0 0 .2rem rgba(122,162,247,.2); }
+    textarea.form-control { resize: vertical; }
+    /* buttons */
+    .btn-tn-primary { background: var(--tn-accent); color: #1a1b26; border: none; font-weight: 600; }
+    .btn-tn-primary:hover { background: #92b5ff; color: #1a1b26; }
+    .btn-tn-warn   { background: var(--tn-warn); color: #1a1b26; border: none; font-weight: 600; }
+    .btn-tn-warn:hover { background: #f0c07a; color: #1a1b26; }
+    .btn-tn-ok     { background: var(--tn-ok); color: #1a1b26; border: none; font-weight: 600; }
+    .btn-tn-ok:hover { background: #b0da80; color: #1a1b26; }
+    .btn-tn-danger { background: var(--tn-danger); color: #1a1b26; border: none; font-weight: 600; }
+    .btn-tn-danger:hover { background: #ff8fa3; color: #1a1b26; }
+    .btn-outline-muted { border-color: var(--tn-muted); color: var(--tn-muted); }
+    .btn-outline-muted:hover { border-color: var(--tn-text); color: var(--tn-text); }
+    /* alerts */
+    .tn-alert-warn   { background: rgba(224,175,104,.12); border: 1px solid rgba(224,175,104,.4); color: var(--tn-warn); border-radius: 8px; padding: 12px 16px; }
+    .tn-alert-ok     { background: rgba(158,206,106,.12); border: 1px solid rgba(158,206,106,.4); color: var(--tn-ok);   border-radius: 8px; padding: 12px 16px; }
+    .tn-alert-danger { background: rgba(247,118,142,.12); border: 1px solid rgba(247,118,142,.4); color: var(--tn-danger); border-radius: 8px; padding: 12px 16px; }
+  </style>
+</head>
+<body>
+<div class="d-flex">
+
+  <!-- ── Sidebar ── -->
+  <nav class="tn-sidebar d-flex flex-column p-3" style="position:sticky;top:0;height:100vh;overflow-y:auto;">
+    <div class="tn-brand mb-1">💥 Zderzeniownik</div>
+    <div class="mb-4" style="color:var(--tn-muted);font-size:.8rem;">egzamin inżynierski</div>
+    <ul class="nav flex-column gap-1">
+      <li><a href="{{ url_for('dashboard') }}"
+             class="nav-link {% if request.endpoint == 'dashboard' %}active{% endif %}">
+             📊 Dashboard</a></li>
+      <li><a href="{{ url_for('sesja') }}"
+             class="nav-link {% if 'sesja' in (request.endpoint or '') %}active{% endif %}">
+             💥 Sesja nauki</a></li>
+      <li><a href="{{ url_for('dodaj') }}"
+             class="nav-link {% if request.endpoint == 'dodaj' %}active{% endif %}">
+             ➕ Dodaj pojęcie</a></li>
+      <li><a href="{{ url_for('metoda') }}"
+             class="nav-link {% if request.endpoint == 'metoda' %}active{% endif %}">
+             📖 Metoda i liczby</a></li>
+      <li><a href="{{ url_for('skroty') }}"
+             class="nav-link {% if 'skrot' in (request.endpoint or '') %}active{% endif %}">
+             🔤 Słownik skrótów</a></li>
+    </ul>
+    <div class="mt-auto" style="color:var(--tn-muted);font-size:.75rem;line-height:1.5;">
+      Dane lokalne:<br><code style="font-size:.75em;">zderzenia.db</code>
+    </div>
+  </nav>
+
+  <!-- ── Content ── -->
+  <main class="flex-grow-1 p-4" style="min-width:0;max-width:960px;">
+    {% block content %}{% endblock %}
+  </main>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

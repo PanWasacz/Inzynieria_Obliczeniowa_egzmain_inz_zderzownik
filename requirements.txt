@@ -1,0 +1,5 @@
+typer>=0.12
+rich>=13.0
+ttkbootstrap>=1.10
+matplotlib>=3.8
+flask>=3.0

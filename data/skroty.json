@@ -1,0 +1,226 @@
+{
+  "MPI": {
+    "ang": "Message Passing Interface",
+    "pol": "Interfejs przekazywania komunikatów",
+    "opis": "Standardowe API do komunikacji między procesami w środowiskach wieloprocesorowych i rozproszonych. Każdy proces ma własną przestrzeń adresową — dane przesyłane są przez jawne wysyłanie (Send) i odbieranie (Recv) komunikatów. Nie zakłada wspólnej pamięci, w odróżnieniu od OpenMP.",
+    "przyklad": "// Wysyłka od procesu 0 do procesu 1:\nMPI_Send(&x, 1, MPI_INT, 1, tag, MPI_COMM_WORLD);\n// Odbiór w procesie 1:\nMPI_Recv(&y, 1, MPI_INT, 0, tag, MPI_COMM_WORLD, MPI_STATUS_IGNORE);\n// Rozgłoszenie od procesu 0 do wszystkich:\nMPI_Bcast(&x, 1, MPI_INT, 0, MPI_COMM_WORLD);\n// Redukcja (suma) z wszystkich procesów:\nMPI_Reduce(&local, &global, 1, MPI_INT, MPI_SUM, 0, MPI_COMM_WORLD);",
+    "uwaga": "Standard MPI-4.0 (2021). Implementacje: OpenMPI, MPICH, Intel MPI. Typowy schemat hybrydowy: MPI między węzłami klastra + OpenMP wewnątrz węzła."
+  },
+  "OpenMP": {
+    "ang": "Open Multi-Processing",
+    "pol": "Otwarte wieloprzetwarzanie",
+    "opis": "API do programowania równoległego ze wspólną pamięcią (shared memory). Dyrektywy #pragma omp pozwalają zrównoleglić pętle i sekcje kodu C/C++/Fortran bez ręcznego zarządzania wątkami. Działa w obrębie jednego węzła (procesu).",
+    "przyklad": "#pragma omp parallel for reduction(+:suma)\nfor (int i = 0; i < N; i++) {\n    suma += a[i];  // każdy wątek sumuje swój zakres\n}\n\n// Zmienna prywatna vs współdzielona:\n#pragma omp parallel private(x) shared(y)\n// x — osobna kopia dla każdego wątku\n// y — jedna wspólna zmienna (synchronizacja konieczna!)",
+    "uwaga": "OpenMP = wątki w jednym procesie (shared memory). MPI = procesy na wielu węzłach (message passing). Hybrid MPI+OpenMP: MPI między węzłami, OpenMP wewnątrz węzła."
+  },
+  "SIMD": {
+    "ang": "Single Instruction, Multiple Data",
+    "pol": "Jedna instrukcja, wiele danych",
+    "opis": "Klasa równoległości na poziomie danych — jedna instrukcja procesora wykonuje tę samą operację jednocześnie na wielu elementach. Np. dodanie 4 par liczb float w jednej instrukcji SSE zamiast 4 osobnych ADD.",
+    "przyklad": "// Skalarnie (4 osobne dodania):\nc[0]=a[0]+b[0]; c[1]=a[1]+b[1]; c[2]=a[2]+b[2]; c[3]=a[3]+b[3];\n\n// SIMD (SSE — 4 floaty naraz):\n__m128 va = _mm_load_ps(a);\n__m128 vb = _mm_load_ps(b);\n__m128 vc = _mm_add_ps(va, vb);  // 1 instrukcja zamiast 4",
+    "uwaga": "Rozszerzenia Intel/AMD: MMX → SSE → SSE2/3/4 → AVX (256-bit, 8 floatów) → AVX-512 (512-bit, 16 floatów). ARM: NEON (128-bit). Kompilatory auto-wektoryzują wiele pętli z odpowiednimi flagami (-O2 -march=native)."
+  },
+  "MIMD": {
+    "ang": "Multiple Instruction, Multiple Data",
+    "pol": "Wiele instrukcji, wiele danych",
+    "opis": "Klasa równoległości (taksonomia Flynna), w której każdy procesor/rdzeń wykonuje niezależny strumień instrukcji na własnych danych. Większość współczesnych wielordzeniowych systemów to MIMD.",
+    "przyklad": "Wielordzeniowy CPU — 4 rdzenie działają jednocześnie:\n  Rdzeń 0: renderuje klatkę wideo\n  Rdzeń 1: obsługuje interfejs użytkownika\n  Rdzeń 2: pobiera dane z sieci\n  Rdzeń 3: kompresuje log\n— każdy z własnym wskaźnikiem instrukcji (PC) i danymi.",
+    "uwaga": "Taksonomia Flynna (1966): SISD (klasyczny 1-rdzeniowy), SIMD (wektorowy), MISD (rzadki, np. redundantne systemy odporne na awarie), MIMD (wielordzeniowe, klastry). Klastry MPI i wielordzeniowe CPU to oba MIMD."
+  },
+  "CISC": {
+    "ang": "Complex Instruction Set Computing",
+    "pol": "Obliczenia ze złożonym zestawem instrukcji",
+    "opis": "Filozofia architektury CPU z bogatym zestawem złożonych, wielocyklowych instrukcji. Celem było uproszczenie kompilatora i zmniejszenie liczby instrukcji w programie (gęstszy kod).",
+    "przyklad": "x86 (CISC):\n  PUSHA — odkłada na stos wszystkie rejestry ogólne (1 instrukcja, wiele cykli)\n  MOVS  — kopiuje blok pamięci w pętli (jeden MOVS zastępuje całą pętlę)\n  IMUL  — mnożenie z pamięcią jako operandem bezpośrednim\n\nNowoczesny x86 jest zewnętrznie CISC, ale wewnętrznie\ntłumaczy każdą instrukcję na proste mikro-operacje (μ-ops) — styl RISC.",
+    "uwaga": "Granica CISC/RISC zaciera się: współczesne x86 (Intel Core, AMD Zen) dekodują CISC → μ-ops i przetwarzają jak RISC. x86 dominuje w PC/serwerach, ARM (RISC) w urządzeniach mobilnych."
+  },
+  "RISC": {
+    "ang": "Reduced Instruction Set Computing",
+    "pol": "Obliczenia z uproszczonym zestawem instrukcji",
+    "opis": "Filozofia architektury CPU — mały zestaw prostych instrukcji, każda wykonywana (zwykle) w jednym cyklu zegarowym. Upraszcza potokowanie (pipelining) i pozwala na wyższe taktowanie.",
+    "przyklad": "ARM (RISC) — architektura load-store:\n  LDR R0, [R1]      ; załaduj z pamięci do rejestru\n  ADD R2, R0, R3    ; dodaj rejestry (nie pamięć!)\n  STR R2, [R4]      ; zapisz wynik do pamięci\n\nRISC-V (open standard):\n  add  a0, a1, a2   ; a0 = a1 + a2  (1 cykl)",
+    "uwaga": "ARM (Cortex-A/M, Apple M-series), RISC-V (open ISA), MIPS, SPARC. Apple M1/M2/M3 to ARM RISC — w wielu zadaniach szybsze od x86 przy niższym poborze mocy."
+  },
+  "TLB": {
+    "ang": "Translation Lookaside Buffer",
+    "pol": "Bufor translacji adresów (cache tablicy stron)",
+    "opis": "Specjalna pamięć podręczna (cache) przechowująca ostatnio używane tłumaczenia adresów wirtualnych na fizyczne. Przyspiesza działanie MMU — przy trafieniu (hit) translacja zajmuje ~1 cykl zamiast ~100+ cykli przy chodzeniu po tablicy stron.",
+    "przyklad": "Dostęp do adresu wirtualnego 0xCAFE0000:\n  TLB HIT  → ramka fizyczna odczytana z TLB w ~1 cyklu → dostęp do RAM\n  TLB MISS → MMU przechodzi przez page table (L1→L2→L3 stron) ~100 cykli\n           → wynik wpisany do TLB → następny dostęp do tej strony: hit",
+    "uwaga": "TLB flush przy zmianie kontekstu procesu (inne tablice stron) — jeden z powodów, dla których przełączanie kontekstu jest kosztowne. ASID (Address Space ID) pozwala uniknąć pełnego flush."
+  },
+  "MVC": {
+    "ang": "Model-View-Controller",
+    "pol": "Model-Widok-Kontroler",
+    "opis": "Wzorzec architektoniczny dzielący aplikację na 3 warstwy: Model (logika biznesowa i dane), View (prezentacja), Controller (obsługa wejścia, koordynacja M↔V).",
+    "przyklad": "Django (Python):\n  models.py   → Model    (klasy ORM, tabele DB)\n  views.py    → Controller (logika, wybór template)\n  templates/  → View    (HTML/Jinja2)\n\nSpring MVC (Java):\n  @Entity     → Model\n  @Controller → Controller\n  Thymeleaf   → View",
+    "uwaga": "Django nazywa swój wzorzec MTV (Model-Template-View). Rails, Laravel, ASP.NET MVC — warianty MVC. Kluczowe: separacja odpowiedzialności ułatwia testowanie i utrzymanie."
+  },
+  "MVVM": {
+    "ang": "Model-View-ViewModel",
+    "pol": "Model-Widok-ModelWidoku",
+    "opis": "Wzorzec z WPF/.NET (wywodzi się z MVC i Presentation Model) z dwukierunkowym wiązaniem danych (data binding). ViewModel tłumaczy dane z Modelu na postać gotową dla View i obserwuje zmiany UI — bez bezpośredniego odwołania V↔M.",
+    "przyklad": "Android Jetpack (Kotlin):\n  class ItemViewModel : ViewModel() {\n      val items = MutableLiveData<List<Item>>()\n      fun load() { items.value = repository.getAll() }\n  }\n  // Fragment:\n  viewModel.items.observe(this) { list -> adapter.submitList(list) }\n\nWPF (C#):\n  <TextBlock Text=\"{Binding UserName}\"/>  // automatyczna aktualizacja",
+    "uwaga": "Data binding eliminuje ręczne wywołania UI update. Kosztem: złożoność ViewModel rośnie. Używany w: Android Jetpack, WPF, SwiftUI, Angular, Vue.js."
+  },
+  "SOA": {
+    "ang": "Service-Oriented Architecture",
+    "pol": "Architektura zorientowana na usługi",
+    "opis": "Styl architektoniczny, w którym aplikacja zbudowana jest z niezależnych usług komunikujących się przez standardowe protokoły (SOAP/WSDL, REST). Pomost między monolitem a mikroserwisami — usługi są większe i korzystają z ESB.",
+    "przyklad": "Serwis zamówień wywołuje serwis płatności:\n  POST /api/platnosci\n  { \"kwota\": 99.99, \"waluta\": \"PLN\", \"karta\": \"4111...\" }\n  → 200 OK { \"transakcja_id\": \"TXN-123\", \"status\": \"ok\" }\n\nESB (Enterprise Service Bus) — pośrednik routingu między usługami:\n  Zamówienia → [ESB] → Płatności → [ESB] → Magazyn",
+    "uwaga": "SOA używa ESB (Enterprise Service Bus). Mikroserwisy = lżejszy wariant bez ESB. AOS vs SOA (w kontekście układu pamięci, rozdz. 2) to inne znaczenie tego akronimu! AOS = Array of Structures, SOA = Structure of Arrays."
+  },
+  "AOS": {
+    "ang": "Array of Structures",
+    "pol": "Tablica struktur",
+    "opis": "Układ danych w pamięci: tablica, gdzie każdy element to pełna struktura z wszystkimi polami obok siebie. Naturalny dla programistów OOP. Często gorszy dla SIMD, bo ładujesz do cache'a pola, których nie używasz.",
+    "przyklad": "struct Particle { float x, y, z, mass; };\nParticle arr[1000];  // AOS\n// Dostęp do arr[i].x ładuje do cache'a też y, z, mass\n// — marnotrawstwo jeśli przetwarzasz tylko x (np. wektoryzacja)\n\n// SOA (lepsza dla SIMD):\nstruct Particles { float x[1000], y[1000], z[1000], mass[1000]; };\n// _mm_load_ps(&x[i]) ładuje 4 kolejne x-y — 100% wykorzystanie cache'a",
+    "uwaga": "AOS vs SOA to kluczowy trade-off w HPC i silnikach gier. SOA + SIMD = praktycznie obowiązkowe przy masowych obliczeniach na danych. Hybrid: SOA wewnątrz, AOS na zewnątrz (ECS — Entity Component System)."
+  },
+  "DNS": {
+    "ang": "Domain Name System",
+    "pol": "System nazw domenowych",
+    "opis": "Hierarchiczny, rozproszony system tłumaczenia nazw domenowych (np. google.com) na adresy IP. Działa jako książka telefoniczna internetu. Hierarchia: root (.) → TLD (.com) → authoritative serwer domeny.",
+    "przyklad": "$ nslookup google.com\n→ Address: 142.250.185.78\n\nŚcieżka zapytania:\n  przeglądarka → lokalny cache → resolver ISP\n  → root server (.) → TLD server (.com) → authoritative server\n\nTypy rekordów:\n  A    — nazwa → IPv4\n  AAAA — nazwa → IPv6\n  MX   — serwery poczty dla domeny\n  CNAME — alias nazwy",
+    "uwaga": "Port 53: UDP dla zapytań < 512B, TCP dla dużych odpowiedzi i transferów stref. DNSSEC — podpisy kryptograficzne przeciw DNS poisoning. DNS over HTTPS (DoH) — szyfrowanie zapytań DNS w HTTP/2."
+  },
+  "ARP": {
+    "ang": "Address Resolution Protocol",
+    "pol": "Protokół rozwiązywania adresów",
+    "opis": "Protokół warstwy 2/3 tłumaczący znany adres IP na adres MAC w sieci lokalnej. Wysyła broadcast 'Kto ma IP X?' i oczekuje unicastowej odpowiedzi z MAC-iem.",
+    "przyklad": "$ arp -a\n192.168.1.1   at  aa:bb:cc:dd:ee:ff [ether] on eth0\n\nARP Request (broadcast do FF:FF:FF:FF:FF:FF):\n  'Kto ma 192.168.1.1? Powiedz 192.168.1.100'\nARP Reply (unicast do pytającego):\n  '192.168.1.1 to ja — MAC: aa:bb:cc:dd:ee:ff'",
+    "uwaga": "ARP Spoofing / ARP Poisoning — technika MITM: atakujący odpowiada na zapytania ARP fałszywym MAC-iem, przekierowując ruch przez siebie. Obrona: Dynamic ARP Inspection (DAI) na zarządzalnych przełącznikach."
+  },
+  "ICMP": {
+    "ang": "Internet Control Message Protocol",
+    "pol": "Protokół komunikatów sterujących sieci",
+    "opis": "Protokół diagnostyczny warstwy sieci (L3), używany do raportowania błędów i testowania łączności. Nie przenosi danych użytkownika — tylko komunikaty kontrolne.",
+    "przyklad": "ping (echo):\n  ICMP Echo Request (typ 8) → ICMP Echo Reply (typ 0)\n\ntraceroute:\n  Pakiety z rosnącym TTL (1, 2, 3...);\n  każdy router dekrementuje TTL; gdy TTL=0 odsyła:\n  ICMP Time Exceeded (typ 11) — tak wiemy o każdym hopu\n\nDestination Unreachable (typ 3):\n  kod 0 = sieć nieosiągalna, kod 3 = port zamknięty",
+    "uwaga": "ICMPv6 pełni też rolę ARP (Neighbor Discovery Protocol — NDP) w IPv6. Blokowanie ICMP na firewallu psuje MTU discovery (problemy z dużymi pakietami). Ataki z użyciem ICMP: ping flood (zalew), smurf (wzmocnienie przez adres rozgłoszeniowy), ping of death (zniekształcony, za duży pakiet)."
+  },
+  "TCP": {
+    "ang": "Transmission Control Protocol",
+    "pol": "Protokół kontroli transmisji",
+    "opis": "Połączeniowy, niezawodny protokół warstwy transportowej (L4). Gwarantuje dostarczenie i kolejność segmentów przez numery sekwencji, potwierdzenia (ACK) i retransmisje. Nawiązanie przez 3-way handshake.",
+    "przyklad": "3-way handshake (nawiązanie połączenia):\n  Klient → SYN (seq=100)\n  Serwer → SYN-ACK (seq=200, ack=101)\n  Klient → ACK (ack=201)\n\n4-way teardown (rozłączenie):\n  A → FIN  →  B\n  A ← ACK  ←  B\n  A ← FIN  ←  B\n  A → ACK  →  B",
+    "uwaga": "Kontrola przeciążenia: Slow Start → Congestion Avoidance → Fast Retransmit. Algorytmy: TCP Reno, CUBIC (Linux domyślny), BBR (Google). QUIC (HTTP/3) reimplementuje niezawodność na UDP, eliminując Head-of-Line Blocking."
+  },
+  "UDP": {
+    "ang": "User Datagram Protocol",
+    "pol": "Protokół datagramów użytkownika",
+    "opis": "Bezpołączeniowy, zawodny (best-effort) protokół warstwy transportowej (L4). Brak gwarancji dostarczenia, kolejności i braku duplikatów. Nagłówek ma tylko 8 bajtów (vs ~20 TCP) — minimalny narzut.",
+    "przyklad": "Zastosowania gdzie szybkość > niezawodność:\n  DNS    — jedno zapytanie, jedna odpowiedź, połączenie niepotrzebne\n  VoIP   — lepsza strata pakietu niż czekanie na retransmisję\n  Gry    — pozycja gracza: liczy się najnowsza, nie stara\n  DHCP   — broadcast przed poznaniem adresu serwera\n  QUIC   — własna niezawodność implementowana na UDP",
+    "uwaga": "UDP jest ZAWODNY (best-effort) — to NIE jest double negation. Własna niezawodność na UDP: QUIC (HTTP/3), DTLS, RTP z FEC. UDP checksum opcjonalny w IPv4, obowiązkowy w IPv6."
+  },
+  "OSI": {
+    "ang": "Open Systems Interconnection (model)",
+    "pol": "Model otwartych systemów wzajemnie połączonych",
+    "opis": "Siedmiowarstwowy model referencyjny sieciowania opracowany przez ISO/IEC 7498. Definiuje funkcje każdej warstwy i interfejsy między nimi. Używany do nauki i diagnozowania, nie do bezpośredniej implementacji (praktyczny model TCP/IP ma 4 warstwy).",
+    "przyklad": "7. Aplikacji    — HTTP, FTP, SMTP, DNS, SSH\n6. Prezentacji  — TLS/SSL (szyfrowanie), MIME (kodowanie)\n5. Sesji        — NetBIOS, RPC (synchronizacja sesji)\n4. Transportu   — TCP, UDP (segmentacja, porty)\n3. Sieci        — IP, ICMP, BGP (routing, adresy L3)\n2. Łącza danych — Ethernet, Wi-Fi, PPP (ramki, MAC)\n1. Fizyczna     — kable, sygnały, modemy, karty sieciowe",
+    "uwaga": "Praktyczny model TCP/IP spłaszcza OSI do 4 warstw: Aplikacji (5+6+7), Transportu (4), Internetu (3), Dostępu do sieci (1+2). Mnemonik od góry (Aplikacji, Prezentacji, Sesji, Transportowa, Sieciowa, Łącza danych, Fizyczna): 'Ala Pije Sok, Tomek Sączy Łyk Fanty'."
+  },
+  "MAC": {
+    "ang": "Media Access Control address",
+    "pol": "Adres kontroli dostępu do medium",
+    "opis": "48-bitowy (6 bajtów) unikalny identyfikator sprzętowy interfejsu sieciowego. Przypisany przez producenta (OUI — pierwsze 3 bajty). Używany w warstwie 2 do adresowania w sieci lokalnej — nie do routingu.",
+    "przyklad": "aa:bb:cc:dd:ee:ff\n  aa:bb:cc = OUI (Organizationally Unique Identifier) — identyfikuje producenta\n  dd:ee:ff = numer seryjny interfejsu\n\n$ ip link show eth0\n→ link/ether aa:bb:cc:dd:ee:ff\n\nBroadcast MAC = FF:FF:FF:FF:FF:FF (odbierają wszystkie urządzenia w LAN)",
+    "uwaga": "MAC można zmienić programowo (MAC spoofing: ip link set dev eth0 address ...). iOS/Android od wersji 14/10: randomizacja MAC przy każdym połączeniu Wi-Fi dla prywatności. Adresy lokalne mają bit U/L ustawiony."
+  },
+  "CAD": {
+    "ang": "Computer-Aided Design",
+    "pol": "Projektowanie wspomagane komputerowo",
+    "opis": "Klasa oprogramowania do tworzenia precyzyjnych modeli geometrycznych 2D i 3D. Zastępuje deski kreślarskie, umożliwia parametryczne modelowanie i łatwą modyfikację bez przeliczania rysunków od zera.",
+    "przyklad": "Mechanika 3D: SolidWorks, Autodesk Inventor, PTC Creo\n  — bryły, złożenia, analiza naprężeń (uproszczona)\n\nRysunek techniczny 2D: AutoCAD\n  — rzuty, przekroje, tolerancje\n\nCAD zintegrowany z CAM: Fusion 360 (darmowy dla studentów)\n  — projekt 3D + ścieżki narzędzi CNC w jednym narzędziu\n\nFormaty wymiany: STEP (.stp), IGES — niezależne od producenta",
+    "uwaga": "Łańcuch CAD → CAM → CAE → CNC. Oprogramowanie open-source: FreeCAD, OpenSCAD (programatyczne CAD). Pliki natywne (*.SLDPRT, *.IPT) są często niekompatybilne między systemami."
+  },
+  "CAM": {
+    "ang": "Computer-Aided Manufacturing",
+    "pol": "Wytwarzanie wspomagane komputerowo",
+    "opis": "Oprogramowanie przekształcające model CAD 3D w ścieżki narzędzi i G-code sterujący obrabiarkami CNC, drukarkami 3D, plazmowymi itp. Odpowiada za strategię obróbki, parametry skrawania i kolejność operacji.",
+    "przyklad": "Fusion 360 CAM → G-code:\nG00 G90 G94 G17 G49 G40   ; inicjalizacja\nT1 M06                     ; zmiana narzędzia #1\nM03 S3000                  ; wrzeciono 3000 RPM\nG01 X10.0 Y5.0 Z-2.0 F500 ; ruch liniowy (posuw 500mm/min)\nG03 X0.0 Y0.0 I-10.0 J0.0 ; łuk w lewo\nM05 M30                    ; stop wrzeciono, koniec programu",
+    "uwaga": "Symulacja przed cięciem (kolizje, podcięcia) oszczędza materiał i narzędzia. Postprocesor: tłumaczy uniwersalny G-code na dialekt konkretnej obrabiarki (Fanuc, Siemens). 5-osiowa obróbka CNC pozwala na skomplikowane kształty bez przekładania detalu."
+  },
+  "CAE": {
+    "ang": "Computer-Aided Engineering",
+    "pol": "Inżynieria wspomagana komputerowo",
+    "opis": "Symulacja i analiza numeryczna zachowania modelu pod różnymi obciążeniami zanim zostanie zbudowany fizyczny prototyp. Obejmuje MES (naprężenia, deformacje), CFD (przepływy płynów), analizę modalną (drgania własne), optymalizację topologii.",
+    "przyklad": "Ansys Mechanical: analiza statyczna belki\n  → mapa naprężeń Von Misesa → wykrycie punktu krytycznego\n\nOpenFOAM (CFD): symulacja opływu samolotu\n  → rozkład ciśnienia, punkty oderwania strugi\n\nNastran: analiza modalna silnika odrzutowego\n  → częstotliwości rezonansowe → unikanie rezonansu przy pracy\n\nNarzędzia darmowe: Code_Aster (MES), OpenFOAM (CFD), Calculix (MES)",
+    "uwaga": "Walidacja modelu numerycznego przez porównanie z danymi eksperymentalnymi jest kluczowa — 'garbage in, garbage out'. MES (FEM) dominuje w mechanice ciał stałych; MOS (FVM) w CFD."
+  },
+  "MES": {
+    "ang": "Finite Element Method (FEM)",
+    "pol": "Metoda Elementów Skończonych",
+    "opis": "Metoda numeryczna rozwiązywania równań różniczkowych cząstkowych przez dyskretyzację obszaru na małe elementy (trójkąty, czworościany) i aproksymację rozwiązania funkcjami kształtu na każdym z nich. Sformułowanie słabe (całkowe, Galerkina) obniża wymagania co do gładkości rozwiązania.",
+    "przyklad": "Belka pod obciążeniem skupionym:\n  1. Dyskretyzacja: podziel belkę na N elementów belkowych\n  2. Macierze sztywności K_e dla każdego elementu\n  3. Złożenie globalnej macierzy K, wektora sił F\n  4. Rozwiązaj: K·u = F  (ugięcia węzłów)\n  5. Z przemieszczeń policz naprężenia i odkształcenia\n\nOprogramowanie: Ansys, Abaqus, Code_Aster, FEniCS (Python)",
+    "uwaga": "Adaptacja h: zagęszczanie siatki (mniejsze elementy). Adaptacja p: wyższy stopień wielomianu funkcji kształtu. Macierze MES są rzadkie (sparse) — efektywne metody rozwiązywania (CG, MUMPS)."
+  },
+  "MRS": {
+    "ang": "Finite Difference Method (FDM)",
+    "pol": "Metoda Różnic Skończonych",
+    "opis": "Metoda numeryczna zastępująca pochodne w równaniach różniczkowych ilorazami różnicowymi obliczanymi na regularnej siatce węzłów. Prosta w implementacji, ale słabo radzi sobie z nieregularnymi geometriami.",
+    "przyklad": "Aproksymacje pochodnych:\n  f'(x)  ≈ [f(x+h) - f(x)] / h         (różnica w przód)\n  f'(x)  ≈ [f(x+h) - f(x-h)] / 2h      (centralna, dokładniejsza)\n  f''(x) ≈ [f(x+h) - 2f(x) + f(x-h)] / h²\n\nRównanie ciepła 1D (jawna MRS):\n  T_i^(n+1) = T_i^n + α·Δt/Δx² · (T_(i+1)^n - 2T_i^n + T_(i-1)^n)",
+    "uwaga": "Warunek stabilności schematu jawnego: α·Δt/Δx² ≤ 0,5 (analiza von Neumanna; dla równań hiperbolicznych analogiczny jest warunek CFL). FDTD (Finite-Difference Time-Domain) — odmiana MRS powszechna w elektromagnetyce (np. symulacje anten, propagacja fal EM). MRS lepsze niż MES dla prostych geometrii (kratki obliczeniowe)."
+  },
+  "MOS": {
+    "ang": "Finite Volume Method (FVM)",
+    "pol": "Metoda Objętości Skończonych",
+    "opis": "Metoda numeryczna oparta na bilansie strumieni przez ścianki małych objętości kontrolnych (komórek). Naturalnie zachowuje prawa zachowania (masy, pędu, energii) — dlatego dominuje w CFD.",
+    "przyklad": "Równanie ciągłości (bilans masy w komórce i):\n  ∂ρ/∂t · V_i = - Σ_f (ρ·u·A)_f\n  gdzie f = ścianki komórki, A = pole ścianki, u = prędkość normalna\n\nDyskretyzacja czasowa:\n  ρ_i^(n+1) = ρ_i^n - Δt/V_i · Σ_f (ρ·u·A)_f^n\n\nOprogramowanie: OpenFOAM (open-source), Ansys Fluent, STAR-CCM+",
+    "uwaga": "MOS (FVM) = domyślna metoda w CFD. MES dominuje w mechanice ciał stałych. Siatki MOS mogą być niestrukturalne (łatwa obsługa złożonych geometrii). OpenFOAM: darmowy, przemysłowy standard w open-source CFD."
+  },
+  "MEB": {
+    "ang": "Boundary Element Method (BEM)",
+    "pol": "Metoda Elementów Brzegowych",
+    "opis": "Metoda numeryczna dyskretyzująca TYLKO brzeg obszaru (nie jego wnętrze). Zmniejsza wymiar zadania o 1 (3D → 2D). Szczególnie efektywna dla obszarów nieskończonych i zagadnień akustycznych/potencjałowych.",
+    "przyklad": "Pole akustyczne wokół głośnika:\n  MES: musisz dyskretyzować całe powietrze wokół głośnika (ogromna siatka)\n  MEB: dyskretyzujesz tylko powierzchnię głośnika → mała macierz\n\nZagadnienia potencjałowe (elektrostatyka, grawitacja, przepływ potencjalny)\n  → naturalne zastosowanie BEM (równanie Laplace'a)",
+    "uwaga": "Wada BEM: macierze są GĘSTE (dense), w przeciwieństwie do rzadkich macierzy MES. Koszt pamięci O(n²). Metoda szybkiego wielobieguna (FMM) redukuje do O(n log n). BEM trudno stosować dla ośrodków niejednorodnych i nieliniowych, bo wymaga znanego rozwiązania podstawowego."
+  },
+  "CFD": {
+    "ang": "Computational Fluid Dynamics",
+    "pol": "Obliczeniowa mechanika płynów",
+    "opis": "Dziedzina CAE zajmująca się numeryczną symulacją przepływów płynów, gazów i zjawisk cieplnych. Dominująca metoda to MOS (FVM). Rozwiązuje równania Naviera-Stokesa lub ich uproszczone formy.",
+    "przyklad": "Symulacje CFD:\n  Aerodynamika: opływ samochodu F1 (siatka ~100M komórek)\n  Energetyka: spalanie w silniku odrzutowym\n  Budownictwo: przepływ wiatru wokół budynku\n  Medycyna: przepływ krwi przez zastawkę serca\n\nOprogramowanie:\n  OpenFOAM (open-source, Python/C++)\n  Ansys Fluent / CFX (komercyjne)\n  COMSOL Multiphysics (wielofizyczne)",
+    "uwaga": "Turbulencja = największe nierozwiązane zagadnienie mechaniki klasycznej. Modele turbulencji: k-ε, k-ω SST (inżynierskie), LES (dokładniejsze), DNS (dokładne, ogromny koszt). Walidacja przez pomiary PIV (Particle Image Velocimetry)."
+  },
+  "DDL": {
+    "ang": "Data Definition Language",
+    "pol": "Język definicji danych",
+    "opis": "Podzbiór SQL do definiowania struktury bazy danych — tworzenia, modyfikowania i usuwania tabel, indeksów, widoków i schematów. W większości RDBMS polecenia DDL są auto-commit.",
+    "przyklad": "CREATE TABLE users (\n    id   INT PRIMARY KEY AUTOINCREMENT,\n    name VARCHAR(100) NOT NULL,\n    email VARCHAR(200) UNIQUE\n);\nALTER TABLE users ADD COLUMN age INT;\nCREATE INDEX idx_email ON users(email);\nDROP TABLE users;  -- usuwa tabelę (nie tylko zawartość!)",
+    "uwaga": "DDL vs DML: DDL definiuje STRUKTURĘ, DML manipuluje DANYMI. PostgreSQL wyjątkowo opakowuje DDL w transakcje (można ROLLBACK). TRUNCATE zalicza się do DDL — czyści zawartość, nie strukturę."
+  },
+  "DML": {
+    "ang": "Data Manipulation Language",
+    "pol": "Język manipulacji danymi",
+    "opis": "Podzbiór SQL do pobierania i modyfikowania danych w tabelach. Wykonywane w ramach transakcji — można cofnąć przez ROLLBACK (o ile nie wykonano COMMIT).",
+    "przyklad": "-- Wstawianie:\nINSERT INTO users (name, email) VALUES ('Jan', 'j@x.pl');\n\n-- Aktualizacja:\nUPDATE users SET email='new@x.pl' WHERE id=1;\n\n-- Usuwanie wierszy (struktura zostaje!):\nDELETE FROM users WHERE age < 18;\n\n-- Zapytanie (DQL — podzbiór DML):\nSELECT name, email FROM users WHERE name LIKE 'J%' ORDER BY name;",
+    "uwaga": "DQL (Data Query Language, czyli SELECT) — niektórzy traktują osobno. Większość egzaminów łączy SELECT w DML. DCL (Data Control Language): GRANT / REVOKE — uprawnienia. TCL (Transaction Control): COMMIT / ROLLBACK / SAVEPOINT."
+  },
+  "FCFS": {
+    "ang": "First Come, First Served",
+    "pol": "Pierwszy przybyły — pierwszy obsłużony",
+    "opis": "Najprostszy algorytm planowania procesora: procesy obsługiwane w kolejności zgłoszenia (FIFO). Nie wywłaszczający — proces trzyma CPU do zakończenia lub blokady. Prosto implementowalny, ale nieefektywny.",
+    "przyklad": "Kolejka: P1(24ms) → P2(3ms) → P3(3ms)\nHarmonogram:   [P1────────24][P2─3][P3─3]\nCzasy oczekiwania: P1=0, P2=24, P3=27\nŚredni czas oczekiwania: (0+24+27)/3 = 17ms\n\nTen sam przykład SJF:\nHarmonogram:   [P2─3][P3─3][P1────────24]\nŚredni czas oczekiwania: (0+3+6)/3 = 3ms",
+    "uwaga": "Efekt konwoju (convoy effect): jeden długi proces blokuje wiele krótkich. FCFS jest sprawiedliwy w sensie kolejki, ale nieoptymalny pod względem średniego czasu oczekiwania."
+  },
+  "SJF": {
+    "ang": "Shortest Job First",
+    "pol": "Najpierw najkrótsze zadanie",
+    "opis": "Algorytm planowania CPU wybierający zawsze proces o najkrótszym przewidywanym czasie wykonania. Dowiedziono, że minimalizuje średni czas oczekiwania wśród algorytmów niewywłaszczających.",
+    "przyklad": "Procesy: P1(6ms), P2(3ms), P3(8ms), P4(7ms)\nKolejność SJF: P2(3) → P1(6) → P4(7) → P3(8)\nCzasy oczekiwania: 0, 3, 9, 16\nŚredni: (0+3+9+16)/4 = 7ms\n\nvs FCFS (kolejność P1,P2,P3,P4):\nCzasy oczekiwania: 0, 6, 9, 17\nŚredni: (0+6+9+17)/4 = 8ms",
+    "uwaga": "Problem praktyczny: długość kolejnego CPU burst jest nieznana z góry. Estymacja przez średnią wykładniczą: τ_(n+1) = α·t_n + (1-α)·τ_n. Wywłaszczający wariant = SRTF (Shortest Remaining Time First)."
+  },
+  "SOLID": {
+    "ang": "Single responsibility, Open-closed, Liskov substitution, Interface segregation, Dependency inversion",
+    "pol": "Pięć zasad projektowania obiektowego",
+    "opis": "Zestaw 5 zasad projektowania klas i modułów sformułowanych przez Roberta C. Martina (Uncle Bob). Prowadzą do kodu łatwego do testowania, rozszerzania i utrzymania.",
+    "przyklad": "S — Single Responsibility: UserService zarządza użytkownikami; EmailService wysyła maile\n    (nie łącz tych dwóch odpowiedzialności w jednej klasie)\n\nO — Open/Closed: dodajesz PDF export przez nową klasę PdfExporter\n    (nie modyfikujesz istniejącej klasy ReportGenerator)\n\nL — Liskov: PremiumUser extends User — nie może złamać kontraktu User\n    (np. rzucać wyjątków tam gdzie User ich nie rzuca)\n\nI — Interface Segregation: IPayable.pay() osobno od IPrintable.print()\n    (klasa nie powinna implementować metod, których nie używa)\n\nD — Dependency Inversion: OrderService wstrzykuje IPaymentGateway\n    (nie new StripeGateway() bezpośrednio — zależ od abstrakcji)",
+    "uwaga": "SOLID to wskazówki, nie dogmaty. Nadmierne stosowanie prowadzi do over-engineering. Najczęściej łamana zasada: S (klasy bogów, god objects). Źródło: Robert C. Martin, artykuł 'Design Principles and Design Patterns' (2000) i książka 'Agile Software Development' (2002); nazwę SOLID ukuł Michael Feathers."
+  },
+  "GRASP": {
+    "ang": "General Responsibility Assignment Software Patterns",
+    "pol": "Ogólne wzorce przypisywania odpowiedzialności w oprogramowaniu",
+    "opis": "Zbiór 9 wzorców/zasad (Craig Larman, 1997) określających, która klasa powinna być odpowiedzialna za dany obowiązek. Uzupełniają SOLID — odpowiadają na pytanie 'kto to powinien robić?'.",
+    "przyklad": "Low Coupling — Order nie importuje klasy Email; używa interfejsu INotifier\n  → zmiana kanału powiadomień bez modyfikacji Order\n\nHigh Cohesion — klasa Invoice tylko fakturuje, nie zarządza bazą\n  → każda klasa ma jedną, spójną odpowiedzialność\n\nInformation Expert — Order oblicza sumę (bo zna swoje pozycje)\n  → przypisuj odpowiedzialność klasie z potrzebnymi danymi",
+    "uwaga": "9 wzorców GRASP: Information Expert, Creator, Controller, Low Coupling, High Cohesion, Polymorphism, Pure Fabrication, Indirection, Protected Variations. Low Coupling + High Cohesion = najbardziej egzaminowe."
+  }
+}

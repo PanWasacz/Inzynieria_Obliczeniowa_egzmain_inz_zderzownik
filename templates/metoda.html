@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Metoda i liczby — Zderzeniownik{% endblock %}
+{% block content %}
+
+<h1 class="h3 mb-4">Metoda zderzeniowa i liczby</h1>
+
+<div class="row g-4">
+
+  <!-- Opis metody -->
+  <div class="col-lg-7">
+    <div class="tn-card p-4 h-100">
+      <h5 class="mb-3" style="color:var(--tn-accent);">Jak działa metoda</h5>
+      <div style="white-space:pre-wrap;line-height:1.75;font-size:.93rem;color:var(--tn-text);">
+        {%- set tekst = tekst_metody -%}
+        {%- set tekst = tekst|replace('[b]', '<strong>')|replace('[/b]', '</strong>') -%}
+        {{ tekst|safe }}
+      </div>
+    </div>
+  </div>
+
+  <!-- Kształty cyfr -->
+  <div class="col-lg-5">
+    <div class="tn-card p-4 mb-4">
+      <h5 class="mb-3" style="color:var(--tn-warn);">System kształtów cyfr</h5>
+      <div class="row g-2 mb-4">
+        {% for cyfra, ksztalt in ksztalty.items() %}
+        <div class="col-6">
+          <div class="d-flex align-items-center gap-2 p-2" style="background:rgba(255,255,255,.04);border-radius:6px;">
+            <span style="font-size:1.4rem;font-weight:700;color:var(--tn-warn);width:28px;text-align:center;">{{ cyfra }}</span>
+            <span style="font-size:.88rem;color:var(--tn-text);">{{ ksztalt }}</span>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <div style="color:var(--tn-muted);font-size:.85rem;" class="mb-2">
+        Wpisz liczbę z materiału (np. 65535, 1024, 48):
+      </div>
+      <form method="post" class="d-flex gap-2">
+        <input type="text" name="liczba" class="form-control" value="{{ liczba }}"
+               placeholder="Liczba…" pattern="[0-9]*" inputmode="numeric">
+        <button type="submit" class="btn btn-tn-primary">Pokaż</button>
+      </form>
+
+      {% if wynik %}
+      <div class="mt-3 p-3" style="background:rgba(224,175,104,.1);border:1px solid rgba(224,175,104,.3);border-radius:8px;">
+        <div class="d-flex flex-wrap gap-3">
+          {% for cyfra, ksztalt in wynik %}
+          <div class="text-center">
+            <div style="font-size:1.6rem;font-weight:700;color:var(--tn-warn);">{{ cyfra }}</div>
+            <div style="font-size:.8rem;color:var(--tn-text);">{{ ksztalt }}</div>
+          </div>
+          {% if not loop.last %}
+          <div style="color:var(--tn-muted);align-self:center;font-size:1.2rem;">+</div>
+          {% endif %}
+          {% endfor %}
+        </div>
+        <div class="mt-2" style="font-size:.83rem;color:var(--tn-muted);">
+          Połącz te obrazy zderzeniem — tak jak zwykłe pojęcia.
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+</div>
+{% endblock %}

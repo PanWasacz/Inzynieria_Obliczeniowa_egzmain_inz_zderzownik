@@ -1,0 +1,32 @@
+// Uruchom: node testy/srs.test.mjs — porównuje JS z app/srs.py na tych samych sekwencjach ocen.
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { nastepnyStan, STAN_POCZATKOWY, dodajDni, passa } from '../strona/srs.js';
+
+const sekwencje = [[3, 3, 3, 3, 3], [4, 4, 4, 4], [1, 3, 2, 4, 3, 1, 3], [2, 2, 2, 2, 2, 2], [3, 1, 1, 1, 4]];
+const py = JSON.parse(execFileSync('python', ['-c', `
+import json, sys
+sys.path.insert(0, '.')
+from app.srs import StanSRS, nastepny_stan
+out = []
+for seq in ${JSON.stringify(sekwencje)}:
+    s = StanSRS(2.5, 0, 0); kroki = []
+    for o in seq:
+        s = nastepny_stan(s, o); kroki.append([s.ease, s.interval, s.repetitions])
+    out.append(kroki)
+print(json.dumps(out))`], { encoding: 'utf-8' }));
+
+sekwencje.forEach((seq, i) => {
+  let s = { ...STAN_POCZATKOWY };
+  seq.forEach((o, j) => {
+    s = nastepnyStan(s, o);
+    assert.deepEqual([s.ease, s.interval, s.repetitions], py[i][j], `sekwencja ${seq}, krok ${j}`);
+  });
+});
+
+assert.equal(dodajDni('2026-12-31', 1), '2027-01-01');
+assert.equal(dodajDni('2026-03-01', -1), '2026-02-28');
+assert.equal(passa(['2026-12-04', '2026-12-03', '2026-12-01'], '2026-12-04'), 2);
+assert.equal(passa(['2026-12-03', '2026-12-02'], '2026-12-04'), 2); // dziś jeszcze nic — liczymy od wczoraj
+assert.equal(passa([], '2026-12-04'), 0);
+console.log('OK: SM-2 w JS zgodny z app/srs.py');

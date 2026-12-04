@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Sesja nauki — Zderzeniownik{% endblock %}
+{% block content %}
+
+<h1 class="h3 mb-1">Sesja nauki</h1>
+<p style="color:var(--tn-muted);" class="mb-4">
+  Nowe pojęcie widzisz pierwszy raz? Najpierw je poznajesz — dopiero potem testujemy pamięć.
+</p>
+
+<!-- Szybki start -->
+<div class="tn-card p-4 mb-4">
+  <h6 class="mb-3" style="color:var(--tn-warn);">⚡ Szybki start</h6>
+  <p style="color:var(--tn-muted);font-size:.88rem;" class="mb-3">
+    Wybierz liczbę kart na dziś (zaległe powtórki + nowe do uzupełnienia limitu).
+  </p>
+  <form method="post" action="{{ url_for('sesja_start') }}" class="d-inline">
+    <input type="hidden" name="tryb" value="szybka">
+    <input type="hidden" name="rozdzial" value="Wszystkie">
+    {% for n in [3, 5, 10, 15, 20] %}
+    <button type="submit" name="n" value="{{ n }}" class="btn btn-tn-warn me-2 mb-2">
+      {{ n }} kart
+    </button>
+    {% endfor %}
+  </form>
+</div>
+
+<!-- Sesja własna -->
+<div class="tn-card p-4">
+  <h6 class="mb-3" style="color:var(--tn-accent);">🎛 Własna sesja</h6>
+  <form method="post" action="{{ url_for('sesja_start') }}">
+    <input type="hidden" name="tryb" value="sesja">
+
+    <div class="mb-3">
+      <label class="form-label" style="color:var(--tn-muted);font-size:.88rem;">Rozdział</label>
+      <select name="rozdzial" class="form-select">
+        <option value="Wszystkie">Wszystkie rozdziały</option>
+        {% for r in rozdzialy %}
+        <option value="{{ r }}">{{ r }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-sm-4">
+        <label class="form-label" style="color:var(--tn-muted);font-size:.88rem;">Maks. zaległych powtórek</label>
+        <input type="number" name="limit" value="20" min="0" max="200" class="form-control">
+      </div>
+      <div class="col-6 col-sm-4">
+        <label class="form-label" style="color:var(--tn-muted);font-size:.88rem;">Maks. nowych pojęć</label>
+        <input type="number" name="nowe" value="8" min="0" max="50" class="form-control">
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-tn-primary">▶ Rozpocznij sesję</button>
+  </form>
+</div>
+
+{% endblock %}

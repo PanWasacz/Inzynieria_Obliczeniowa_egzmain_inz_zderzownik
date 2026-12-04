@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Dodaj pojęcie — Zderzeniownik{% endblock %}
+{% block content %}
+
+<h1 class="h3 mb-1">Dodaj własne pojęcie</h1>
+<p style="color:var(--tn-muted);" class="mb-4">Np. coś z wykładu, czego nie ma jeszcze w banku pojęć.</p>
+
+{% if error %}
+<div class="tn-alert-danger mb-3">{{ error }}</div>
+{% endif %}
+{% if success %}
+<div class="tn-alert-ok mb-3">✅ {{ success }}</div>
+{% endif %}
+
+<div class="tn-card p-4">
+  <form method="post">
+    <div class="mb-3">
+      <label class="form-label" style="color:var(--tn-muted);font-size:.88rem;">Rozdział</label>
+      <input list="rozdzialy-list" name="rozdzial" class="form-control"
+             placeholder="Np. 14. Przetwarzanie równoległe i rozproszone" required>
+      <datalist id="rozdzialy-list">
+        {% for r in rozdzialy %}
+        <option value="{{ r }}">
+        {% endfor %}
+      </datalist>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" style="color:var(--tn-muted);font-size:.88rem;">Temat / pojęcie</label>
+      <input type="text" name="temat" class="form-control"
+             placeholder="Np. MPI_Bcast" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" style="color:var(--tn-muted);font-size:.88rem;">Kluczowy fakt do zapamiętania</label>
+      <textarea name="fakt" class="form-control" rows="3"
+                placeholder="Krótko i konkretnie — to pojawi się na karcie." required></textarea>
+    </div>
+
+    <div class="mb-4">
+      <label class="form-label" style="color:var(--tn-muted);font-size:.88rem;">
+        Zderzenie (opcjonalnie — możesz dodać później w trakcie sesji)
+      </label>
+      <textarea name="mnemonik" class="form-control" rows="2"
+                placeholder="Absurdalna scena łącząca pojęcie z faktem…"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-tn-ok">💾 Zapisz pojęcie</button>
+  </form>
+</div>
+
+{% endblock %}
