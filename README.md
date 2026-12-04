@@ -1,6 +1,9 @@
 # 💥 Zderzeniownik
 
-Aplikacja (okienkowa + terminalowa) do nauki na **egzamin inżynierski**
+**▶ Wersja online: https://inzynieria-obliczeniowa-egzmain-inz-zderzownik.malopolanie-zhr.workers.dev**
+(działa w przeglądarce, bez instalacji; postęp zapisuje się w tej przeglądarce)
+
+Aplikacja (okienkowa + terminalowa + strona WWW) do nauki na **egzamin inżynierski**
 (Inżynieria Obliczeniowa, AGH) metodą zderzeniową połączoną z powtórkami
 rozłożonymi w czasie (algorytm SM-2 — ten sam rodzaj co w Anki).
 
