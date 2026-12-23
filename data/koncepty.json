@@ -282,7 +282,7 @@
   {
     "rozdzial": "3. Architektury komputerów",
     "temat": "Branch prediction",
-    "fakt": "błędna predykcja skoku wymusza opróżnienie potoku - koszt kilku-kilkunastu cykli",
+    "fakt": "błędna predykcja skoku wymusza opróżnienie potoku - koszt kilkunastu cykli (w nowych procesorach ok. 12-20)",
     "teoria": "Procesor zgaduje wynik skoku i liczy dalej na zapas, żeby potok nie stał. Najgorsze są warunki o losowym wyniku.",
     "przyklad": "Pętla „if (t[i] > 128) suma += t[i]” potrafi działać kilka razy szybciej na danych posortowanych, bo wynik warunku łatwo przewidzieć."
   },
@@ -395,8 +395,8 @@
     "rozdzial": "4. Algorytmy i struktury danych",
     "temat": "Sortowanie szybkie (quicksort)",
     "fakt": "wybiera pivot, dzieli tablicę na mniejsze/większe od niego, rekurencja na częściach; średnio O(n log n), pesymistycznie O(n²) (np. zły pivot na posortowanych danych); niestabilne",
-    "teoria": "W praktyce jeden z najszybszych, bo działa w miejscu i dobrze wykorzystuje cache. Przed O(n²) chroni losowy pivot lub mediana z trzech.",
-    "przyklad": "[5, 2, 8, 1, 9], pivot 5 → [2, 1] 5 [8, 9] → sortujemy obie części → [1, 2, 5, 8, 9]. std::sort łączy quicksort z heapsortem."
+    "teoria": "W praktyce jeden z najszybszych, bo działa w miejscu i dobrze wykorzystuje cache. Losowy pivot lub mediana z trzech sprawiają, że O(n²) jest bardzo mało prawdopodobne, ale go nie wykluczają.",
+    "przyklad": "[5, 2, 8, 1, 9], pivot 5 → [2, 1] 5 [8, 9] → sortujemy obie części → [1, 2, 5, 8, 9]. std::sort to zwykle introsort: gdy rekurencja jest za głęboka, przechodzi na heapsort i gwarantuje O(n log n)."
   },
   {
     "rozdzial": "4. Algorytmy i struktury danych",
@@ -417,7 +417,7 @@
     "temat": "Tablica mieszająca (hash table)",
     "fakt": "funkcja skrótu zamienia klucz na indeks; wyszukiwanie średnio O(1), pesymistycznie O(n); kolizje rozwiązuje się listami lub adresowaniem otwartym",
     "teoria": "Najszybszy sposób szukania po kluczu, ale bez porządku elementów. Po zapełnieniu powyżej progu tablica jest powiększana i przeliczana (rehashing).",
-    "przyklad": "h(k) = k mod 7: klucz 15 → 1, klucz 22 → 1, czyli kolizja, więc oba trafiają na listę w komórce 1. Tak działa dict w Pythonie i std::unordered_map (szczegóły kolizji się różnią)."
+    "przyklad": "h(k) = k mod 7: klucz 15 → 1, klucz 22 → 1, czyli kolizja, więc oba trafiają na listę w komórce 1 (tak robi zwykle std::unordered_map). Przy adresowaniu otwartym 22 szuka innej wolnej komórki - tak działa dict w Pythonie."
   },
   {
     "rozdzial": "4. Algorytmy i struktury danych",
@@ -501,7 +501,7 @@
     "temat": "Monitor",
     "fakt": "tylko jeden proces naraz może być w środku; ma kolejki condition z operacjami wait/signal",
     "teoria": "Wygodniejszy od semaforów, bo blokadą zajmuje się język, więc trudniej o pomyłkę. Po obudzeniu warunek sprawdza się ponownie w pętli while.",
-    "przyklad": "synchronized void wez() {        // Java\n  while (bufor.isEmpty()) wait();\n  bufor.remove(); notifyAll();\n}"
+    "przyklad": "synchronized void wez() throws InterruptedException {  // Java\n  while (bufor.isEmpty()) wait();\n  bufor.remove(); notifyAll();\n}"
   },
   {
     "rozdzial": "5. Systemy operacyjne",
@@ -543,7 +543,7 @@
     "temat": "Klasyfikacja systemów operacyjnych",
     "fakt": "wsadowe i interakcyjne; jedno- i wielozadaniowe; czasu rzeczywistego (RTOS): twarde - przekroczenie terminu to awaria, miękkie - dopuszczalne małe opóźnienia; sieciowe i rozproszone; wbudowane i mobilne",
     "teoria": "W RTOS nie chodzi o szybkość, tylko o gwarancję, że odpowiedź przyjdzie na czas.",
-    "przyklad": "Twardy RTOS: sterownik poduszki powietrznej (VxWorks, FreeRTOS). Miękki: odtwarzanie wideo. Jednozadaniowy: MS-DOS. Mobilny: Android."
+    "przyklad": "Twardy RTOS: sterownik poduszki powietrznej (w autach systemy certyfikowane, np. AUTOSAR OS). Miękki: odtwarzanie wideo. Jednozadaniowy: MS-DOS. Mobilny: Android."
   },
   {
     "rozdzial": "5. Systemy operacyjne",
@@ -774,7 +774,7 @@
     "temat": "Bazy kolumnowe",
     "fakt": "rodziny kolumn (wide-column), np. Cassandra, HBase: wiersze z elastycznym zestawem kolumn, rozproszone, bardzo szybki zapis; nie mylić z kolumnowymi bazami analitycznymi (ClickHouse), które fizycznie zapisują dane kolumnami",
     "teoria": "Dobre, gdy zapisów jest bardzo dużo, a zapytania znamy z góry. Skaluje się przez dokładanie serwerów.",
-    "przyklad": "Miliony czujników zapisujących temperaturę co sekundę: Cassandra, klucz = czujnik + czas. Suma sprzedaży z miliarda wierszy: ClickHouse."
+    "przyklad": "Miliony czujników zapisujących temperaturę co sekundę: Cassandra, klucz = czujnik + czas. Co innego baza analityczna, np. ClickHouse: suma sprzedaży z miliarda wierszy, bo czyta tylko jedną kolumnę."
   },
   {
     "rozdzial": "7. Podstawy baz danych",
@@ -788,7 +788,7 @@
     "temat": "Normalizacja 1NF / 2NF / 3NF",
     "fakt": "1NF - wartości atomowe; 2NF - 1NF + każdy atrybut niekluczowy zależy od CAŁEGO klucza; 3NF - 2NF + brak zależności przechodnich (atrybut niekluczowy nie zależy od innego niekluczowego)",
     "teoria": "Usuwa powtórzenia, a z nimi anomalie: zmiana w jednym miejscu, dane nie giną przy usuwaniu. Hurtownie danych celowo denormalizuje się dla szybkości odczytu.",
-    "przyklad": "Student(indeks, nazwisko, kod, miasto): indeks → kod → miasto\nTo zależność przechodnia, łamie 3NF. Podział:\nStudent(indeks, nazwisko, kod) + Kody(kod, miasto)"
+    "przyklad": "Student(indeks, nazwisko, kod, miasto): indeks → kod → miasto\nTo zależność przechodnia, łamie 3NF (zakładamy: jeden kod = jedno miasto). Podział:\nStudent(indeks, nazwisko, kod) + Kody(kod, miasto)"
   },
   {
     "rozdzial": "7. Podstawy baz danych",
@@ -1040,7 +1040,7 @@
     "temat": "ICMP",
     "fakt": "protokół diagnostyczny (ping, traceroute), zgłasza błędy typu 'Destination Unreachable'",
     "teoria": "Nie przenosi danych użytkownika, tylko informacje o stanie sieci. Działa w warstwie sieciowej razem z IP.",
-    "przyklad": "ping 8.8.8.8 mierzy czas odpowiedzi. traceroute wysyła pakiety z TTL = 1, 2, 3..., a każdy kolejny router odsyła „Time Exceeded” i zdradza swój adres."
+    "przyklad": "ping 8.8.8.8 mierzy czas odpowiedzi. traceroute (Linux domyślnie UDP, Windows tracert ICMP) wysyła pakiety z TTL = 1, 2, 3..., a każdy kolejny router odsyła „Time Exceeded” i zdradza swój adres."
   },
   {
     "rozdzial": "9. Sieci komputerowe",
@@ -1088,7 +1088,7 @@
     "rozdzial": "9. Sieci komputerowe",
     "temat": "HTTP i HTTPS",
     "fakt": "protokół żądanie-odpowiedź, bezstanowy; metody: GET (pobierz), POST (wyślij), PUT (zastąp), DELETE (usuń); kody: 2xx sukces, 3xx przekierowanie, 4xx błąd klienta, 5xx błąd serwera; HTTPS = HTTP + szyfrowanie TLS",
-    "teoria": "Skoro protokół nie pamięta poprzednich żądań, logowanie utrzymują ciasteczka lub tokeny. Porty: 80 i 443.",
+    "teoria": "Skoro protokół nie pamięta poprzednich żądań, logowanie utrzymują ciasteczka lub tokeny. Porty: 80 i 443. HTTP/1.1 i HTTP/2 działają na TCP, a HTTP/3 na QUIC, czyli UDP.",
     "przyklad": "GET /produkty/5 → 200 i dane. Zły adres → 404. Brak uprawnień → 403. Awaria na serwerze → 500."
   },
   {
@@ -1192,7 +1192,7 @@
   {
     "rozdzial": "10. Metody numeryczne",
     "temat": "Eliminacja Gaussa",
-    "fakt": "sprowadza układ Ax = b do macierzy trójkątnej, a potem liczy niewiadome od końca (podstawianie wsteczne); koszt ok. n³/3; wybór elementu głównego chroni przed dzieleniem przez małą liczbę",
+    "fakt": "sprowadza układ Ax = b do macierzy trójkątnej, a potem liczy niewiadome od końca (podstawianie wsteczne); koszt ok. n³/3 mnożeń (ok. 2n³/3 wszystkich działań); wybór elementu głównego chroni przed dzieleniem przez małą liczbę",
     "teoria": "Podstawowa metoda dokładna dla niedużych, gęstych układów, np. siły w prętach kratownicy lub prądy w obwodzie.",
     "przyklad": "2x +  y = 4\n4x + 5y = 14\nDrugi wiersz − 2·pierwszy: 3y = 6, więc y = 2, a potem x = 1."
   },
@@ -1206,7 +1206,7 @@
   {
     "rozdzial": "10. Metody numeryczne",
     "temat": "Rozkład Cholesky'ego",
-    "fakt": "A = L·Lᵀ dla macierzy symetrycznej, dodatnio określonej; ok. 2 razy tańszy niż LU (n³/6 mnożeń) i stabilny bez wyboru elementu głównego",
+    "fakt": "A = L·Lᵀ dla macierzy symetrycznej, dodatnio określonej; ok. 2 razy tańszy niż LU (n³/6 mnożeń, ok. n³/3 wszystkich działań) i stabilny bez wyboru elementu głównego",
     "teoria": "Naturalny wybór w MES, bo macierz sztywności po uwzględnieniu podparcia jest zwykle symetryczna i dodatnio określona. Nieudany rozkład to też sprawdzian, że macierz taka nie jest.",
     "przyklad": "[4 2]   [2 0] [2 1]\n[2 5] = [1 2]·[0 2]"
   },
@@ -1417,7 +1417,7 @@
     "rozdzial": "13. Statystyczna analiza danych",
     "temat": "Skośność rozkładu",
     "fakt": "miara asymetrii rozkładu: dodatnia = długi prawy ogon, ujemna = długi lewy ogon; rozkład symetryczny ma skośność 0",
-    "teoria": "Podpowiada, czy średnia dobrze opisuje dane. Przy silnej skośności lepsza jest mediana. Przy długim prawym ogonie zwykle moda < mediana < średnia.",
+    "teoria": "Podpowiada, czy średnia dobrze opisuje dane. Przy silnej skośności lepsza jest mediana. Przy długim prawym ogonie zwykle moda < mediana < średnia, ale są wyjątki, głównie dla danych dyskretnych.",
     "przyklad": "Zarobki: większość blisko średnich kwot, kilka bardzo wysokich. Skośność dodatnia, średnia zawyżona względem mediany."
   },
   {
@@ -1467,7 +1467,7 @@
     "temat": "Test Shapiro-Wilka",
     "fakt": "sprawdza normalność rozkładu, dobry nawet dla małych prób",
     "teoria": "H0: dane mają rozkład normalny. Używany przed testem t lub ANOVA. Przy ogromnych próbach wykrywa nawet nieistotne odchylenia, więc warto spojrzeć też na wykres Q-Q.",
-    "przyklad": "p = 0,34 > 0,05: brak podstaw do odrzucenia normalności, można użyć testu t. p = 0,01: rozkład nie jest normalny, np. test Manna-Whitneya."
+    "przyklad": "p = 0,34 > 0,05: brak podstaw do odrzucenia normalności, można użyć testu t. p = 0,01: odrzucamy normalność. Wtedy dwie grupy niezależne: test Manna-Whitneya, pary: Wilcoxona, 3 i więcej grup: Kruskala-Wallisa."
   },
   {
     "rozdzial": "13. Statystyczna analiza danych",
@@ -1627,7 +1627,7 @@
     "rozdzial": "14. Przetwarzanie równoległe i rozproszone",
     "temat": "Komunikacja w MPI",
     "fakt": "punkt-punkt: MPI_Send i MPI_Recv (blokujące), Isend i Irecv (nieblokujące, kończy je Wait); grupowa: Bcast (jeden do wszystkich), Scatter (rozdaj części), Gather (zbierz), Reduce (połącz, np. suma), Barrier",
-    "teoria": "Funkcje grupowe są prostsze i zwykle szybsze od ręcznych pętli. Nieblokujące pozwalają liczyć w czasie przesyłania i unikać zakleszczeń.",
+    "teoria": "Funkcje grupowe są prostsze i zwykle szybsze od ręcznych pętli. MPI_Send może wrócić przed odbiorem, jeśli wiadomość trafi do bufora - nie wolno na to liczyć. Nieblokujące pozwalają liczyć w czasie przesyłania i unikać zakleszczeń.",
     "przyklad": "Średnia z milionów liczb: Scatter rozdaje fragmenty, każdy proces liczy swoją sumę, Reduce z MPI_SUM składa wynik w procesie 0."
   },
   {
@@ -1691,7 +1691,7 @@
     "temat": "Metoda Powella",
     "fakt": "bezgradientowa; jedna iteracja to n kolejnych minimalizacji jednowymiarowych, po czym najstarszy kierunek zastępuje się kierunkiem wypadkowego przesunięcia - kierunki stają się wzajemnie sprzężone",
     "teoria": "Sprzężone kierunki nie psują sobie nawzajem postępu, więc dla funkcji kwadratowej wystarcza skończona liczba kroków. Dobra, gdy nie ma gradientu, a funkcja jest w miarę gładka.",
-    "przyklad": "Dwie zmienne: minimalizuj po x, potem po y, a trzeci kierunek to linia od punktu startowego do osiągniętego. Dalej używa się go zamiast najstarszego. SciPy: method='Powell'."
+    "przyklad": "Dwie zmienne: minimalizuj po x, potem po y, a trzeci kierunek to linia od punktu startowego do osiągniętego. Dalej używa się go zamiast najstarszego (są też warianty, w których wypada kierunek największego spadku)."
   },
   {
     "rozdzial": "15. Optymalizacja",
@@ -1732,7 +1732,7 @@
     "rozdzial": "15. Optymalizacja",
     "temat": "Mnożniki Lagrange'a i warunki KKT",
     "fakt": "ograniczenia równościowe: szukamy punktu stacjonarnego L = f + λ·h; KKT dodaje ograniczenia nierównościowe g ≤ 0: mnożnik μ ≥ 0 oraz μ·g = 0 (ograniczenie działa albo jego mnożnik jest zerem)",
-    "teoria": "Zamienia zadanie z ograniczeniami na układ równań. Mnożnik mówi, ile zyskamy, luzując ograniczenie.",
+    "teoria": "Zamienia zadanie z ograniczeniami na układ równań. Mnożnik mówi, ile zyskamy, luzując ograniczenie. KKT są konieczne, gdy ograniczenia są regularne, a wystarczające w zadaniach wypukłych.",
     "przyklad": "Min x² + y² przy x + y = 2: 2x + λ = 0 i 2y + λ = 0, więc x = y = 1. Geometrycznie: punkt prostej najbliższy zera."
   },
   {
