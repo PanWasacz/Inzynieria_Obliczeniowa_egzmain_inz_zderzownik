@@ -7,7 +7,7 @@ Aplikacja (okienkowa + terminalowa + strona WWW) do nauki na **egzamin inżynier
 (Inżynieria Obliczeniowa, AGH) metodą zderzeniową połączoną z powtórkami
 rozłożonymi w czasie (algorytm SM-2 — ten sam rodzaj co w Anki).
 
-Zawiera gotowy bank **172 pojęć** (fakty sprawdzone z notatkami `baza_szczegolowo`) wyciągniętych z Twojego zestawu 17 tematów
+Zawiera gotowy bank **281 pojęć** (fakty sprawdzone z notatkami `baza_szczegolowo`) wyciągniętych z Twojego zestawu 17 tematów
 egzaminacyjnych (algorytmy, architektura komputerów, systemy operacyjne,
 OOP, bazy danych, projektowanie oprogramowania, sieci, metody numeryczne,
 statystyka, przetwarzanie równoległe, optymalizacja, grafika, narzędzia
@@ -32,7 +32,9 @@ Cloudflare Pages albo GitHub Pages (patrz „Publikacja strony” niżej).
   następne. Nowe pojęcie najpierw czytasz, po 3 kartach wraca jako test.
   „Nie pamiętam” wraca po 3 kartach, „Trudne” po 6, pierwsze „Dobrze” po 12,
   a w kolejne dni powtórki ustala SM-2 (zaległe mają pierwszeństwo przed nowymi).
-- Klawiatura: spacja odsłania fakt i przechodzi dalej, 1–4 to ocena.
+- „Już to umiem” od razu zalicza pojęcie do opanowanych; wróci sprawdzić po 21 dniach.
+- Pod faktem jest krótka teoria i przykład (pola `teoria` i `przyklad`, tylko na stronie).
+- Klawiatura: spacja odsłania fakt i przechodzi dalej, 1–4 to ocena, 5 to „Już to umiem”.
 
 Lokalnie (przeglądarka nie wczyta danych z `file://`):
 
@@ -149,7 +151,7 @@ zderzeniownik/
 ├── index.html               # strona statyczna (wersja w przeglądarce)
 ├── strona/                  # app.js, srs.js (SM-2 jak w app/srs.py), style.css
 ├── testy/srs.test.mjs       # zgodność SM-2: JS vs Python
-├── data/koncepty.json       # bank 172 pojęć (rozdział, temat, fakt)
+├── data/koncepty.json       # bank 281 pojęć (rozdział, temat, fakt, teoria, przykład)
 ├── data/skroty.json         # słownik 32 skrótów (wspólny dla CLI i strony)
 ├── app/
 │   ├── gui_app.py            # aplikacja okienkowa (ttkbootstrap + matplotlib)
@@ -163,7 +165,7 @@ zderzeniownik/
 
 Chcesz rozbudować bank pojęć o kolejne materiały (np. slajdy z wykładów)?
 Dopisz wpisy w `data/koncepty.json` w formacie
-`{"rozdzial": "...", "temat": "...", "fakt": "..."}` i uruchom ponownie
+`{"rozdzial": "...", "temat": "...", "fakt": "...", "teoria": "...", "przyklad": "..."}` i uruchom ponownie
 `python main.py importuj` (albo po prostu odpal `python gui.py` — bank
 wczytuje się automatycznie przy starcie). Nowe pojęcia zostaną dodane, a
 jeśli zmienisz treść `fakt` dla pojęcia, które już masz w bazie, jego opis

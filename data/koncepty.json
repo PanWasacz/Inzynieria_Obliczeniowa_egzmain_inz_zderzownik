@@ -2,861 +2,1968 @@
   {
     "rozdzial": "1. Podstawy informatyki",
     "temat": "Algorytm - poprawność częściowa vs całkowita",
-    "fakt": "częściowa: JEŚLI się zatrzyma, wynik jest OK; całkowita: ZAWSZE się zatrzyma I wynik jest OK"
+    "fakt": "częściowa: JEŚLI się zatrzyma, wynik jest OK; całkowita: ZAWSZE się zatrzyma I wynik jest OK",
+    "teoria": "Tak uzasadnia się, że algorytm działa. Częściową poprawność dowodzi się niezmiennikiem pętli (warunek prawdziwy przed i po każdym obrocie), a własność stopu - wielkością, która w każdym kroku maleje.",
+    "przyklad": "Suma tablicy: niezmiennik „po i krokach s = suma pierwszych i elementów”. Stop: licznik n−i maleje do 0, więc pętla musi się skończyć."
   },
   {
     "rozdzial": "1. Podstawy informatyki",
     "temat": "Metoda dziel i zwyciężaj",
-    "fakt": "dzieli problem na niezależne podproblemy tego samego typu i scala częściowe rozwiązania"
+    "fakt": "dzieli problem na niezależne podproblemy tego samego typu i scala częściowe rozwiązania",
+    "teoria": "Trzy kroki: podziel, rozwiąż rekurencyjnie, połącz. Opłaca się, gdy łączenie jest tanie. Gdy podproblemy się powtarzają, lepsze jest programowanie dynamiczne.",
+    "przyklad": "Merge sort: T(n) = 2T(n/2) + O(n), czyli O(n log n). Inne: quicksort, wyszukiwanie binarne, szybkie potęgowanie, FFT."
   },
   {
     "rozdzial": "1. Podstawy informatyki",
     "temat": "Algorytm zachłanny",
-    "fakt": "w każdym kroku wybiera lokalnie najlepszą opcję; w ogólności NIE gwarantuje optimum globalnego (wyjątki z dowodem: Kruskal, Prim, Dijkstra, kodowanie Huffmana)"
+    "fakt": "w każdym kroku wybiera lokalnie najlepszą opcję; w ogólności NIE gwarantuje optimum globalnego (wyjątki z dowodem: Kruskal, Prim, Dijkstra, kodowanie Huffmana)",
+    "teoria": "Szybki i prosty, bo nigdy nie cofa decyzji. Daje optimum tylko wtedy, gdy lokalny wybór zawsze prowadzi do globalnego i problem ma optymalną podstrukturę.",
+    "przyklad": "Wydanie 6 zł nominałami {1, 3, 4}: zachłannie 4+1+1 (3 monety), a optymalnie 3+3 (2 monety). Dla nominałów 1, 2, 5 zachłanność działa."
   },
   {
     "rozdzial": "1. Podstawy informatyki",
     "temat": "Złożoność O(log n)",
-    "fakt": "typowa dla wyszukiwania binarnego - za każdym krokiem problem maleje o połowę"
+    "fakt": "typowa dla wyszukiwania binarnego - za każdym krokiem problem maleje o połowę",
+    "teoria": "Pojawia się, gdy każdy krok odrzuca stałą część danych. Dlatego nawet ogromne dane wymagają niewielu kroków.",
+    "przyklad": "Milion posortowanych elementów: wyszukiwanie binarne potrzebuje ok. 20 porównań, liniowe nawet miliona. Podobnie operacje na drzewie AVL."
   },
   {
     "rozdzial": "1. Podstawy informatyki",
     "temat": "Złożoność O(n!)",
-    "fakt": "przegląd wszystkich permutacji, np. problem komiwojażera"
+    "fakt": "przegląd wszystkich permutacji, np. problem komiwojażera",
+    "teoria": "Rośnie szybciej niż wykładnicza, więc pełny przegląd działa tylko dla kilkunastu elementów. Dla większych danych używa się programowania dynamicznego albo heurystyk.",
+    "przyklad": "10! ≈ 3,6 mln, ale 20! ≈ 2,4·10¹⁸. Komiwojażera z 50 miastami rozwiązuje się np. algorytmem genetycznym lub metodą 2-opt."
   },
   {
     "rozdzial": "1. Podstawy informatyki",
     "temat": "Notacje O, Ω, Θ — UWAGA korekta",
-    "fakt": "to granice wzrostu funkcji (górna/dolna/dokładna) - to NIE są synonimy best/average/worst case!"
+    "fakt": "to granice wzrostu funkcji (górna/dolna/dokładna) - to NIE są synonimy best/average/worst case!",
+    "teoria": "Służą do porównywania algorytmów niezależnie od komputera. Dowolny przypadek (najlepszy, średni, najgorszy) można opisać każdą z tych notacji.",
+    "przyklad": "3n² + 5n + 7 = Θ(n²): stałe i mniejsze składniki pomijamy. Sortowanie przez wstawianie: najlepszy przypadek Θ(n), najgorszy Θ(n²)."
   },
   {
     "rozdzial": "1. Podstawy informatyki",
     "temat": "Bit i bajt",
-    "fakt": "bit to najmniejsza jednostka informacji cyfrowej; 8 bitów = 1 bajt"
+    "fakt": "bit to najmniejsza jednostka informacji cyfrowej; 8 bitów = 1 bajt",
+    "teoria": "Jeden bit rozróżnia 2 stany, n bitów rozróżnia 2ⁿ. Stąd biorą się zakresy typów, liczba adresów i liczba kolorów.",
+    "przyklad": "1 bajt = 2⁸ = 256 wartości (0-255). Port ma 16 bitów, więc jest 65 536 portów."
   },
   {
     "rozdzial": "1. Podstawy informatyki",
     "temat": "Entropia informacyjna",
-    "fakt": "średnia ilość informacji na symbol źródła (Shannon), w bitach; największa, gdy symbole są jednakowo prawdopodobne; entropia zerowa = źródło w pełni przewidywalne; to dolna granica średniej długości kodu bezstratnego"
+    "fakt": "średnia ilość informacji na symbol źródła (Shannon), w bitach; największa, gdy symbole są jednakowo prawdopodobne; entropia zerowa = źródło w pełni przewidywalne; to dolna granica średniej długości kodu bezstratnego",
+    "teoria": "Mówi, jak bardzo dane da się skompresować. Wzór: H = −Σ pᵢ·log₂ pᵢ. Dane losowe mają wysoką entropię i prawie się nie kompresują.",
+    "przyklad": "Uczciwa moneta: H = 1 bit na rzut. Moneta 90/10: H ≈ 0,47 bita, więc wyniki dałoby się zapisać o ponad połowę krócej."
   },
   {
     "rozdzial": "1. Podstawy informatyki",
     "temat": "Kompresja bezstratna vs stratna",
-    "fakt": "bezstratna (ZIP, PNG) nie traci danych; stratna (MP3, JPG) traci część danych"
+    "fakt": "bezstratna (ZIP, PNG) nie traci danych; stratna (MP3, JPG) traci część danych",
+    "teoria": "Bezstratną stosuje się tam, gdzie liczy się każdy bit (kod, dokumenty, pomiary). Stratną do zdjęć, dźwięku i wideo, bo usuwa to, czego człowiek prawie nie zauważa.",
+    "przyklad": "Metoda RLE (bezstratna): AAAAABBB → 5A3B. JPEG zmniejsza zdjęcie wielokrotnie, ale każdy kolejny zapis pogarsza jakość."
   },
   {
     "rozdzial": "1. Podstawy informatyki",
     "temat": "System szesnastkowy",
-    "fakt": "podstawa 16, cyfry 0-9 oraz A-F"
+    "fakt": "podstawa 16, cyfry 0-9 oraz A-F",
+    "teoria": "Skrócony zapis binarny: jedna cyfra to dokładnie 4 bity, bajt to 2 cyfry. Używany do adresów pamięci, kolorów i adresów MAC.",
+    "przyklad": "1010 1111₂ = AF₁₆ = 10·16 + 15 = 175. Kolor #FF0000 to czerwony: R = 255, G = 0, B = 0."
   },
   {
     "rozdzial": "1. Podstawy informatyki",
     "temat": "Klasy P, NP i NP-zupełne",
-    "fakt": "klasy problemów decyzyjnych (tak/nie): P - rozwiązywalne w czasie wielomianowym; NP - rozwiązanie da się w czasie wielomianowym SPRAWDZIĆ; NP-zupełne (SAT, komiwojażer w wersji decyzyjnej, plecak 0/1) - najtrudniejsze w NP, nie znamy dla nich algorytmu wielomianowego; czy P = NP - otwarty problem"
+    "fakt": "klasy problemów decyzyjnych (tak/nie): P - rozwiązywalne w czasie wielomianowym; NP - rozwiązanie da się w czasie wielomianowym SPRAWDZIĆ; NP-zupełne (SAT, komiwojażer w wersji decyzyjnej, plecak 0/1) - najtrudniejsze w NP, nie znamy dla nich algorytmu wielomianowego; czy P = NP - otwarty problem",
+    "teoria": "Przydaje się do oceny, czy szukać dokładnego algorytmu. Jeśli problem jest NP-trudny, zwykle zadowala nas rozwiązanie przybliżone. Problem NP-zupełny jest jednocześnie NP-trudny i należy do NP.",
+    "przyklad": "Sudoku: wypełnioną planszę sprawdzisz w chwilę, ale znalezienie rozwiązania jest trudne. Sortowanie należy do praktycznie łatwych: O(n log n)."
   },
   {
     "rozdzial": "1. Podstawy informatyki",
     "temat": "Kod uzupełnień do dwóch (U2)",
-    "fakt": "najstarszy bit ma wagę ujemną; na n bitach zakres od -2^(n-1) do 2^(n-1)-1, np. 8 bitów: -128..127; liczba przeciwna = negacja bitów + 1; jedno zero, dodawanie jak dla liczb bez znaku"
+    "fakt": "najstarszy bit ma wagę ujemną; na n bitach zakres od -2^(n-1) do 2^(n-1)-1, np. 8 bitów: -128..127; liczba przeciwna = negacja bitów + 1; jedno zero, dodawanie jak dla liczb bez znaku",
+    "teoria": "Tak komputery zapisują liczby całkowite ze znakiem. Odejmowanie wykonuje ten sam układ co dodawanie: a − b = a + (~b) + 1. Wyjście poza zakres to przepełnienie.",
+    "przyklad": "5  = 0000 0101\n~5 = 1111 1010\n+1 = 1111 1011 = −5\nPrzepełnienie w int8: 127 + 1 = −128"
   },
   {
     "rozdzial": "1. Podstawy informatyki",
     "temat": "Liczby zmiennoprzecinkowe IEEE 754",
-    "fakt": "znak, wykładnik i mantysa (float 32 bity, double 64 bity); większość ułamków dziesiętnych (np. 0,1) nie ma dokładnej reprezentacji - liczb zmiennoprzecinkowych nie porównuje się przez =="
+    "fakt": "znak, wykładnik i mantysa (float 32 bity, double 64 bity); większość ułamków dziesiętnych (np. 0,1) nie ma dokładnej reprezentacji - liczb zmiennoprzecinkowych nie porównuje się przez ==",
+    "teoria": "Pozwala zapisać liczby bardzo duże i bardzo małe ze stałą dokładnością względną: float ok. 7 cyfr dziesiętnych, double 15-16. Są też wartości specjalne: ±∞ i NaN.",
+    "przyklad": "0.1 + 0.2 == 0.3               → fałsz (wychodzi 0.30000000000000004)\nfabs(a - b) < 1e-9             → tak porównuje się poprawnie"
+  },
+  {
+    "rozdzial": "1. Podstawy informatyki",
+    "temat": "Programowanie dynamiczne",
+    "fakt": "rozwiązuje problemy, których podproblemy się powtarzają: każdy liczy raz i zapamiętuje wynik; wymaga optymalnej podstruktury; dwie wersje: rekurencja z zapamiętywaniem (memoizacja) albo wypełnianie tablicy od najmniejszych",
+    "teoria": "Zamienia czas wykładniczy na wielomianowy kosztem pamięci. Różnica względem „dziel i zwyciężaj”: tam podproblemy są niezależne, tu nakładające się.",
+    "przyklad": "Fibonacci: zwykła rekurencja dla F(40) to setki milionów wywołań, z tablicą 40 dodawań. Inne: plecak 0/1, najdłuższy wspólny podciąg, Floyd-Warshall."
+  },
+  {
+    "rozdzial": "1. Podstawy informatyki",
+    "temat": "Etapy rozwiązywania zadania algorytmicznego",
+    "fakt": "sformułowanie zadania; określenie danych wejściowych i wyniku; wybór metody; zapis algorytmu (pseudokod, schemat blokowy, program); analiza poprawności; analiza złożoności i testowanie",
+    "teoria": "Kolejność ma znaczenie: bez warunków na dane i wynik nie da się ocenić poprawności. Testuje się dane typowe i brzegowe.",
+    "przyklad": "Szukanie maksimum: dane - niepusta tablica n liczb, wynik - największa z nich, metoda - przejście liniowe, złożoność O(n), przypadki brzegowe: jeden element, same ujemne."
+  },
+  {
+    "rozdzial": "1. Podstawy informatyki",
+    "temat": "Prawa De Morgana i implikacja",
+    "fakt": "¬(p ∧ q) = ¬p ∨ ¬q; ¬(p ∨ q) = ¬p ∧ ¬q; implikacja p ⇒ q jest fałszywa TYLKO dla 1 ⇒ 0 i równa się ¬p ∨ q; kontrapozycja: p ⇒ q znaczy to samo co ¬q ⇒ ¬p",
+    "teoria": "Służą do upraszczania warunków w kodzie i układów logicznych. Formuła zawsze prawdziwa to tautologia. Dla kwantyfikatorów: „nie każdy” = „istnieje taki, który nie”.",
+    "przyklad": "!(a > 0 && b > 0) to to samo co a <= 0 || b <= 0. „Jeśli pada, jest mokro” = „jeśli nie jest mokro, to nie pada”."
+  },
+  {
+    "rozdzial": "1. Podstawy informatyki",
+    "temat": "Relacja równoważności i porządku",
+    "fakt": "równoważność = zwrotna + symetryczna + przechodnia (dzieli zbiór na klasy abstrakcji); porządek częściowy = zwrotny + antysymetryczny + przechodni",
+    "teoria": "Równoważność grupuje elementy „takie same pod pewnym względem”, porządek pozwala je ustawiać.",
+    "przyklad": "Równoważność: ta sama reszta z dzielenia przez 3 (klasy 0, 1, 2). Porządek: ≤ na liczbach, zawieranie zbiorów, podzielność liczb naturalnych."
+  },
+  {
+    "rozdzial": "1. Podstawy informatyki",
+    "temat": "Kombinatoryka: permutacje, wariacje, kombinacje",
+    "fakt": "permutacje (ustawienia n elementów): n!; wariacje bez powtórzeń (kolejność ważna): n!/(n−k)!; wariacje z powtórzeniami: nᵏ; kombinacje (kolejność nieważna): n!/(k!(n−k)!)",
+    "teoria": "Zadaj dwa pytania: czy kolejność ma znaczenie i czy elementy mogą się powtarzać. Potrzebne w prawdopodobieństwie i do szacowania złożoności.",
+    "przyklad": "PIN 4-cyfrowy: 10⁴ = 10 000. Podium z 8 biegaczy: 8·7·6 = 336. Lotto 6 z 49: 13 983 816 kombinacji."
+  },
+  {
+    "rozdzial": "1. Podstawy informatyki",
+    "temat": "Kodowanie Huffmana",
+    "fakt": "optymalny kod prefiksowy: częste symbole dostają krótkie kody, rzadkie długie; algorytm zachłanny łączy w drzewo dwa najrzadsze symbole, aż zostanie jeden korzeń; prefiksowy = żaden kod nie jest początkiem innego",
+    "teoria": "Kompresja bezstratna, element ZIP, PNG i JPEG. Dzięki prefiksowości nie potrzeba separatorów między symbolami.",
+    "przyklad": "Tekst AAAABBC: A → 0, B → 10, C → 11. Razem 4·1 + 2·2 + 1·2 = 10 bitów zamiast 56 w ASCII (7 znaków po 8 bitów)."
+  },
+  {
+    "rozdzial": "1. Podstawy informatyki",
+    "temat": "Wykrywanie i korekcja błędów",
+    "fakt": "nadmiarowe bity pozwalają zauważyć lub naprawić błąd transmisji; kod o minimalnej odległości Hamminga d wykrywa d−1 błędów i koryguje ⌊(d−1)/2⌋; wykrywanie: bit parzystości, CRC; korekcja: kod Hamminga",
+    "teoria": "Odległość Hamminga to liczba pozycji, na których różnią się dwa słowa. Kompresja usuwa nadmiar, a kodowanie kanałowe celowo go dodaje.",
+    "przyklad": "Potrajanie bitów: 1 wysyłamy jako 111. Odebrane 101 to na pewno błąd, a głosowanie większości daje 1. Tu d = 3: wykrywa 2 błędy, naprawia 1. CRC chroni ramki Ethernet."
   },
   {
     "rozdzial": "2. Podstawy programowania",
     "temat": "Kompilacja vs interpretacja",
-    "fakt": "kompilator tłumaczy cały program na kod maszynowy PRZED uruchomieniem; interpreter wykonuje go instrukcja po instrukcji w trakcie działania; pośrednio: kod bajtowy + maszyna wirtualna z JIT (Java, C#)"
+    "fakt": "kompilator tłumaczy cały program na kod maszynowy PRZED uruchomieniem; interpreter wykonuje go instrukcja po instrukcji w trakcie działania; pośrednio: kod bajtowy + maszyna wirtualna z JIT (Java, C#)",
+    "teoria": "Kompilacja daje szybki program na konkretną platformę, interpretacja ułatwia przenoszenie i testowanie. JIT kompiluje w locie najczęściej wykonywane fragmenty.",
+    "przyklad": "C, C++: plik .exe działa tylko na danym systemie i procesorze. Python: ten sam plik .py działa wszędzie, gdzie jest interpreter. Java: bajtkod + JVM."
   },
   {
     "rozdzial": "2. Podstawy programowania",
     "temat": "Konsolidacja statyczna vs dynamiczna",
-    "fakt": "statyczna kopiuje kod bibliotek do pliku wykonywalnego (większy plik, brak zależności); dynamiczna dołącza biblioteki (.dll/.so) przy ładowaniu lub w trakcie działania (mniejszy plik, biblioteka współdzielona)"
+    "fakt": "statyczna kopiuje kod bibliotek do pliku wykonywalnego (większy plik, brak zależności); dynamiczna dołącza biblioteki (.dll/.so) przy ładowaniu lub w trakcie działania (mniejszy plik, biblioteka współdzielona)",
+    "teoria": "Konsolidator łączy pliki obiektowe i biblioteki w program. Dynamiczna oszczędza pamięć i pozwala zaktualizować bibliotekę bez ponownej kompilacji programu.",
+    "przyklad": "Brak pliku .dll przy uruchamianiu gry to skutek konsolidacji dynamicznej. Statycznie (.a/.lib) program działa bez dodatkowych plików."
   },
   {
     "rozdzial": "2. Podstawy programowania",
     "temat": "Wskaźnik NULL",
-    "fakt": "wskaźnik pusty, celowo nie wskazuje na żaden obiekt; niezainicjowany wskaźnik lokalny ma przypadkowy adres, dlatego ustawia się go na NULL (także po free()); wyłuskanie NULL to niezdefiniowane zachowanie, zwykle błąd segmentacji"
+    "fakt": "wskaźnik pusty, celowo nie wskazuje na żaden obiekt; niezainicjowany wskaźnik lokalny ma przypadkowy adres, dlatego ustawia się go na NULL (także po free()); wyłuskanie NULL to niezdefiniowane zachowanie, zwykle błąd segmentacji",
+    "teoria": "Pozwala sprawdzić, czy wskaźnik na coś wskazuje. Wskaźnik na już zwolnioną pamięć to wskaźnik wiszący - równie groźny, a nie widać tego po wartości.",
+    "przyklad": "int *p = NULL;\nif (p != NULL) *p = 5;   // bezpiecznie\nfree(p); p = NULL;       // nie zostaje wiszący"
   },
   {
     "rozdzial": "2. Podstawy programowania",
     "temat": "malloc / calloc / realloc",
-    "fakt": "malloc(rozmiar) - pamięć niezainicjowana; calloc(liczba, rozmiar) - pamięć wyzerowana; realloc(wskaźnik, nowy_rozmiar) - zmiana rozmiaru (może przenieść blok); każdej alokacji musi towarzyszyć free()"
+    "fakt": "malloc(rozmiar) - pamięć niezainicjowana; calloc(liczba, rozmiar) - pamięć wyzerowana; realloc(wskaźnik, nowy_rozmiar) - zmiana rozmiaru (może przenieść blok); każdej alokacji musi towarzyszyć free()",
+    "teoria": "Pamięć ze sterty przydziela się, gdy rozmiar znamy dopiero w trakcie działania albo dane mają przeżyć funkcję. Zawsze sprawdza się, czy wynik nie jest NULL. Brak free() to wyciek pamięci.",
+    "przyklad": "int *t = malloc(n * sizeof(int));\nif (t == NULL) return 1;\n/* ... praca na t ... */\nfree(t);"
   },
   {
     "rozdzial": "2. Podstawy programowania",
     "temat": "Tablica a wskaźnik w C",
-    "fakt": "nazwa tablicy NIE jest wskaźnikiem, ale w większości wyrażeń jest niejawnie zamieniana na wskaźnik do pierwszego elementu; dlatego do funkcji tablica trafia jako wskaźnik (bez informacji o rozmiarze)"
+    "fakt": "nazwa tablicy NIE jest wskaźnikiem, ale w większości wyrażeń jest niejawnie zamieniana na wskaźnik do pierwszego elementu; dlatego do funkcji tablica trafia jako wskaźnik (bez informacji o rozmiarze)",
+    "teoria": "Przez tę zamianę funkcja może zmieniać elementy tablicy, ale nie zna jej długości - trzeba ją podać osobno. Zapis t[i] znaczy dokładnie *(t + i).",
+    "przyklad": "int suma(int *t, int n);   // n trzeba przekazać\nint t[10];\nsuma(t, 10);               // t zamienia się na &t[0]"
   },
   {
     "rozdzial": "2. Podstawy programowania",
     "temat": "sizeof",
-    "fakt": "zwraca rozmiar typu/obiektu w bajtach (liczony w czasie kompilacji, wyjątek: tablice VLA); sizeof(t)/sizeof(t[0]) daje liczbę elementów tylko tam, gdzie t jest prawdziwą tablicą - NIE w funkcji, która dostała ją jako parametr (tam to wskaźnik)"
+    "fakt": "zwraca rozmiar typu/obiektu w bajtach (liczony w czasie kompilacji, wyjątek: tablice VLA); sizeof(t)/sizeof(t[0]) daje liczbę elementów tylko tam, gdzie t jest prawdziwą tablicą - NIE w funkcji, która dostała ją jako parametr (tam to wskaźnik)",
+    "teoria": "Używany przy alokacji i liczeniu elementów, bo rozmiary typów zależą od platformy (np. long ma 4 lub 8 bajtów).",
+    "przyklad": "int t[10];\nsizeof(t)               // 40 (gdy int ma 4 bajty)\nsizeof(t)/sizeof(t[0])  // 10\nvoid f(int t[]) { sizeof(t); }  // 8 - rozmiar wskaźnika!"
   },
   {
     "rozdzial": "2. Podstawy programowania",
     "temat": "Zmienna static",
-    "fakt": "lokalna static istnieje przez cały czas działania programu i zachowuje wartość między wywołaniami funkcji; globalna static jest widoczna tylko w swoim pliku"
+    "fakt": "lokalna static istnieje przez cały czas działania programu i zachowuje wartość między wywołaniami funkcji; globalna static jest widoczna tylko w swoim pliku",
+    "teoria": "Lokalna przydaje się na liczniki i pamięć podręczną wewnątrz funkcji. Globalna static ukrywa nazwę przed innymi plikami, więc nie ma konfliktów przy linkowaniu.",
+    "przyklad": "int licznik(void) {\n  static int n = 0;   // inicjowane tylko raz\n  return ++n;\n}                     // kolejne wywołania: 1, 2, 3..."
   },
   {
     "rozdzial": "2. Podstawy programowania",
     "temat": "Preprocesor",
-    "fakt": "przetwarza dyrektywy zaczynające się od # (np. #include) jeszcze przed kompilacją"
+    "fakt": "przetwarza dyrektywy zaczynające się od # (np. #include) jeszcze przed kompilacją",
+    "teoria": "Działa na tekście, nie zna typów. Służy do dołączania nagłówków, makr i kompilacji warunkowej (np. inny kod dla Windows i Linuksa).",
+    "przyklad": "#define KW(x) x*x\nKW(1+2)          // 1+2*1+2 = 5, a nie 9!\n#define KW(x) ((x)*(x))   // poprawnie: 9"
   },
   {
     "rozdzial": "2. Podstawy programowania",
     "temat": "AOS vs SOA",
-    "fakt": "AOS = tablica struktur; SOA = struktura tablic - SOA zwykle wydajniejsza dla obliczeń masowych"
+    "fakt": "AOS = tablica struktur; SOA = struktura tablic - SOA zwykle wydajniejsza dla obliczeń masowych",
+    "teoria": "Chodzi o to, co trafia do cache. Gdy liczysz na jednym polu, SOA ładuje same potrzebne dane i łatwo je zwektoryzować (SIMD). AOS jest wygodniejsza, gdy używasz wszystkich pól naraz.",
+    "przyklad": "struct P { float x,y,z,m; } a[N];     // AOS: xyzm xyzm...\nstruct { float x[N], y[N], z[N]; } s; // SOA: xxxx yyyy...\nPrzesunięcie wszystkich x: SOA czyta tylko tablicę x."
+  },
+  {
+    "rozdzial": "2. Podstawy programowania",
+    "temat": "Od kodu źródłowego do programu w C",
+    "fakt": "1) preprocesor rozwija # i nagłówki; 2) kompilator tłumaczy na asembler; 3) asembler tworzy plik obiektowy (.o); 4) konsolidator łączy pliki .o i biblioteki w program wykonywalny",
+    "teoria": "Wiedza, na którym etapie jest błąd, przyspiesza naprawę: błąd składni to kompilacja, a „undefined reference” to konsolidacja (brak definicji funkcji lub biblioteki).",
+    "przyklad": "gcc -E a.c          # po preprocesorze\ngcc -S a.c          # asembler\ngcc -c a.c          # plik a.o\ngcc a.o -o a -lm    # linkowanie z biblioteką math"
+  },
+  {
+    "rozdzial": "2. Podstawy programowania",
+    "temat": "Przekazywanie argumentów w C",
+    "fakt": "zawsze przez wartość - funkcja dostaje KOPIĘ; żeby zmienić zmienną wywołującego, przekazuje się jej adres (wskaźnik)",
+    "teoria": "Wskaźnik pozwala też zwrócić kilka wyników i nie kopiować dużych struktur. C++ ma dodatkowo referencje (int&).",
+    "przyklad": "void zamien(int *a, int *b) { int t = *a; *a = *b; *b = t; }\nzamien(&x, &y);     // działa\nZ parametrami (int a, int b) zamieniłyby się tylko kopie.\nTo dlatego scanf(\"%d\", &i) wymaga &."
+  },
+  {
+    "rozdzial": "2. Podstawy programowania",
+    "temat": "Stos vs sterta",
+    "fakt": "stos: zmienne lokalne i ramki wywołań, przydział automatyczny i bardzo szybki, mały rozmiar; sterta: pamięć z malloc/new, duża, żyje aż do free/delete, zarządza nią programista",
+    "teoria": "Trzeci obszar, statyczny, trzyma zmienne globalne i static. Na stercie grożą wycieki, na stosie przepełnienie.",
+    "przyklad": "int a[100];                  // stos, znika po wyjściu z bloku\nint *b = malloc(n*sizeof *b); // sterta, trzeba free(b)\nNie wolno zwracać adresu zmiennej lokalnej: return &a[0];"
+  },
+  {
+    "rozdzial": "2. Podstawy programowania",
+    "temat": "Wywołanie systemowe",
+    "fakt": "sposób, w jaki program prosi system operacyjny o usługę (plik, sieć, pamięć, nowy proces); procesor przechodzi z trybu użytkownika w tryb jądra; zwykle wywoływane pośrednio przez bibliotekę standardową",
+    "teoria": "Program nie ma bezpośredniego dostępu do sprzętu ani pamięci innych procesów - to zapewnia ochronę. Samo przejście do jądra kosztuje, dlatego we/wy się buforuje.",
+    "przyklad": "printf(\"hej\") zbiera tekst w buforze i woła write(), a jądro przekazuje go do terminala. Inne: read, open, fork, exec."
   },
   {
     "rozdzial": "3. Architektury komputerów",
     "temat": "Wąskie gardło von Neumanna",
-    "fakt": "wspólna magistrala danych i instrukcji ogranicza przepustowość procesora"
+    "fakt": "wspólna magistrala danych i instrukcji ogranicza przepustowość procesora",
+    "teoria": "W modelu von Neumanna program i dane leżą w tej samej pamięci, więc procesor często czeka na magistralę. Łagodzą to cache, osobne L1 dla kodu i danych oraz szersze magistrale.",
+    "przyklad": "Sumowanie ogromnej tablicy: dodawanie trwa ułamek nanosekundy, a pobranie danych z RAM ok. 50-100 ns. Czas wyznacza pamięć, nie ALU."
   },
   {
     "rozdzial": "3. Architektury komputerów",
     "temat": "Architektura harwardzka",
-    "fakt": "oddzielna pamięć i magistrale dla danych i instrukcji - szybsza, stosowana w mikrokontrolerach i DSP"
+    "fakt": "oddzielna pamięć i magistrale dla danych i instrukcji - szybsza, stosowana w mikrokontrolerach i DSP",
+    "teoria": "Rozkaz i daną można pobrać jednocześnie. Współczesne CPU mają wersję zmodyfikowaną: osobne cache L1 dla rozkazów i danych, ale wspólny RAM.",
+    "przyklad": "Arduino (AVR): program w pamięci Flash, zmienne w osobnej pamięci SRAM. W PC: L1i i L1d."
   },
   {
     "rozdzial": "3. Architektury komputerów",
     "temat": "CISC vs RISC",
-    "fakt": "CISC = złożone, wielocyklowe instrukcje (x86); RISC = proste instrukcje, zwykle 1 cykl (ARM, RISC-V); UWAGA: współczesne procesory x86 (CISC) wewnętrznie tłumaczą instrukcje na proste mikro-operacje przypominające RISC"
+    "fakt": "CISC = złożone, wielocyklowe instrukcje (x86); RISC = proste instrukcje, zwykle 1 cykl (ARM, RISC-V); UWAGA: współczesne procesory x86 (CISC) wewnętrznie tłumaczą instrukcje na proste mikro-operacje przypominające RISC",
+    "teoria": "RISC ma rozkazy stałej długości, dużo rejestrów, a do pamięci sięga tylko przez load/store - to ułatwia potokowanie i oszczędza energię. CISC daje krótszy kod.",
+    "przyklad": "x86 (CISC):  add [mem], eax      ; jeden rozkaz\nARM (RISC):  ldr r1, [r0]\n             add r1, r1, r2\n             str r1, [r0]"
   },
   {
     "rozdzial": "3. Architektury komputerów",
     "temat": "Cache L1 / L2 / L3",
-    "fakt": "L1 najszybszy i najmniejszy (na rdzeń); L3 największy, współdzielony między rdzeniami"
+    "fakt": "L1 najszybszy i najmniejszy (na rdzeń); L3 największy, współdzielony między rdzeniami",
+    "teoria": "Kompromis: szybka pamięć jest droga i mała, więc stosuje się kilka poziomów. Dane przenoszone są całymi liniami, zwykle po 64 bajty.",
+    "przyklad": "Typowo: L1 32-64 KB (~1 ns), L2 256 KB - 2 MB (kilka ns), L3 kilkadziesiąt MB (10-40 ns), RAM (50-100 ns)."
   },
   {
     "rozdzial": "3. Architektury komputerów",
     "temat": "Cache hit vs cache miss",
-    "fakt": "hit = dane są w cache; miss = nie ma ich i trzeba sięgnąć do wolniejszej pamięci; dostęp do RAM (~50-100 ns) trwa dziesiątki razy dłużej niż do cache L1/L2 (~1-4 ns)"
+    "fakt": "hit = dane są w cache; miss = nie ma ich i trzeba sięgnąć do wolniejszej pamięci; dostęp do RAM (~50-100 ns) trwa dziesiątki razy dłużej niż do cache L1/L2 (~1-4 ns)",
+    "teoria": "Średni czas dostępu = czas trafienia + odsetek chybień × kara. Dlatego nawet mały spadek trafień mocno spowalnia program. Chybienia: obowiązkowe, z braku miejsca, konfliktowe.",
+    "przyklad": "Trafienie 1 ns, kara 100 ns. Przy 1% chybień średnio 2 ns, przy 10% już 11 ns - ponad 5 razy wolniej."
   },
   {
     "rozdzial": "3. Architektury komputerów",
     "temat": "Lokalność czasowa i przestrzenna",
-    "fakt": "czasowa: dane użyte niedawno prawdopodobnie zostaną wkrótce użyte znowu; przestrzenna: po użyciu danej prawdopodobnie użyte będą dane leżące obok niej (dlatego cache ładuje całe linie)"
+    "fakt": "czasowa: dane użyte niedawno prawdopodobnie zostaną wkrótce użyte znowu; przestrzenna: po użyciu danej prawdopodobnie użyte będą dane leżące obok niej (dlatego cache ładuje całe linie)",
+    "teoria": "Na tej zasadzie działa cała hierarchia pamięci i pamięć wirtualna. Pisząc kod, warto czytać dane po kolei.",
+    "przyklad": "W C macierz leży w pamięci wierszami. Pętla po i, a w środku po j jest szybka. Odwrotna kolejność skacze po pamięci i przy dużej macierzy bywa kilka razy wolniejsza."
   },
   {
     "rozdzial": "3. Architektury komputerów",
     "temat": "Pipelining (potokowanie)",
-    "fakt": "nakładanie faz fetch/decode/execute/mem/writeback wielu instrukcji jednocześnie"
+    "fakt": "nakładanie faz fetch/decode/execute/mem/writeback wielu instrukcji jednocześnie",
+    "teoria": "Zwiększa przepustowość, ale nie skraca pojedynczego rozkazu. Psują go hazardy: danych (potrzebny wynik poprzednika), sterowania (skoki) i zasobów.",
+    "przyklad": "Potok 5-etapowy: 5 rozkazów w 9 taktach zamiast 25. To jak pralnia: gdy jedno pranie się suszy, drugie już się pierze."
   },
   {
     "rozdzial": "3. Architektury komputerów",
     "temat": "Branch prediction",
-    "fakt": "błędna predykcja skoku wymusza opróżnienie potoku - koszt kilku-kilkunastu cykli"
+    "fakt": "błędna predykcja skoku wymusza opróżnienie potoku - koszt kilku-kilkunastu cykli",
+    "teoria": "Procesor zgaduje wynik skoku i liczy dalej na zapas, żeby potok nie stał. Najgorsze są warunki o losowym wyniku.",
+    "przyklad": "Pętla „if (t[i] > 128) suma += t[i]” potrafi działać kilka razy szybciej na danych posortowanych, bo wynik warunku łatwo przewidzieć."
   },
   {
     "rozdzial": "3. Architektury komputerów",
     "temat": "TLB",
-    "fakt": "cache tłumaczeń adresów wirtualnych na fizyczne, przyspiesza działanie MMU"
+    "fakt": "cache tłumaczeń adresów wirtualnych na fizyczne, przyspiesza działanie MMU",
+    "teoria": "Bez TLB każdy dostęp do pamięci wymagałby dodatkowego odczytu tablicy stron. Średni czas: h·(t_TLB + t_m) + (1−h)·(t_TLB + 2·t_m).",
+    "przyklad": "TLB 1 ns, RAM 100 ns, trafienia 90%: 0,9·101 + 0,1·201 = 111 ns, zamiast 200 ns bez TLB."
   },
   {
     "rozdzial": "3. Architektury komputerów",
     "temat": "Rejestr PC (licznik rozkazów)",
-    "fakt": "przechowuje adres NASTĘPNEJ instrukcji do wykonania"
+    "fakt": "przechowuje adres NASTĘPNEJ instrukcji do wykonania",
+    "teoria": "Steruje kolejnością wykonania. Po pobraniu rozkazu sam się zwiększa, a skok, wywołanie funkcji i przerwanie wpisują do niego inny adres.",
+    "przyklad": "Pętla w kodzie maszynowym to skok warunkowy, który cofa PC na jej początek. Przy call adres powrotu (wartość PC) trafia na stos."
+  },
+  {
+    "rozdzial": "3. Architektury komputerów",
+    "temat": "Układy kombinacyjne vs sekwencyjne",
+    "fakt": "kombinacyjne: wyjście zależy tylko od bieżących wejść (bramki, sumator, multiplekser); sekwencyjne: zależy też od zapamiętanego stanu (przerzutniki, rejestry, liczniki)",
+    "teoria": "Procesor łączy oba: ALU jest kombinacyjna, a rejestry sekwencyjne i taktowane zegarem. Z samych bramek NAND da się zbudować każdą funkcję logiczną.",
+    "przyklad": "Półsumator: S = a XOR b, C = a AND b, więc 1 + 1 daje S = 0, C = 1, czyli 10₂. Licznik kroków w zegarku jest sekwencyjny, bo pamięta poprzednią wartość."
+  },
+  {
+    "rozdzial": "3. Architektury komputerów",
+    "temat": "Cykl rozkazowy",
+    "fakt": "pobranie (fetch) spod adresu w PC; dekodowanie; wykonanie w ALU; dostęp do pamięci; zapis wyniku do rejestru (write-back)",
+    "teoria": "Procesor powtarza to bez przerwy, w rytm zegara. Czas programu = liczba rozkazów × CPI × czas taktu, gdzie CPI to średnia liczba taktów na rozkaz.",
+    "przyklad": "ADD R1, R2, R3: pobierz rozkaz, rozpoznaj dodawanie, odczytaj R2 i R3, dodaj, zapisz R1. Miliard rozkazów przy CPI = 1,5 i zegarze 3 GHz to 0,5 s."
+  },
+  {
+    "rozdzial": "3. Architektury komputerów",
+    "temat": "Przerwania i DMA",
+    "fakt": "przerwanie: sygnał, po którym procesor zapisuje stan, wykonuje procedurę obsługi i wraca do programu; odpytywanie (polling): procesor sam w kółko sprawdza urządzenie; DMA: kontroler przesyła blok danych bez udziału procesora i zgłasza przerwanie na końcu",
+    "teoria": "Przerwania i DMA pozwalają procesorowi liczyć, zamiast czekać na wolne urządzenia. Adres procedury obsługi bierze się z wektora przerwań.",
+    "przyklad": "Naciśnięcie klawisza zgłasza przerwanie. Odczyt dużego pliku z dysku idzie przez DMA prosto do RAM. Dzielenie przez zero to wyjątek, czyli przerwanie wewnętrzne."
+  },
+  {
+    "rozdzial": "3. Architektury komputerów",
+    "temat": "Hierarchia pamięci: SRAM i DRAM",
+    "fakt": "rejestry → cache → RAM → SSD → HDD: im dalej od procesora, tym wolniej, taniej i więcej; SRAM (cache): przerzutnik, szybka, droga; DRAM (RAM): kondensator, gęsta i tania, wymaga odświeżania; obie ulotne",
+    "teoria": "Hierarchia udaje pamięć jednocześnie dużą i szybką, bo programy zwykle korzystają z niewielu danych naraz (lokalność).",
+    "przyklad": "Gdyby L1 (1 ns) trwało sekundę, to RAM byłby niecałymi 2 minutami, SSD ponad dobą, a HDD kilkoma miesiącami."
+  },
+  {
+    "rozdzial": "3. Architektury komputerów",
+    "temat": "Optymalizacja kodu pod sprzęt",
+    "fakt": "najpierw zmierz (profilowanie), potem optymalizuj; kolejność wpływu: algorytm → układ danych w pamięci → kod → opcje kompilatora; techniki: dostęp sekwencyjny, blokowanie pętli, wektoryzacja SIMD, unikanie nieprzewidywalnych skoków",
+    "teoria": "Program bywa ograniczony obliczeniami, pamięcią albo we/wy - i tylko to wąskie gardło warto poprawiać.",
+    "przyklad": "for (i) for (k) for (j)       // zamiast i-j-k\n  C[i][j] += A[i][k] * B[k][j];\nTa sama złożoność O(n³), ale czyta wiersze po kolei, więc jest dużo szybsza. Do tego gcc -O3 -march=native."
   },
   {
     "rozdzial": "4. Algorytmy i struktury danych",
     "temat": "Stos (LIFO)",
-    "fakt": "push/pop - ostatni wstawiony element jest pierwszym zdjętym"
+    "fakt": "push/pop - ostatni wstawiony element jest pierwszym zdjętym",
+    "teoria": "Push, pop i top działają w O(1). Używany, gdy trzeba wracać w odwrotnej kolejności: wywołania funkcji, cofanie zmian, DFS, obliczanie wyrażeń.",
+    "przyklad": "Sprawdzanie nawiasów „([)]”: odkładasz ( oraz [, a potem przychodzi ) i nie pasuje do [ z wierzchu - błąd. Zbyt głęboka rekurencja = stack overflow."
   },
   {
     "rozdzial": "4. Algorytmy i struktury danych",
     "temat": "Kolejka (FIFO)",
-    "fakt": "push na koniec, pop z początku - pierwszy wstawiony jest pierwszym obsłużonym"
+    "fakt": "push na koniec, pop z początku - pierwszy wstawiony jest pierwszym obsłużonym",
+    "teoria": "Obie operacje w O(1). Używana, gdy liczy się kolejność zgłoszeń: BFS, bufory, zadania drukarki, planowanie procesów. Odmiana priorytetowa wydaje najważniejszy element (zwykle kopiec).",
+    "przyklad": "Drukarka: dokumenty wychodzą w kolejności wysłania. Bufor klawiatury: litery pojawiają się tak, jak je wpisano."
   },
   {
     "rozdzial": "4. Algorytmy i struktury danych",
     "temat": "Algorytm Kruskala",
-    "fakt": "zachłanny; sortuje krawędzie rosnąco i dodaje je, jeśli nie tworzą cyklu (buduje MST)"
+    "fakt": "zachłanny; sortuje krawędzie rosnąco i dodaje je, jeśli nie tworzą cyklu (buduje MST)",
+    "teoria": "MST łączy wszystkie wierzchołki najtaniej - np. sieć kabli, dróg, wodociągów. Cykle wykrywa struktura zbiorów rozłącznych (union-find). Koszt O(E log E), dobry dla grafów rzadkich.",
+    "przyklad": "Krawędzie: AB=1, BC=2, AC=3, CD=4. Bierzemy AB i BC, AC odrzucamy (cykl), bierzemy CD. Razem 7."
   },
   {
     "rozdzial": "4. Algorytmy i struktury danych",
     "temat": "Algorytm Prima",
-    "fakt": "rozrasta jedno drzewo od węzła startowego, zawsze dodając najtańszą krawędź na granicy drzewa"
+    "fakt": "rozrasta jedno drzewo od węzła startowego, zawsze dodając najtańszą krawędź na granicy drzewa",
+    "teoria": "Daje to samo co Kruskal (MST), ale przez cały czas buduje jedno spójne drzewo. Z kopcem O(E log V), dobry dla grafów gęstych.",
+    "przyklad": "Krawędzie AB=1, BC=2, AC=3, CD=4, start z A: dołączamy B (1), potem C (2, bo AC kosztuje 3), na końcu D (4). Razem 7."
   },
   {
     "rozdzial": "4. Algorytmy i struktury danych",
     "temat": "Algorytm Dijkstry",
-    "fakt": "najkrótsze ścieżki z jednego źródła - WYMAGA nieujemnych wag krawędzi"
+    "fakt": "najkrótsze ścieżki z jednego źródła - WYMAGA nieujemnych wag krawędzi",
+    "teoria": "Nawigacja, routing (OSPF), gry. Zawsze zatwierdza najbliższy nieodwiedzony wierzchołek i poprawia (relaksuje) odległości sąsiadów. Z kopcem O((V+E) log V).",
+    "przyklad": "A→B = 4, A→C = 1, C→B = 2. Start: B=4, C=1. Zatwierdzamy C i poprawiamy B na 1+2 = 3. Najkrótsza droga do B to A→C→B."
   },
   {
     "rozdzial": "4. Algorytmy i struktury danych",
     "temat": "Algorytm Forda-Bellmana — UWAGA korekta",
-    "fakt": "najkrótsze ścieżki z jednego źródła także przy ujemnych wagach krawędzi, ale BEZ ujemnych CYKLI (nie: bez cykli w ogóle); ujemny cykl osiągalny ze źródła potrafi wykryć; złożoność O(V·E)"
+    "fakt": "najkrótsze ścieżki z jednego źródła także przy ujemnych wagach krawędzi, ale BEZ ujemnych CYKLI (nie: bez cykli w ogóle); ujemny cykl osiągalny ze źródła potrafi wykryć; złożoność O(V·E)",
+    "teoria": "Relaksuje wszystkie krawędzie V−1 razy. Jeśli w kolejnym przebiegu coś się jeszcze poprawia, istnieje ujemny cykl. Wolniejszy od Dijkstry, ale ogólniejszy; na nim opiera się protokół RIP.",
+    "przyklad": "A→B = 1, A→C = 2, C→B = −2. Dijkstra od razu zatwierdzi B = 1 i się pomyli, Bellman-Ford znajdzie B = 0."
   },
   {
     "rozdzial": "4. Algorytmy i struktury danych",
     "temat": "Sortowanie bąbelkowe",
-    "fakt": "O(n²) w przypadku średnim i pesymistycznym; z flagą 'była zamiana' kończy w O(n) dla danych już posortowanych; stabilne, w miejscu, w praktyce wolne"
+    "fakt": "O(n²) w przypadku średnim i pesymistycznym; z flagą 'była zamiana' kończy w O(n) dla danych już posortowanych; stabilne, w miejscu, w praktyce wolne",
+    "teoria": "Porównuje sąsiadów i zamienia, gdy są w złej kolejności. Po każdym przebiegu największy element ląduje na końcu. Dobre do nauki, w praktyce się go nie używa.",
+    "przyklad": "[5, 1, 4, 2] → pierwszy przebieg: [1, 4, 2, 5] → drugi: [1, 2, 4, 5] → trzeci bez zamian, koniec."
   },
   {
     "rozdzial": "4. Algorytmy i struktury danych",
     "temat": "Sortowanie przez scalanie (merge sort)",
-    "fakt": "dziel i zwyciężaj, złożoność O(n log n), wymaga dodatkowej pamięci O(n)"
+    "fakt": "dziel i zwyciężaj, złożoność O(n log n), wymaga dodatkowej pamięci O(n)",
+    "teoria": "Zawsze O(n log n), niezależnie od danych, i stabilne (równe elementy zachowują kolejność). Dobre do list i danych na dysku, które nie mieszczą się w RAM.",
+    "przyklad": "[5, 2, 8, 1] → [5, 2] [8, 1] → [2, 5] [1, 8] → scalanie: [1, 2, 5, 8]."
   },
   {
     "rozdzial": "4. Algorytmy i struktury danych",
     "temat": "Sortowanie szybkie (quicksort)",
-    "fakt": "wybiera pivot, dzieli tablicę na mniejsze/większe od niego, rekurencja na częściach; średnio O(n log n), pesymistycznie O(n²) (np. zły pivot na posortowanych danych); niestabilne"
+    "fakt": "wybiera pivot, dzieli tablicę na mniejsze/większe od niego, rekurencja na częściach; średnio O(n log n), pesymistycznie O(n²) (np. zły pivot na posortowanych danych); niestabilne",
+    "teoria": "W praktyce jeden z najszybszych, bo działa w miejscu i dobrze wykorzystuje cache. Przed O(n²) chroni losowy pivot lub mediana z trzech.",
+    "przyklad": "[5, 2, 8, 1, 9], pivot 5 → [2, 1] 5 [8, 9] → sortujemy obie części → [1, 2, 5, 8, 9]. std::sort łączy quicksort z heapsortem."
   },
   {
     "rozdzial": "4. Algorytmy i struktury danych",
     "temat": "Wyszukiwanie binarne",
-    "fakt": "wymaga posortowanej tablicy, złożoność O(log n)"
+    "fakt": "wymaga posortowanej tablicy, złożoność O(log n)",
+    "teoria": "Porównuje ze środkiem i odrzuca połowę. Jeśli szukasz raz w nieposortowanych danych, taniej przejrzeć je liniowo niż najpierw sortować.",
+    "przyklad": "Szukamy 7 w [1, 3, 5, 7, 9, 11, 13]: środek od razu 7. Szukamy 11: środek 7 → prawa połowa → środek 11. Dwa kroki."
   },
   {
     "rozdzial": "4. Algorytmy i struktury danych",
     "temat": "Drzewo",
-    "fakt": "graf spójny i acykliczny; n wierzchołków łączy dokładnie n-1 krawędzi; drzewo ukorzenione ma wyróżniony korzeń, a więc też rodziców, dzieci i liście"
+    "fakt": "graf spójny i acykliczny; n wierzchołków łączy dokładnie n-1 krawędzi; drzewo ukorzenione ma wyróżniony korzeń, a więc też rodziców, dzieci i liście",
+    "teoria": "Modeluje hierarchie i przyspiesza wyszukiwanie. Obejście inorder drzewa BST daje dane posortowane.",
+    "przyklad": "Katalogi na dysku, drzewo DOM strony, indeksy w bazach (B-drzewa), drzewo składniowe w kompilatorze."
   },
   {
     "rozdzial": "4. Algorytmy i struktury danych",
     "temat": "Tablica mieszająca (hash table)",
-    "fakt": "funkcja skrótu zamienia klucz na indeks; wyszukiwanie średnio O(1), pesymistycznie O(n); kolizje rozwiązuje się listami lub adresowaniem otwartym"
+    "fakt": "funkcja skrótu zamienia klucz na indeks; wyszukiwanie średnio O(1), pesymistycznie O(n); kolizje rozwiązuje się listami lub adresowaniem otwartym",
+    "teoria": "Najszybszy sposób szukania po kluczu, ale bez porządku elementów. Po zapełnieniu powyżej progu tablica jest powiększana i przeliczana (rehashing).",
+    "przyklad": "h(k) = k mod 7: klucz 15 → 1, klucz 22 → 1, czyli kolizja, więc oba trafiają na listę w komórce 1. Tak działa dict w Pythonie i std::unordered_map (szczegóły kolizji się różnią)."
   },
   {
     "rozdzial": "4. Algorytmy i struktury danych",
     "temat": "BFS vs DFS",
-    "fakt": "BFS (wszerz) używa kolejki i znajduje najkrótsze ścieżki w grafie bez wag; DFS (w głąb) używa stosu/rekurencji - wykrywanie cykli, sortowanie topologiczne; oba O(V+E)"
+    "fakt": "BFS (wszerz) używa kolejki i znajduje najkrótsze ścieżki w grafie bez wag; DFS (w głąb) używa stosu/rekurencji - wykrywanie cykli, sortowanie topologiczne; oba O(V+E)",
+    "teoria": "BFS rozchodzi się falami od startu, DFS idzie do końca ścieżki i się cofa. Sortowanie topologiczne ustala kolejność zależnych zadań.",
+    "przyklad": "BFS: najmniejsza liczba znajomych między dwiema osobami. DFS: kolejność kompilacji modułów, wyjście z labiryntu."
+  },
+  {
+    "rozdzial": "4. Algorytmy i struktury danych",
+    "temat": "Lista vs tablica dynamiczna",
+    "fakt": "tablica dynamiczna: dostęp po indeksie O(1), dodanie na końcu O(1) zamortyzowane, wstawienie w środku O(n); lista wskaźnikowa: dostęp O(n), wstawienie i usunięcie przy znanym węźle O(1)",
+    "teoria": "W praktyce tablica zwykle wygrywa, bo jej elementy leżą obok siebie (cache). Lista opłaca się przy częstym wstawianiu w znanych miejscach.",
+    "przyklad": "Playlista z przestawianiem utworów: lista dwukierunkowa. Pomiary, po których się liczy: std::vector."
+  },
+  {
+    "rozdzial": "4. Algorytmy i struktury danych",
+    "temat": "Drzewo BST i drzewa zrównoważone",
+    "fakt": "BST: w lewym poddrzewie klucze mniejsze, w prawym większe; operacje O(wysokość): średnio O(log n), pesymistycznie O(n); drzewa zrównoważone (AVL, czerwono-czarne, B-drzewa) gwarantują O(log n)",
+    "teoria": "Trzyma dane posortowane i pozwala szybko dodawać oraz szukać. Równowagę utrzymują rotacje. B-drzewa mają wiele kluczy w węźle, więc są dobre na dysk.",
+    "przyklad": "Wstawienie kolejno 1, 2, 3, 4, 5 do zwykłego BST daje „kij”, czyli listę i O(n). AVL w trakcie wstawiania obróci drzewo tak, że korzeniem będzie 2, a wysokość pozostanie mała."
+  },
+  {
+    "rozdzial": "4. Algorytmy i struktury danych",
+    "temat": "Kopiec (heap)",
+    "fakt": "drzewo binarne, w którym rodzic jest ≥ od dzieci (kopiec max); maksimum w O(1), wstawienie i usunięcie maksimum w O(log n), budowa w O(n); przechowywany w tablicy: dzieci węzła i to 2i+1 oraz 2i+2",
+    "teoria": "Podstawa kolejki priorytetowej, a przez to Dijkstry, Prima i heapsortu. Nie jest całkiem posortowany - pewny jest tylko korzeń.",
+    "przyklad": "Tablica [9, 7, 8, 3, 5]: korzeń 9 ma dzieci 7 i 8, a 7 ma dzieci 3 i 5. SOR w szpitalu: następny jest pacjent o najwyższym priorytecie."
+  },
+  {
+    "rozdzial": "4. Algorytmy i struktury danych",
+    "temat": "Problem plecakowy",
+    "fakt": "wybór przedmiotów o największej wartości przy limicie wagi; ciągły (można dzielić): zachłannie według wartość/waga, optymalnie; dyskretny 0/1: programowanie dynamiczne O(n·W), problem NP-trudny",
+    "teoria": "Klasyczny przykład, że mała zmiana zadania zmienia dobór metody. Model dla budżetu, załadunku i przydziału zasobów.",
+    "przyklad": "Limit 10 kg, przedmioty: A (6 kg, 60 zł), B (5 kg, 45 zł), C (5 kg, 45 zł). Zachłannie: A = 60 zł i nic więcej nie wejdzie. Optymalnie: B + C = 90 zł."
   },
   {
     "rozdzial": "5. Systemy operacyjne",
     "temat": "Stronicowanie",
-    "fakt": "pamięć logiczna podzielona na strony, a fizyczna na ramki tej samej wielkości, powiązane tablicą stron; eliminuje fragmentację zewnętrzną, ale wprowadza wewnętrzną"
+    "fakt": "pamięć logiczna podzielona na strony, a fizyczna na ramki tej samej wielkości, powiązane tablicą stron; eliminuje fragmentację zewnętrzną, ale wprowadza wewnętrzną",
+    "teoria": "Program widzi ciągłą pamięć, choć ramki są rozrzucone. Pozwala chronić procesy przed sobą i wymieniać strony z dyskiem. Adres = numer strony + przesunięcie.",
+    "przyklad": "Strony 4 KB, adres 8200 = strona 2, przesunięcie 8. Jeśli strona 2 leży w ramce 5, adres fizyczny = 5·4096 + 8 = 20488."
   },
   {
     "rozdzial": "5. Systemy operacyjne",
     "temat": "Segmentacja",
-    "fakt": "dzieli pamięć logiczną na nazwane segmenty o różnej długości - tak jak 'widzi' ją programista"
+    "fakt": "dzieli pamięć logiczną na nazwane segmenty o różnej długości - tak jak 'widzi' ją programista",
+    "teoria": "Każdy segment ma bazę i granicę, więc łatwo ustawić ochronę (np. kod tylko do odczytu). Różne długości segmentów powodują fragmentację zewnętrzną.",
+    "przyklad": "Segmenty: kod, dane, stos, sterta. Odwołanie poza granicę segmentu system przerywa błędem segmentation fault."
   },
   {
     "rozdzial": "5. Systemy operacyjne",
     "temat": "Planowanie FCFS",
-    "fakt": "pierwszy zgłoszony - pierwszy obsłużony; niewywłaszczający; powoduje efekt konwoju"
+    "fakt": "pierwszy zgłoszony - pierwszy obsłużony; niewywłaszczający; powoduje efekt konwoju",
+    "teoria": "Zwykła kolejka FIFO: prosta i bez zbędnych przełączeń, ale zła dla systemów interaktywnych. Dobra dla zadań wsadowych.",
+    "przyklad": "P1 = 24 ms, P2 = 3, P3 = 3: czekają 0, 24 i 27 ms, średnio 17. Gdyby P1 był ostatni: 0, 3, 6, średnio tylko 3 ms."
   },
   {
     "rozdzial": "5. Systemy operacyjne",
     "temat": "Planowanie SJF",
-    "fakt": "najpierw najkrótsze zadanie; DOWIEDZIONO, że minimalizuje ŚREDNI czas oczekiwania, gdy wszystkie zadania są dostępne jednocześnie (nie jest \"optymalne\" pod każdym względem); problemy: długości zadania nie znamy z góry, długie zadania mogą być głodzone"
+    "fakt": "najpierw najkrótsze zadanie; DOWIEDZIONO, że minimalizuje ŚREDNI czas oczekiwania, gdy wszystkie zadania są dostępne jednocześnie (nie jest \"optymalne\" pod każdym względem); problemy: długości zadania nie znamy z góry, długie zadania mogą być głodzone",
+    "teoria": "Długość następnej fazy szacuje się średnią wykładniczą z poprzednich: τₙ₊₁ = α·tₙ + (1−α)·τₙ. Wersja wywłaszczająca to SRTF. Głodzeniu zapobiega postarzanie (rosnący priorytet).",
+    "przyklad": "Zadania 6, 3, 8, 7 ms: kolejność 3, 6, 7, 8, oczekiwania 0, 3, 9, 16, średnio 7 ms. FCFS dałby 8 ms."
   },
   {
     "rozdzial": "5. Systemy operacyjne",
     "temat": "Planowanie Round-Robin",
-    "fakt": "wywłaszczający: każdy proces dostaje kwant czasu, po czym wraca na koniec kolejki gotowych"
+    "fakt": "wywłaszczający: każdy proces dostaje kwant czasu, po czym wraca na koniec kolejki gotowych",
+    "teoria": "Podstawa systemów z podziałem czasu: każdy program szybko dostaje swoją porcję. Zbyt duży kwant zamienia RR w FCFS, zbyt mały marnuje czas na przełączanie kontekstu.",
+    "przyklad": "P1 = 5, P2 = 3, P3 = 1, kwant 2: P1(2) P2(2) P3(1) P1(2) P2(1) P1(1). P3 kończy już w chwili 5."
   },
   {
     "rozdzial": "5. Systemy operacyjne",
     "temat": "Semafor",
-    "fakt": "specjalna zmienna całkowita z niepodzielnymi operacjami P (czekaj/zmniejsz) i V (zwiększ/obudź)"
+    "fakt": "specjalna zmienna całkowita z niepodzielnymi operacjami P (czekaj/zmniejsz) i V (zwiększ/obudź)",
+    "teoria": "Binarny (start 1) chroni sekcję krytyczną, zliczający (start k) wpuszcza k procesów naraz. W odróżnieniu od muteksu nie ma właściciela, więc nadaje się też do sygnalizowania.",
+    "przyklad": "semafor s = 3;      // 3 połączenia z bazą\nP(s);               // zajmij, a czwarty wątek czeka\n/* praca */\nV(s);               // zwolnij i obudź czekającego"
   },
   {
     "rozdzial": "5. Systemy operacyjne",
     "temat": "Monitor",
-    "fakt": "tylko jeden proces naraz może być w środku; ma kolejki condition z operacjami wait/signal"
+    "fakt": "tylko jeden proces naraz może być w środku; ma kolejki condition z operacjami wait/signal",
+    "teoria": "Wygodniejszy od semaforów, bo blokadą zajmuje się język, więc trudniej o pomyłkę. Po obudzeniu warunek sprawdza się ponownie w pętli while.",
+    "przyklad": "synchronized void wez() {        // Java\n  while (bufor.isEmpty()) wait();\n  bufor.remove(); notifyAll();\n}"
   },
   {
     "rozdzial": "5. Systemy operacyjne",
     "temat": "Proces vs wątek",
-    "fakt": "wątki tego samego procesu współdzielą pamięć i zasoby; procesy są od siebie niezależne"
+    "fakt": "wątki tego samego procesu współdzielą pamięć i zasoby; procesy są od siebie niezależne",
+    "teoria": "Każdy wątek ma własny stos, rejestry i licznik rozkazów, a wspólne z innymi są kod, dane i sterta. Wątki są tańsze i łatwo wymieniają dane, ale błąd jednego może wywrócić cały proces.",
+    "przyklad": "Przeglądarka: karty jako osobne procesy (awaria jednej nie zamyka reszty). Edytor: jeden wątek obsługuje okno, drugi sprawdza pisownię."
   },
   {
     "rozdzial": "5. Systemy operacyjne",
     "temat": "Fragmentacja wewnętrzna vs zewnętrzna",
-    "fakt": "wewnętrzna = zmarnowane miejsce WEWNĄTRZ przydzielonego bloku; zewnętrzna = wolne miejsce rozproszone MIĘDZY blokami"
+    "fakt": "wewnętrzna = zmarnowane miejsce WEWNĄTRZ przydzielonego bloku; zewnętrzna = wolne miejsce rozproszone MIĘDZY blokami",
+    "teoria": "Zewnętrzna: wolnej pamięci w sumie wystarcza, ale jest w kawałkach. Usuwa ją upakowanie lub stronicowanie. Wewnętrzną zmniejszają mniejsze bloki.",
+    "przyklad": "Wewnętrzna: proces potrzebuje 5 KB, dostaje 2 strony po 4 KB, 3 KB się marnuje. Zewnętrzna: wolne 3 × 10 MB, a program chce 25 MB w jednym kawałku."
   },
   {
     "rozdzial": "5. Systemy operacyjne",
     "temat": "SIGKILL vs SIGTERM",
-    "fakt": "SIGTERM to prośba o zakończenie - proces może ją przechwycić i posprzątać; SIGKILL zabija natychmiast, nie da się go przechwycić ani zignorować"
+    "fakt": "SIGTERM to prośba o zakończenie - proces może ją przechwycić i posprzątać; SIGKILL zabija natychmiast, nie da się go przechwycić ani zignorować",
+    "teoria": "Sygnały to najprostsza komunikacja między procesami. Najpierw wysyła się SIGTERM, żeby program zapisał dane, a SIGKILL dopiero, gdy nie reaguje.",
+    "przyklad": "kill 1234      # SIGTERM - grzeczna prośba\nkill -9 1234   # SIGKILL - natychmiast\nCtrl+C         # SIGINT"
   },
   {
     "rozdzial": "5. Systemy operacyjne",
     "temat": "Warunki Coffmana (zakleszczenie)",
-    "fakt": "zakleszczenie wymaga jednocześnie 4 warunków: wzajemne wykluczanie, przetrzymywanie i oczekiwanie, brak wywłaszczania zasobów, czekanie cykliczne - wystarczy złamać jeden"
+    "fakt": "zakleszczenie wymaga jednocześnie 4 warunków: wzajemne wykluczanie, przetrzymywanie i oczekiwanie, brak wywłaszczania zasobów, czekanie cykliczne - wystarczy złamać jeden",
+    "teoria": "Podejścia: zapobieganie (złamać warunek), unikanie (algorytm bankiera), wykrywanie i usuwanie albo ignorowanie. Najprostsza praktyka: zajmować zasoby zawsze w tej samej kolejności.",
+    "przyklad": "Wątek 1 trzyma A i czeka na B, wątek 2 trzyma B i czeka na A. Gdy oba zawsze biorą najpierw A, cyklu nie będzie."
+  },
+  {
+    "rozdzial": "5. Systemy operacyjne",
+    "temat": "Jądro: monolityczne, mikrojądro, hybrydowe",
+    "fakt": "monolityczne: całe jądro ze sterownikami w jednej przestrzeni - szybkie, ale błąd sterownika może zawiesić system; mikrojądro: w jądrze tylko minimum, reszta jako procesy - niezawodne, ale wolniejsze; hybrydowe: połączenie obu",
+    "teoria": "Jądro działa w trybie uprzywilejowanym i zarządza procesorem, pamięcią, plikami oraz urządzeniami. Programy proszą je o usługi wywołaniami systemowymi.",
+    "przyklad": "Monolityczne: Linux (z ładowanymi modułami). Mikrojądro: QNX, Minix. Hybrydowe: Windows NT, macOS."
+  },
+  {
+    "rozdzial": "5. Systemy operacyjne",
+    "temat": "Klasyfikacja systemów operacyjnych",
+    "fakt": "wsadowe i interakcyjne; jedno- i wielozadaniowe; czasu rzeczywistego (RTOS): twarde - przekroczenie terminu to awaria, miękkie - dopuszczalne małe opóźnienia; sieciowe i rozproszone; wbudowane i mobilne",
+    "teoria": "W RTOS nie chodzi o szybkość, tylko o gwarancję, że odpowiedź przyjdzie na czas.",
+    "przyklad": "Twardy RTOS: sterownik poduszki powietrznej (VxWorks, FreeRTOS). Miękki: odtwarzanie wideo. Jednozadaniowy: MS-DOS. Mobilny: Android."
+  },
+  {
+    "rozdzial": "5. Systemy operacyjne",
+    "temat": "Stany procesu",
+    "fakt": "nowy → gotowy → aktywny → zakończony; aktywny → oczekujący (np. na dysk) → gotowy; wywłaszczenie: aktywny → gotowy",
+    "teoria": "Zmiana procesu na procesorze to przełączenie kontekstu: stan jednego zapisuje się w PCB, a drugiego odtwarza. To czysty narzut.",
+    "przyklad": "Program czyta plik: przechodzi w oczekujący, procesor dostaje inny. Po odczycie wraca do GOTOWYCH, a nie od razu do aktywnego."
+  },
+  {
+    "rozdzial": "5. Systemy operacyjne",
+    "temat": "Pamięć wirtualna i błąd strony",
+    "fakt": "proces nie musi cały być w RAM - strony ładuje się dopiero przy użyciu; brak strony wywołuje błąd strony (page fault) i system wczytuje ją z dysku; gdy brak wolnej ramki, usuwa inną, np. LRU (najdawniej używaną)",
+    "teoria": "Pozwala uruchamiać programy większe niż RAM i izoluje procesy. Gdy ramek jest za mało, system ciągle wymienia strony i staje - to szamotanie (thrashing).",
+    "przyklad": "3 ramki, odwołania 1, 2, 3, 1, 4. LRU usuwa 2 (najdawniej używana), FIFO usuwa 1 (najdawniej wczytana). Komputer z kilkudziesięcioma kartami „mieli” dyskiem = thrashing."
+  },
+  {
+    "rozdzial": "5. Systemy operacyjne",
+    "temat": "System plików: przydział miejsca",
+    "fakt": "ciągły: szybki odczyt, ale fragmentacja zewnętrzna; listowy (FAT): łatwo powiększać plik, wolny dostęp w środek; indeksowy (i-węzeł w Uniksie): blok z adresami bloków pliku",
+    "teoria": "I-węzeł trzyma atrybuty i adresy bloków, a nazwa pliku jest tylko w katalogu. Księgowanie (journaling) w NTFS i ext4 pozwala odzyskać spójność po awarii.",
+    "przyklad": "Prawa rwxr-x--- (750): właściciel wszystko, grupa odczyt i wykonanie, inni nic. FAT32 nie pomieści pliku 4 GB lub większego."
+  },
+  {
+    "rozdzial": "5. Systemy operacyjne",
+    "temat": "Komunikacja między procesami (IPC)",
+    "fakt": "pamięć dzielona: najszybsza, wymaga synchronizacji; łącza (pipe), kolejki komunikatów, gniazda (sockets, także przez sieć), sygnały, pliki",
+    "teoria": "Procesy mają osobne przestrzenie adresowe, więc do wymiany danych potrzebują pomocy systemu.",
+    "przyklad": "ls | grep txt - powłoka łączy dwa procesy łączem nienazwanym. Przeglądarka i serwer WWW rozmawiają przez gniazda."
   },
   {
     "rozdzial": "6. Programowanie obiektowe",
     "temat": "Enkapsulacja",
-    "fakt": "ukrywanie danych obiektu, dostęp do nich tylko przez kontrolowane metody"
+    "fakt": "ukrywanie danych obiektu, dostęp do nich tylko przez kontrolowane metody",
+    "teoria": "Chroni obiekt przed niepoprawnym stanem i pozwala zmienić wnętrze klasy bez zmian w kodzie, który jej używa. W C++ służą do tego private i protected.",
+    "przyklad": "class Konto {\n  double saldo = 0;               // private\npublic:\n  void wplac(double k) { if (k > 0) saldo += k; }\n};"
   },
   {
     "rozdzial": "6. Programowanie obiektowe",
     "temat": "Dziedziczenie public/protected/private (C++)",
-    "fakt": "public - dostęp do składowych bazy bez zmian; protected - publiczne stają się chronione; private - publiczne i chronione stają się prywatne; prywatne składowe bazy są zawsze niedostępne w klasie pochodnej; domyślnie: class - private, struct - public"
+    "fakt": "public - dostęp do składowych bazy bez zmian; protected - publiczne stają się chronione; private - publiczne i chronione stają się prywatne; prywatne składowe bazy są zawsze niedostępne w klasie pochodnej; domyślnie: class - private, struct - public",
+    "teoria": "Prawie zawsze używa się public, bo tylko ono znaczy „jest” (Kolo jest Figurą). Dziedziczenie prywatne znaczy raczej „jest zbudowane z”.",
+    "przyklad": "class A { public: int x; protected: int y; private: int z; };\nclass B : public A {};    // x public, y protected, z brak dostępu\nclass C : private A {};   // x i y prywatne w C"
   },
   {
     "rozdzial": "6. Programowanie obiektowe",
     "temat": "Klasa abstrakcyjna",
-    "fakt": "ma choć jedną metodę czysto wirtualną (=0); nie można tworzyć jej obiektów"
+    "fakt": "ma choć jedną metodę czysto wirtualną (=0); nie można tworzyć jej obiektów",
+    "teoria": "Wymusza wspólny interfejs: każda konkretna klasa pochodna musi zaimplementować metody czysto wirtualne. Wskaźniki i referencje do niej są dozwolone.",
+    "przyklad": "class Figura { public:\n  virtual double pole() const = 0;\n  virtual ~Figura() = default;\n};\nFigura f;              // błąd kompilacji\nFigura* p = new Kolo(1);  // OK"
   },
   {
     "rozdzial": "6. Programowanie obiektowe",
     "temat": "Polimorfizm",
-    "fakt": "dynamiczny (czasu wykonania) wymaga: funkcji wirtualnych + relacji dziedziczenia + wywołania przez wskaźnik/referencję klasy bazowej; statyczny (czasu kompilacji) to przeciążanie funkcji i szablony"
+    "fakt": "dynamiczny (czasu wykonania) wymaga: funkcji wirtualnych + relacji dziedziczenia + wywołania przez wskaźnik/referencję klasy bazowej; statyczny (czasu kompilacji) to przeciążanie funkcji i szablony",
+    "teoria": "Dodajesz nowy typ bez zmiany kodu, który go używa. Obiekt przekazany przez wartość do parametru bazowego zostaje obcięty (slicing) i polimorfizm nie działa.",
+    "przyklad": "for (auto& f : figury)      // vector<unique_ptr<Figura>>\n  suma += f->pole();        // Kolo::pole albo Kwadrat::pole"
   },
   {
     "rozdzial": "6. Programowanie obiektowe",
     "temat": "static_cast vs dynamic_cast",
-    "fakt": "static_cast sprawdzany w czasie kompilacji, bez kontroli typu w runtime (rzutowanie w dół może być błędne); dynamic_cast sprawdza typ w runtime (wymaga klasy polimorficznej): dla wskaźnika zwraca nullptr, dla referencji rzuca std::bad_cast"
+    "fakt": "static_cast sprawdzany w czasie kompilacji, bez kontroli typu w runtime (rzutowanie w dół może być błędne); dynamic_cast sprawdza typ w runtime (wymaga klasy polimorficznej): dla wskaźnika zwraca nullptr, dla referencji rzuca std::bad_cast",
+    "teoria": "static_cast do zwykłych konwersji i rzutowań, których jesteś pewien. dynamic_cast, gdy nie wiesz, jaki obiekt kryje się pod wskaźnikiem bazy - kosztuje trochę czasu (RTTI).",
+    "przyklad": "double d = static_cast<double>(a) / b;\nif (auto* k = dynamic_cast<Kolo*>(fig))\n  k->promien();        // tylko gdy to naprawdę Kolo"
   },
   {
     "rozdzial": "6. Programowanie obiektowe",
     "temat": "Funkcja zaprzyjaźniona (friend)",
-    "fakt": "nie jest metodą klasy, ale ma dostęp do jej pól prywatnych i chronionych"
+    "fakt": "nie jest metodą klasy, ale ma dostęp do jej pól prywatnych i chronionych",
+    "teoria": "Przydatna, gdy operacja dotyczy klasy, ale nie może być jej metodą, np. gdy lewy argument to strumień. Przyjaźń nie jest dziedziczona, symetryczna ani przechodnia.",
+    "przyklad": "class Wektor { double x, y;\n  friend std::ostream& operator<<(std::ostream& o, const Wektor& w) {\n    return o << w.x << \",\" << w.y;\n  } };"
   },
   {
     "rozdzial": "6. Programowanie obiektowe",
     "temat": "Problem diamentu",
-    "fakt": "przy dziedziczeniu wielokrotnym klasa pochodna dostaje dwie kopie wspólnego przodka - rozwiązuje dziedziczenie wirtualne"
+    "fakt": "przy dziedziczeniu wielokrotnym klasa pochodna dostaje dwie kopie wspólnego przodka - rozwiązuje dziedziczenie wirtualne",
+    "teoria": "Bez dziedziczenia wirtualnego odwołanie do pola przodka jest niejednoznaczne i kompilator zgłasza błąd. Java i C# omijają problem, bo klasa ma tam jedną klasę bazową.",
+    "przyklad": "class A { public: int x; };\nclass B : virtual public A {};\nclass C : virtual public A {};\nclass D : public B, public C {};  // jedna kopia A, d.x działa"
   },
   {
     "rozdzial": "6. Programowanie obiektowe",
     "temat": "std::vector",
-    "fakt": "dynamiczna, ciągła tablica - szybki dostęp indeksowy i szybkie push_back"
+    "fakt": "dynamiczna, ciągła tablica - szybki dostęp indeksowy i szybkie push_back",
+    "teoria": "Domyślny wybór kontenera. Gdy brakuje miejsca, przenosi dane do większego bloku, więc push_back jest O(1) zamortyzowane. Wstawianie w środku kosztuje O(n), a realokacja unieważnia iteratory.",
+    "przyklad": "std::vector<int> v;\nv.reserve(1000);     // bez realokacji\nv.push_back(7);\nv[0];  v.at(0);      // at() sprawdza zakres"
   },
   {
     "rozdzial": "6. Programowanie obiektowe",
     "temat": "std::map",
-    "fakt": "kontener asocjacyjny (drzewo) - pary klucz-wartość posortowane po kluczu"
+    "fakt": "kontener asocjacyjny (drzewo) - pary klucz-wartość posortowane po kluczu",
+    "teoria": "Operacje w O(log n), bo to drzewo zrównoważone. Gdy kolejność kluczy jest nieważna, szybsza bywa std::unordered_map (średnio O(1)).",
+    "przyklad": "std::map<std::string,int> ile;\nfor (auto& s : slowa) ile[s]++;   // zliczanie słów\nUwaga: ile[\"x\"] tworzy element, jeśli go nie było."
   },
   {
     "rozdzial": "6. Programowanie obiektowe",
     "temat": "Iterator",
-    "fakt": "obiekt 'udający' wskaźnik, ujednolica dostęp do różnych kontenerów (begin()/end())"
+    "fakt": "obiekt 'udający' wskaźnik, ujednolica dostęp do różnych kontenerów (begin()/end())",
+    "teoria": "Dzięki iteratorom jeden algorytm (sort, find) działa z wieloma kontenerami. end() wskazuje miejsce ZA ostatnim elementem. Kontenery mają różne kategorie iteratorów, np. std::sort wymaga dostępu swobodnego.",
+    "przyklad": "auto it = std::find(v.begin(), v.end(), 42);\nif (it != v.end()) std::cout << *it;   // znaleziono"
+  },
+  {
+    "rozdzial": "6. Programowanie obiektowe",
+    "temat": "Szablony (generyczność)",
+    "fakt": "kod z typem jako parametrem; kompilator tworzy osobną wersję dla każdego użytego typu (konkretyzacja); sprawdzane w czasie kompilacji, bez kosztu w czasie działania",
+    "teoria": "Jeden kod działa dla wielu typów z zachowaniem kontroli typów. Wady: dłuższa kompilacja, trudne komunikaty błędów. Definicje trzyma się zwykle w nagłówkach.",
+    "przyklad": "template <typename T>\nT maks(T a, T b) { return a > b ? a : b; }\nmaks(3, 7);          // T = int\nmaks(2.5, 1.0);      // T = double"
+  },
+  {
+    "rozdzial": "6. Programowanie obiektowe",
+    "temat": "Dedukcja typu i specjalizacja szablonów",
+    "fakt": "dedukcja: kompilator sam ustala typ z argumentów (także auto, decltype); specjalizacja pełna: osobny kod dla konkretnego typu; częściowa: dla grupy typów, tylko w szablonach klas",
+    "teoria": "Specjalizuje się wtedy, gdy ogólna wersja dla jakiegoś typu działa źle albo wolno.",
+    "przyklad": "maks(5, 2.5);          // błąd: T = int czy double?\nmaks<double>(5, 2.5);  // OK\ntemplate <> const char* maks(const char* a, const char* b)\n{ return strcmp(a, b) > 0 ? a : b; }  // porównuje napisy, nie adresy"
+  },
+  {
+    "rozdzial": "6. Programowanie obiektowe",
+    "temat": "Przeciążanie operatorów",
+    "fakt": "nadaje operatorom znaczenie dla własnych klas; nie można tworzyć nowych operatorów ani zmieniać priorytetu i liczby argumentów; nie przeciąża się . .* :: ?: sizeof; tylko jako metody: = [] () ->",
+    "teoria": "Kod na wektorach czy macierzach wygląda jak matematyka. Gdy lewy argument nie jest naszą klasą, operator musi być funkcją zewnętrzną.",
+    "przyklad": "Wektor operator+(const Wektor& a, const Wektor& b)\n{ return Wektor(a.x + b.x, a.y + b.y); }\nWektor c = a + b;    // zamiast dodaj(a, b)"
+  },
+  {
+    "rozdzial": "6. Programowanie obiektowe",
+    "temat": "Przestrzenie nazw",
+    "fakt": "grupują nazwy i zapobiegają konfliktom między bibliotekami; dostęp przez nazwa::element, using nazwa::element albo using namespace",
+    "teoria": "„using namespace std;” w pliku nagłówkowym to zły pomysł, bo narzuca wszystkie nazwy każdemu, kto go dołączy.",
+    "przyklad": "namespace fizyka { double sila(double m, double a) { return m*a; } }\nfizyka::sila(2, 9.81);\nstd::vector<int> v;   // std to też przestrzeń nazw"
+  },
+  {
+    "rozdzial": "6. Programowanie obiektowe",
+    "temat": "Konwersje niejawne i explicit",
+    "fakt": "kompilator sam zamienia typy: promocje (char→int, float→double), konwersje standardowe (double→int obcina ułamek), konstruktor jednoargumentowy i operator konwersji; explicit blokuje niejawne użycie",
+    "teoria": "Wygodne, ale bywa źródłem cichych błędów. Zapis z klamrami {} zabrania konwersji zawężających.",
+    "przyklad": "int a = 3.9;      // a = 3, bez błędu\nint b{3.9};       // błąd kompilacji\n5 / 2             // 2, bo oba int\n5 / 2.0           // 2.5"
+  },
+  {
+    "rozdzial": "6. Programowanie obiektowe",
+    "temat": "Wskaźniki do pól i metod",
+    "fakt": "wskazują składnik KLASY, a nie konkretnego obiektu; do użycia potrzebny jest obiekt i operator .* albo ->*",
+    "teoria": "Pozwalają wybrać pole lub metodę dopiero w trakcie działania. Dziś często zastępują je lambdy i std::function.",
+    "przyklad": "double Wektor::*pole = &Wektor::x;\ndouble (Wektor::*met)() const = &Wektor::dlugosc;\nw.*pole = 3.0;\ndouble d = (w.*met)();"
+  },
+  {
+    "rozdzial": "6. Programowanie obiektowe",
+    "temat": "Funkcje wirtualne i vtable",
+    "fakt": "metoda virtual wybierana jest w czasie działania według RZECZYWISTEGO typu obiektu; obiekt ma ukryty wskaźnik (vptr) na tablicę metod swojej klasy (vtable); klasa bazowa używana polimorficznie musi mieć wirtualny destruktor",
+    "teoria": "To mechanizm stojący za polimorfizmem dynamicznym. Słowo override każe kompilatorowi sprawdzić, czy metoda naprawdę nadpisuje wersję z bazy.",
+    "przyklad": "Figura* f = new Kolo(1);\nf->pole();     // virtual: Kolo::pole; bez virtual: Figura::pole\ndelete f;      // bez virtual ~Figura() - niezdefiniowane zachowanie"
+  },
+  {
+    "rozdzial": "6. Programowanie obiektowe",
+    "temat": "Konstruktor, destruktor i RAII",
+    "fakt": "konstruktor inicjuje obiekt, destruktor sprząta przy jego niszczeniu; konstrukcja: baza → pola → ciało, destrukcja odwrotnie; RAII: zasób zajmuje konstruktor, a zwalnia destruktor, także przy wyjątku",
+    "teoria": "Dzięki RAII nie trzeba pamiętać o delete, close ani unlock. Reguła trzech: własny destruktor zwykle wymaga własnego kopiowania i przypisania.",
+    "przyklad": "{\n  std::lock_guard<std::mutex> g(m);   // blokada\n  auto p = std::make_unique<Kolo>(1);\n}  // tu samo: delete i odblokowanie"
+  },
+  {
+    "rozdzial": "6. Programowanie obiektowe",
+    "temat": "Algorytmy STL",
+    "fakt": "gotowe funkcje działające na zakresie [begin, end): sort, find, count_if, transform, accumulate; zachowanie zmienia się przekazaną funkcją lub lambdą",
+    "teoria": "Krótsze i pewniejsze niż własne pętle. std::remove tylko przesuwa elementy, do skrócenia kontenera potrzebne jest jeszcze erase.",
+    "przyklad": "std::sort(v.begin(), v.end(), [](int a, int b){ return a > b; });\nint suma = std::accumulate(v.begin(), v.end(), 0);\nv.erase(std::remove(v.begin(), v.end(), 0), v.end()); // usuń zera"
   },
   {
     "rozdzial": "7. Podstawy baz danych",
     "temat": "DDL vs DML",
-    "fakt": "DDL definiuje strukturę (CREATE/ALTER/DROP); DML manipuluje danymi (INSERT/UPDATE/DELETE)"
+    "fakt": "DDL definiuje strukturę (CREATE/ALTER/DROP); DML manipuluje danymi (INSERT/UPDATE/DELETE)",
+    "teoria": "Trzecia grupa to DCL (GRANT, REVOKE - uprawnienia), czwarta TCL (COMMIT, ROLLBACK). SELECT bywa zaliczany do DML albo osobno jako DQL.",
+    "przyklad": "CREATE TABLE Student (indeks INT PRIMARY KEY, rok INT);  -- DDL\nINSERT INTO Student VALUES (123456, 3);                  -- DML\nUPDATE Student SET rok = 4 WHERE indeks = 123456;        -- DML"
   },
   {
     "rozdzial": "7. Podstawy baz danych",
     "temat": "TRUNCATE vs DELETE",
-    "fakt": "TRUNCATE (DDL) usuwa wszystkie wiersze naraz, bez WHERE i zwykle bez wyzwalaczy - szybciej niż DELETE; DELETE (DML) usuwa wiersze wiersz po wierszu, może mieć WHERE; obie zostawiają samą tabelę"
+    "fakt": "TRUNCATE (DDL) usuwa wszystkie wiersze naraz, bez WHERE i zwykle bez wyzwalaczy - szybciej niż DELETE; DELETE (DML) usuwa wiersze wiersz po wierszu, może mieć WHERE; obie zostawiają samą tabelę",
+    "teoria": "TRUNCATE nadaje się do czyszczenia tabel tymczasowych i testowych. W Oracle i MySQL zatwierdza się od razu, więc nie da się go wycofać. DROP usuwa także samą tabelę.",
+    "przyklad": "DELETE FROM Logi WHERE data < '2025-01-01';  -- wybrane wiersze\nTRUNCATE TABLE Logi;                          -- wszystkie naraz\nDROP TABLE Logi;                              -- tabela znika"
   },
   {
     "rozdzial": "7. Podstawy baz danych",
     "temat": "COMMIT vs ROLLBACK",
-    "fakt": "COMMIT zatwierdza transakcję na stałe; ROLLBACK cofa zmiany, ale nie zadziała już po COMMIT"
+    "fakt": "COMMIT zatwierdza transakcję na stałe; ROLLBACK cofa zmiany, ale nie zadziała już po COMMIT",
+    "teoria": "Transakcja sprawia, że kilka poleceń działa jak jedno. SAVEPOINT pozwala wycofać tylko część zmian.",
+    "przyklad": "BEGIN;\nUPDATE Konto SET saldo = saldo - 100 WHERE id = 1;\nUPDATE Konto SET saldo = saldo + 100 WHERE id = 2;\nCOMMIT;      -- a przy błędzie ROLLBACK"
   },
   {
     "rozdzial": "7. Podstawy baz danych",
     "temat": "Złączenie naturalne",
-    "fakt": "łączy relacje po wspólnych kolumnach o tej samej nazwie i zostawia tylko jedną ich kopię"
+    "fakt": "łączy relacje po wspólnych kolumnach o tej samej nazwie i zostawia tylko jedną ich kopię",
+    "teoria": "Skrót dla typowych złączeń, ale ryzykowny: łączy po WSZYSTKICH wspólnych nazwach. Gdy wspólnych kolumn nie ma, staje się iloczynem kartezjańskim.",
+    "przyklad": "Student(indeks, wydzial_id) ⋈ Wydzial(wydzial_id, nazwa) → (indeks, wydzial_id, nazwa). Gdyby obie tabele miały też kolumnę „nazwa”, łączyłoby również po niej."
   },
   {
     "rozdzial": "7. Podstawy baz danych",
     "temat": "Selekcja (algebra relacji)",
-    "fakt": "wybiera z relacji tylko wiersze spełniające podany warunek"
+    "fakt": "wybiera z relacji tylko wiersze spełniające podany warunek",
+    "teoria": "Symbol σ, odpowiednik WHERE w SQL (nie SELECT!). Optymalizator wykonuje selekcję jak najwcześniej, żeby dalej przetwarzać mniej wierszy.",
+    "przyklad": "σ rok>3 (Student) to SELECT * FROM Student WHERE rok > 3."
   },
   {
     "rozdzial": "7. Podstawy baz danych",
     "temat": "Rzutowanie (algebra relacji)",
-    "fakt": "wybiera z relacji tylko wskazane kolumny i usuwa powtarzające się krotki (w SQL trzeba do tego DISTINCT)"
+    "fakt": "wybiera z relacji tylko wskazane kolumny i usuwa powtarzające się krotki (w SQL trzeba do tego DISTINCT)",
+    "teoria": "Symbol π, odpowiednik listy kolumn po SELECT. Relacja jest zbiorem, stąd usuwanie powtórzeń.",
+    "przyklad": "π nazwisko (σ rok=3 (Student)) to SELECT DISTINCT nazwisko FROM Student WHERE rok = 3."
   },
   {
     "rozdzial": "7. Podstawy baz danych",
     "temat": "Krotka porzucona (dangling tuple)",
-    "fakt": "inaczej wisząca: wiersz z jednej relacji, do którego przy złączeniu nie pasuje żaden wiersz z drugiej; złączenie wewnętrzne ją gubi, zewnętrzne zachowuje i uzupełnia NULL-ami"
+    "fakt": "inaczej wisząca: wiersz z jednej relacji, do którego przy złączeniu nie pasuje żaden wiersz z drugiej; złączenie wewnętrzne ją gubi, zewnętrzne zachowuje i uzupełnia NULL-ami",
+    "teoria": "Decyduje o wyborze między INNER JOIN a LEFT JOIN: pierwszy cicho gubi wiersze bez pary.",
+    "przyklad": "Student bez przypisanego wydziału: INNER JOIN go pominie, a LEFT JOIN pokaże z wydziałem NULL. Tak szuka się np. klientów bez zamówień."
   },
   {
     "rozdzial": "7. Podstawy baz danych",
     "temat": "Bazy klucz-wartość",
-    "fakt": "np. Redis, DynamoDB - proste pary klucz-wartość, bardzo szybki dostęp"
+    "fakt": "np. Redis, DynamoDB - proste pary klucz-wartość, bardzo szybki dostęp",
+    "teoria": "Działa jak ogromny słownik. Wartość jest dla bazy nieprzezroczysta, więc nie da się wygodnie szukać po jej zawartości.",
+    "przyklad": "SET sesja:42 \"Jan\" EX 3600    -- Redis: wygaśnie po godzinie\nGET sesja:42\nZastosowania: pamięć podręczna, sesje, liczniki, koszyk."
   },
   {
     "rozdzial": "7. Podstawy baz danych",
     "temat": "Bazy grafowe",
-    "fakt": "np. Neo4j - dane jako węzły i relacje, dobre dla mocno powiązanych danych"
+    "fakt": "np. Neo4j - dane jako węzły i relacje, dobre dla mocno powiązanych danych",
+    "teoria": "Przechodzenie po powiązaniach jest szybkie, bo każdy węzeł zna swoich sąsiadów. W bazie relacyjnej to samo wymagałoby wielu złączeń.",
+    "przyklad": "Znajomi znajomych (Cypher): MATCH (a:Osoba {imie:'Jan'})-[:ZNA*2]-(b) RETURN b. Także rekomendacje i wykrywanie oszustw."
   },
   {
     "rozdzial": "7. Podstawy baz danych",
     "temat": "Bazy kolumnowe",
-    "fakt": "rodziny kolumn (wide-column), np. Cassandra, HBase: wiersze z elastycznym zestawem kolumn, rozproszone, bardzo szybki zapis; nie mylić z kolumnowymi bazami analitycznymi (ClickHouse), które fizycznie zapisują dane kolumnami"
+    "fakt": "rodziny kolumn (wide-column), np. Cassandra, HBase: wiersze z elastycznym zestawem kolumn, rozproszone, bardzo szybki zapis; nie mylić z kolumnowymi bazami analitycznymi (ClickHouse), które fizycznie zapisują dane kolumnami",
+    "teoria": "Dobre, gdy zapisów jest bardzo dużo, a zapytania znamy z góry. Skaluje się przez dokładanie serwerów.",
+    "przyklad": "Miliony czujników zapisujących temperaturę co sekundę: Cassandra, klucz = czujnik + czas. Suma sprzedaży z miliarda wierszy: ClickHouse."
   },
   {
     "rozdzial": "7. Podstawy baz danych",
     "temat": "ACID",
-    "fakt": "Atomowość (wszystko albo nic), Spójność (więzy zachowane), Izolacja (transakcje sobie nie przeszkadzają), Trwałość (zatwierdzone zmiany przetrwają awarię)"
+    "fakt": "Atomowość (wszystko albo nic), Spójność (więzy zachowane), Izolacja (transakcje sobie nie przeszkadzają), Trwałość (zatwierdzone zmiany przetrwają awarię)",
+    "teoria": "Gwarancje transakcji w bazach relacyjnych. Izolację się stopniuje: od READ UNCOMMITTED (możliwy brudny odczyt) do SERIALIZABLE. Trwałość zapewnia dziennik transakcji.",
+    "przyklad": "Przelew 100 zł: awaria między odjęciem a dodaniem nie może zgubić pieniędzy (A), a po potwierdzeniu przelew przetrwa brak prądu (D)."
   },
   {
     "rozdzial": "7. Podstawy baz danych",
     "temat": "Normalizacja 1NF / 2NF / 3NF",
-    "fakt": "1NF - wartości atomowe; 2NF - 1NF + każdy atrybut niekluczowy zależy od CAŁEGO klucza; 3NF - 2NF + brak zależności przechodnich (atrybut niekluczowy nie zależy od innego niekluczowego)"
+    "fakt": "1NF - wartości atomowe; 2NF - 1NF + każdy atrybut niekluczowy zależy od CAŁEGO klucza; 3NF - 2NF + brak zależności przechodnich (atrybut niekluczowy nie zależy od innego niekluczowego)",
+    "teoria": "Usuwa powtórzenia, a z nimi anomalie: zmiana w jednym miejscu, dane nie giną przy usuwaniu. Hurtownie danych celowo denormalizuje się dla szybkości odczytu.",
+    "przyklad": "Student(indeks, nazwisko, kod, miasto): indeks → kod → miasto\nTo zależność przechodnia, łamie 3NF. Podział:\nStudent(indeks, nazwisko, kod) + Kody(kod, miasto)"
+  },
+  {
+    "rozdzial": "7. Podstawy baz danych",
+    "temat": "Klucze w bazie danych",
+    "fakt": "kandydujący: minimalny zestaw kolumn jednoznacznie wskazujący wiersz; główny (PRIMARY KEY): wybrany z kandydujących, bez NULL; obcy (FOREIGN KEY): wskazuje klucz w innej tabeli i pilnuje integralności referencyjnej",
+    "teoria": "Klucz obcy nie pozwoli dodać zamówienia dla nieistniejącego klienta. Sztuczny identyfikator (surogat) stosuje się, gdy naturalny klucz bywa zmienny.",
+    "przyklad": "Student: PESEL i nr indeksu to klucze kandydujące, indeks wybrany na główny. Ocena(indeks, przedmiot_id, ocena): indeks jest kluczem obcym do Student."
+  },
+  {
+    "rozdzial": "7. Podstawy baz danych",
+    "temat": "Rodzaje złączeń (JOIN)",
+    "fakt": "INNER: tylko pasujące pary; LEFT: wszystkie wiersze lewej tabeli, braki jako NULL; RIGHT: analogicznie prawej; FULL: wszystkie z obu; CROSS: każdy z każdym",
+    "teoria": "Łączą dane rozbite na tabele przez normalizację. Najczęstszy błąd: INNER JOIN tam, gdzie potrzebne są też wiersze bez pary.",
+    "przyklad": "-- klienci, którzy nic nie zamówili\nSELECT k.nazwa FROM Klient k\nLEFT JOIN Zamowienie z ON z.klient_id = k.id\nWHERE z.id IS NULL;"
+  },
+  {
+    "rozdzial": "7. Podstawy baz danych",
+    "temat": "Kolejność wykonania SELECT",
+    "fakt": "FROM i JOIN → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT; WHERE filtruje wiersze przed grupowaniem, HAVING filtruje grupy",
+    "teoria": "Wyjaśnia, dlaczego w WHERE nie wolno użyć funkcji agregujących (COUNT, AVG): grup jeszcze nie ma.",
+    "przyklad": "SELECT wydzial, AVG(ocena) FROM Student\nWHERE rok = 3            -- które wiersze\nGROUP BY wydzial\nHAVING AVG(ocena) > 4;   -- które grupy"
+  },
+  {
+    "rozdzial": "7. Podstawy baz danych",
+    "temat": "Indeks w bazie danych",
+    "fakt": "dodatkowa struktura (zwykle B-drzewo) przyspieszająca wyszukiwanie z O(n) do O(log n); koszt: miejsce na dysku i wolniejsze INSERT, UPDATE, DELETE",
+    "teoria": "Zakłada się go na kolumnach często używanych w WHERE, JOIN i ORDER BY. Klucz główny zwykle dostaje indeks automatycznie. Indeks haszowy działa tylko dla równości.",
+    "przyklad": "Jak skorowidz na końcu książki: zamiast czytać całość, od razu znasz stronę. CREATE INDEX i_nazw ON Student(nazwisko);"
+  },
+  {
+    "rozdzial": "7. Podstawy baz danych",
+    "temat": "CAP i BASE",
+    "fakt": "CAP: podczas przerwania łączności między węzłami trzeba wybrać spójność (C) albo dostępność (A); BASE: zasadniczo dostępne, stan miękki, spójność ostateczna - luźniejsza alternatywa dla ACID",
+    "teoria": "Dotyczy baz rozproszonych. Odporność na podział sieci (P) jest tam koniecznością, więc realny wybór to CP albo AP.",
+    "przyklad": "Przelew bankowy: lepiej odmówić niż pokazać złe saldo (CP). Liczba polubień: może chwilę się różnić między serwerami (AP)."
+  },
+  {
+    "rozdzial": "7. Podstawy baz danych",
+    "temat": "Bazy dokumentowe",
+    "fakt": "przechowują dokumenty (JSON/BSON) o elastycznej strukturze; można wyszukiwać po polach wewnątrz dokumentu; np. MongoDB, CouchDB",
+    "teoria": "Dobre, gdy rekordy mają różne pola i czyta się je w całości. Kosztem jest powielanie danych i słabsza kontrola struktury.",
+    "przyklad": "{ \"nazwa\": \"Laptop\", \"cena\": 3500, \"cechy\": { \"ram\": 16, \"ekran\": 15.6 } }\n{ \"nazwa\": \"Koszulka\", \"cena\": 50, \"cechy\": { \"rozmiar\": \"M\" } }\nW bazie relacyjnej wymagałoby to wielu tabel lub pustych kolumn."
   },
   {
     "rozdzial": "8. Projektowanie oprogramowania",
     "temat": "SOLID - S (Single Responsibility)",
-    "fakt": "klasa powinna mieć tylko jeden powód do zmiany"
+    "fakt": "klasa powinna mieć tylko jeden powód do zmiany",
+    "teoria": "Mała odpowiedzialność to mniej powodów do zmian i prostsze testy. Złamanie w skrajnej postaci to God Object, czyli klasa robiąca wszystko.",
+    "przyklad": "Klasa Raport, która liczy dane, formatuje PDF i wysyła maila, ma trzy powody do zmiany. Lepiej: Raport, EksportPdf, WysylkaMail."
   },
   {
     "rozdzial": "8. Projektowanie oprogramowania",
     "temat": "SOLID - O (Open/Closed)",
-    "fakt": "klasy otwarte na rozszerzanie, zamknięte na modyfikację"
+    "fakt": "klasy otwarte na rozszerzanie, zamknięte na modyfikację",
+    "teoria": "Nowe zachowanie dodajesz nową klasą, a działający i przetestowany kod zostaje nietknięty. Osiąga się to polimorfizmem.",
+    "przyklad": "Zamiast if (typ == \"kolo\") ... else if (typ == \"kwadrat\")... klasa Figura z metodą pole(). Nowy Trojkat to nowy plik, bez zmian w reszcie."
   },
   {
     "rozdzial": "8. Projektowanie oprogramowania",
     "temat": "SOLID - L (Liskov Substitution)",
-    "fakt": "obiekt klasy pochodnej musi dać się podstawić zamiast bazowej bez psucia programu"
+    "fakt": "obiekt klasy pochodnej musi dać się podstawić zamiast bazowej bez psucia programu",
+    "teoria": "Dziedziczenie ma sens tylko, gdy podklasa dotrzymuje obietnic bazy: nie wymaga więcej i nie gwarantuje mniej.",
+    "przyklad": "Kwadrat dziedziczący po Prostokącie łamie zasadę: po setSzerokosc(5) i setWysokosc(4) kod oczekuje pola 20, a Kwadrat da 16."
   },
   {
     "rozdzial": "8. Projektowanie oprogramowania",
     "temat": "SOLID - D (Dependency Inversion)",
-    "fakt": "zależ od abstrakcji, nie od konkretnych, niskopoziomowych implementacji"
+    "fakt": "zależ od abstrakcji, nie od konkretnych, niskopoziomowych implementacji",
+    "teoria": "Moduły wysokiego i niskiego poziomu zależą od interfejsu. Ułatwia to podmianę i testy z atrapami. Typowa realizacja: wstrzykiwanie zależności.",
+    "przyklad": "Raport(Parser p) zamiast tworzenia XMLParser w środku. W produkcji podajesz JSONParser, w teście sztuczny parser."
   },
   {
     "rozdzial": "8. Projektowanie oprogramowania",
     "temat": "GRASP - Low Coupling / High Cohesion",
-    "fakt": "mało powiązań między klasami + każda klasa robi jedną, spójną rzecz"
+    "fakt": "mało powiązań między klasami + każda klasa robi jedną, spójną rzecz",
+    "teoria": "Słabe powiązania ograniczają rozchodzenie się zmian, a wysoka spójność ułatwia zrozumienie klasy. GRASP odpowiada na pytanie „której klasie dać to zadanie?”.",
+    "przyklad": "Sumę zamówienia liczy Zamowienie, bo ma swoje pozycje (Information Expert), a nie okno aplikacji. Zapisem do bazy zajmuje się osobne repozytorium."
   },
   {
     "rozdzial": "8. Projektowanie oprogramowania",
     "temat": "Wzorzec Singleton",
-    "fakt": "gwarantuje, że w programie istnieje tylko jeden obiekt danej klasy"
+    "fakt": "gwarantuje, że w programie istnieje tylko jeden obiekt danej klasy",
+    "teoria": "Prywatny konstruktor i statyczna metoda dostępu. Bywa uznawany za antywzorzec: globalny stan utrudnia testy i współbieżność.",
+    "przyklad": "class Log {\n  Log() = default;\npublic:\n  static Log& get() { static Log l; return l; }\n};\nLog::get();      // zawsze ten sam obiekt"
   },
   {
     "rozdzial": "8. Projektowanie oprogramowania",
     "temat": "Wzorzec Fabryka (Factory)",
-    "fakt": "Metoda wytwórcza: tworzy obiekt przez metodę, a podklasa decyduje, jaką konkretną klasę utworzyć; całą RODZINĘ powiązanych obiektów tworzy dopiero Fabryka abstrakcyjna"
+    "fakt": "Metoda wytwórcza: tworzy obiekt przez metodę, a podklasa decyduje, jaką konkretną klasę utworzyć; całą RODZINĘ powiązanych obiektów tworzy dopiero Fabryka abstrakcyjna",
+    "teoria": "Kod używający obiektów nie zna ich konkretnych klas, więc łatwo dodać nowe. Wzorce kreacyjne.",
+    "przyklad": "Metoda wytwórcza: Edytor.utworzDokument(), a EdytorTekstu zwraca DokumentTekstowy. Fabryka abstrakcyjna: FabrykaWindows daje pasujące przycisk i okno, FabrykaMac - swoje."
   },
   {
     "rozdzial": "8. Projektowanie oprogramowania",
     "temat": "Wzorzec Builder",
-    "fakt": "oddziela proces budowania złożonego obiektu od jego reprezentacji"
+    "fakt": "oddziela proces budowania złożonego obiektu od jego reprezentacji",
+    "teoria": "Przydaje się, gdy obiekt ma wiele opcjonalnych parametrów: zamiast konstruktora z dziesięcioma argumentami są czytelne kroki.",
+    "przyklad": "new AlertDialog.Builder(ctx)     // Android\n    .setTitle(\"Usunąć?\")\n    .setPositiveButton(\"Tak\", h)\n    .create();"
   },
   {
     "rozdzial": "8. Projektowanie oprogramowania",
     "temat": "Diagram klas UML",
-    "fakt": "pokazuje statyczną strukturę systemu - klasy, atrybuty i relacje"
+    "fakt": "pokazuje statyczną strukturę systemu - klasy, atrybuty i relacje",
+    "teoria": "Punkt wyjścia do implementacji. Związki: asocjacja, agregacja (pusty romb, część może istnieć sama), kompozycja (pełny romb, część ginie z całością), dziedziczenie (pusty trójkąt).",
+    "przyklad": "Zamówienie ◆— Pozycja: kompozycja. Drużyna ◇— Zawodnik: agregacja. Koło —▷ Figura: dziedziczenie. Klient 1 — * Zamówienie: liczebność."
   },
   {
     "rozdzial": "8. Projektowanie oprogramowania",
     "temat": "Diagram sekwencji UML",
-    "fakt": "pokazuje komunikaty między obiektami w czasie (obiekty na osi X, czas na osi Y)"
+    "fakt": "pokazuje komunikaty między obiektami w czasie (obiekty na osi X, czas na osi Y)",
+    "teoria": "Pokazuje, kto kogo i w jakiej kolejności wywołuje w jednym scenariuszu. Fragmenty: alt (warunek), opt (opcja), loop (pętla).",
+    "przyklad": "Logowanie: Użytkownik → Formularz: hasło; Formularz → Serwer: sprawdź; Serwer → Baza: znajdź; odpowiedzi wracają przerywaną strzałką; alt [poprawne] / [błędne]."
   },
   {
     "rozdzial": "8. Projektowanie oprogramowania",
     "temat": "Model kaskadowy (Waterfall)",
-    "fakt": "sekwencyjne fazy bez powrotu do poprzednich - słabo reaguje na zmiany"
+    "fakt": "sekwencyjne fazy bez powrotu do poprzednich - słabo reaguje na zmiany",
+    "teoria": "Prosty w planowaniu i dobrze udokumentowany. Błędy z analizy wychodzą dopiero na końcu, gdy poprawa jest najdroższa, a klient długo nie widzi produktu.",
+    "przyklad": "Pasuje, gdy wymagania są stałe i znane, np. oprogramowanie według normy lub przepisów. Nie pasuje do startupu, który zmienia pomysł co miesiąc."
   },
   {
     "rozdzial": "8. Projektowanie oprogramowania",
     "temat": "Scrum",
-    "fakt": "sprinty 1-4 tygodnie; role: Product Owner, Scrum Master, Developerzy; artefakty: Product Backlog, Sprint Backlog, Przyrost; zdarzenia: planowanie, Daily Scrum, przegląd, retrospektywa"
+    "fakt": "sprinty 1-4 tygodnie; role: Product Owner, Scrum Master, Developerzy; artefakty: Product Backlog, Sprint Backlog, Przyrost; zdarzenia: planowanie, Daily Scrum, przegląd, retrospektywa",
+    "teoria": "Zwinna metodyka: krótkie cykle i częsta informacja zwrotna. Product Owner decyduje CO, zespół JAK, a Scrum Master usuwa przeszkody i nie jest kierownikiem.",
+    "przyklad": "Sprint 2 tygodnie: planowanie w poniedziałek, codziennie 15 min Daily, na koniec przegląd z klientem (produkt) i retrospektywa (jak pracujemy)."
   },
   {
     "rozdzial": "8. Projektowanie oprogramowania",
     "temat": "SOLID - I (Interface Segregation)",
-    "fakt": "wiele małych, wyspecjalizowanych interfejsów zamiast jednego dużego - klient nie powinien zależeć od metod, których nie używa"
+    "fakt": "wiele małych, wyspecjalizowanych interfejsów zamiast jednego dużego - klient nie powinien zależeć od metod, których nie używa",
+    "teoria": "Duży interfejs zmusza klasy do pustych metod, a zmiana jednej z nich dotyka wszystkich.",
+    "przyklad": "Interfejs Urzadzenie z drukuj(), skanuj(), faksuj() zmusza zwykłą drukarkę do udawania faksu. Lepiej: Drukarka, Skaner, Faks osobno."
+  },
+  {
+    "rozdzial": "8. Projektowanie oprogramowania",
+    "temat": "Poziomy testowania",
+    "fakt": "jednostkowe: jedna funkcja lub klasa w izolacji; integracyjne: współpraca modułów; systemowe: cała aplikacja; akceptacyjne: czy spełnia potrzeby klienta; regresyjne: czy zmiana nie zepsuła tego, co działało",
+    "teoria": "Najwięcej powinno być testów jednostkowych, bo są szybkie i dokładnie wskazują błąd (piramida testów).",
+    "przyklad": "Sklep: rabat(100, 10) == 90 to jednostkowy. Koszyk z bazą: integracyjny. Zakup od wejścia do zapłaty: systemowy. Klient odbiera wersję: akceptacyjny."
+  },
+  {
+    "rozdzial": "8. Projektowanie oprogramowania",
+    "temat": "Testy czarno- i białoskrzynkowe",
+    "fakt": "czarna skrzynka: na podstawie specyfikacji, bez znajomości kodu (klasy równoważności, wartości brzegowe); biała skrzynka: na podstawie kodu (pokrycie instrukcji, gałęzi, warunków)",
+    "teoria": "Uzupełniają się: pierwsze znajdą brakującą funkcję, drugie nieprzetestowaną gałąź. Testy wykazują błędy, ale nie dowodzą ich braku.",
+    "przyklad": "Pole „wiek 18-65”. Klasy: za mało, w zakresie, za dużo. Wartości brzegowe: 17, 18, 65, 66."
+  },
+  {
+    "rozdzial": "8. Projektowanie oprogramowania",
+    "temat": "Refaktoryzacja",
+    "fakt": "poprawa struktury kodu BEZ zmiany jego działania; małe kroki, po każdym testy; usuwa „zapachy kodu”: powtórzenia, długie metody, ogromne klasy",
+    "teoria": "Spłaca dług techniczny, żeby kolejne zmiany były tańsze. Nie łączy się jej z dodawaniem funkcji ani naprawą błędów.",
+    "przyklad": "Ten sam wzór na podatek w 5 miejscach → jedna funkcja podatek(kwota). Inne ruchy: zmiana nazwy, podział metody, instrukcje warunkowe na polimorfizm."
+  },
+  {
+    "rozdzial": "8. Projektowanie oprogramowania",
+    "temat": "Model V i model spiralny",
+    "fakt": "V: rozwinięcie kaskadowego - każdej fazie projektowania odpowiada poziom testów; spiralny: kolejne obiegi z obowiązkową analizą ryzyka i prototypem",
+    "teoria": "Model V wybiera się tam, gdzie wymagane są ścisłe dowody jakości. Spiralny - w dużych i ryzykownych projektach.",
+    "przyklad": "V: wymagania ↔ testy akceptacyjne, architektura ↔ integracyjne, moduł ↔ jednostkowe. Używany m.in. w motoryzacji i medycynie."
+  },
+  {
+    "rozdzial": "8. Projektowanie oprogramowania",
+    "temat": "Agile, XP i Kanban",
+    "fakt": "Agile: ludzie, działające oprogramowanie, współpraca z klientem i reagowanie na zmiany ponad procedury, dokumentację, umowy i plan; XP: praktyki techniczne (TDD, programowanie w parach, ciągła integracja); Kanban: tablica i limit zadań w toku",
+    "teoria": "Scrum i Kanban organizują pracę, XP mówi, jak pisać kod. Można je łączyć.",
+    "przyklad": "Kanban: kolumny Do zrobienia | W toku (max 3) | Gotowe. Czwarte zadanie czeka, aż któreś się skończy, więc widać zatory. TDD: test → kod → refaktoryzacja."
+  },
+  {
+    "rozdzial": "8. Projektowanie oprogramowania",
+    "temat": "Wymagania funkcjonalne i niefunkcjonalne",
+    "fakt": "funkcjonalne: CO system robi; niefunkcjonalne: JAK dobrze to robi (wydajność, bezpieczeństwo, niezawodność, użyteczność); powinny być mierzalne",
+    "teoria": "Błąd w wymaganiach jest najdroższy, bo wychodzi na końcu. Funkcje opisuje się przypadkami użycia lub historyjkami użytkownika.",
+    "przyklad": "Funkcjonalne: „użytkownik może zresetować hasło”. Niefunkcjonalne: „odpowiedź w mniej niż 2 s przy 1000 użytkowników”. Złe: „ma działać szybko”."
+  },
+  {
+    "rozdzial": "8. Projektowanie oprogramowania",
+    "temat": "Wzorzec Obserwator (Observer)",
+    "fakt": "obiekt (podmiot) powiadamia wszystkich zapisanych obserwatorów o zmianie swojego stanu; podmiot nie zna ich konkretnych klas; wzorzec behawioralny",
+    "teoria": "Podstawa programowania zdarzeniowego i MVC: dane się zmieniają, a widoki same się odświeżają.",
+    "przyklad": "Subskrypcja kanału: nowy film → powiadomienie do wszystkich zapisanych. W kodzie: przycisk.addActionListener(...), addEventListener w JavaScripcie."
+  },
+  {
+    "rozdzial": "8. Projektowanie oprogramowania",
+    "temat": "Wzorzec Strategia (Strategy)",
+    "fakt": "rodzina wymiennych algorytmów za wspólnym interfejsem; wybór w trakcie działania; zastępuje rozbudowane if/switch; wzorzec behawioralny",
+    "teoria": "Nowy wariant to nowa klasa, bez ruszania starego kodu (zasada Open/Closed).",
+    "przyklad": "Nawigacja: TrasaNajszybsza, TrasaNajkrotsza, TrasaRowerowa - każda ma metodę wyznacz(a, b). Podobnie sposób płatności albo sortowania."
+  },
+  {
+    "rozdzial": "8. Projektowanie oprogramowania",
+    "temat": "Adapter, Dekorator, Fasada",
+    "fakt": "Adapter: dopasowuje niezgodny interfejs; Dekorator: dokłada funkcje, opakowując obiekt o tym samym interfejsie; Fasada: prosty dostęp do złożonego podsystemu; wszystkie strukturalne",
+    "teoria": "Wszystkie coś opakowują, ale w innym celu: Adapter zmienia interfejs, Dekorator go zachowuje, Fasada go upraszcza.",
+    "przyklad": "Adapter: przejściówka do gniazdka. Dekorator: new BufferedReader(new FileReader(\"a.txt\")). Fasada: jeden przycisk „oglądaj film” włącza ekran, dźwięk i światła."
   },
   {
     "rozdzial": "9. Sieci komputerowe",
     "temat": "Model OSI - 7 warstw",
-    "fakt": "fizyczna, łącza danych, sieciowa, transportowa, sesji, prezentacji, aplikacji"
+    "fakt": "fizyczna, łącza danych, sieciowa, transportowa, sesji, prezentacji, aplikacji",
+    "teoria": "Każda warstwa korzysta z niższej i ma własne zadanie, więc można wymienić jedną bez zmiany reszty. Po warstwach wygodnie szuka się awarii: od kabla w górę.",
+    "przyklad": "1 kabel, hub; 2 Ethernet, MAC, switch; 3 IP, router; 4 TCP, UDP; 5 sesje; 6 szyfrowanie, kodowanie; 7 HTTP, DNS, SSH. Zmiana kabla na światłowód nie wymaga zmian w przeglądarce."
   },
   {
     "rozdzial": "9. Sieci komputerowe",
     "temat": "Adres MAC vs IP",
-    "fakt": "MAC = 48-bit, sprzętowy, lokalny (warstwa 2); IP = logiczny, umożliwia routing (warstwa 3)"
+    "fakt": "MAC = 48-bit, sprzętowy, lokalny (warstwa 2); IP = logiczny, umożliwia routing (warstwa 3)",
+    "teoria": "MAC doprowadza ramkę do sąsiada w tej samej sieci, IP do celu na drugim końcu świata. Po drodze adresy MAC zmieniają się na każdym routerze, a docelowy IP zostaje (pomijając NAT).",
+    "przyklad": "MAC AA:BB:CC:DD:EE:FF jest jak numer PESEL karty, IP 192.168.1.10 jak adres zamieszkania: po zmianie sieci dostajesz nowy."
   },
   {
     "rozdzial": "9. Sieci komputerowe",
     "temat": "TCP vs UDP",
-    "fakt": "TCP jest połączeniowy i niezawodny (potwierdzenia, retransmisje, kolejność); UDP jest bezpołączeniowy i zawodny, za to ma mały narzut"
+    "fakt": "TCP jest połączeniowy i niezawodny (potwierdzenia, retransmisje, kolejność); UDP jest bezpołączeniowy i zawodny, za to ma mały narzut",
+    "teoria": "Wybór: czy ważniejsza kompletność, czy czas. TCP ma też kontrolę przepływu (chroni odbiorcę) i przeciążenia (chroni sieć).",
+    "przyklad": "TCP: strony WWW, poczta, pliki, SSH. UDP: gry, rozmowy wideo, DNS - zgubiona klatka sprzed sekundy i tak jest bezużyteczna."
   },
   {
     "rozdzial": "9. Sieci komputerowe",
     "temat": "UDP niezawodność — UWAGA korekta",
-    "fakt": "UDP jest ZAWODNY (best-effort): nie potwierdza odbioru, nie retransmituje i nie pilnuje kolejności; ma tylko sumę kontrolną; jeśli niezawodność jest potrzebna, zapewnia ją warstwa wyżej (np. QUIC)"
+    "fakt": "UDP jest ZAWODNY (best-effort): nie potwierdza odbioru, nie retransmituje i nie pilnuje kolejności; ma tylko sumę kontrolną; jeśli niezawodność jest potrzebna, zapewnia ją warstwa wyżej (np. QUIC)",
+    "teoria": "Nagłówek ma tylko 8 bajtów (TCP co najmniej 20) i nie trzeba nawiązywać połączenia, więc opóźnienie jest małe.",
+    "przyklad": "Wysyłasz datagramy 1, 2, 3, a odbiorca może dostać 1, 3 albo 3, 1, 2. Aplikacja musi sobie z tym poradzić, np. numerując pakiety."
   },
   {
     "rozdzial": "9. Sieci komputerowe",
     "temat": "Three-way handshake TCP",
-    "fakt": "nawiązanie połączenia: SYN → SYN-ACK → ACK"
+    "fakt": "nawiązanie połączenia: SYN → SYN-ACK → ACK",
+    "teoria": "Obie strony uzgadniają początkowe numery sekwencyjne i upewniają się, że druga słyszy. Zakończenie to zwykle 4 kroki: FIN i ACK w każdą stronę osobno.",
+    "przyklad": "klient → serwer: SYN, seq = 100\nserwer → klient: SYN+ACK, seq = 300, ack = 101\nklient → serwer: ACK, ack = 301"
   },
   {
     "rozdzial": "9. Sieci komputerowe",
     "temat": "DNS",
-    "fakt": "tłumaczy nazwy domen na adresy IP, działa jako hierarchiczny system serwerów"
+    "fakt": "tłumaczy nazwy domen na adresy IP, działa jako hierarchiczny system serwerów",
+    "teoria": "Ludzie pamiętają nazwy, komputery używają adresów. Odpowiedzi są buforowane przez czas TTL, dlatego zmiana wpisu nie działa od razu. Zwykle UDP, port 53.",
+    "przyklad": "www.agh.edu.pl: resolver pyta serwer główny → serwer .pl → kolejne serwery aż do domeny agh.edu.pl. Rekordy: A (IPv4), AAAA (IPv6), MX (poczta), CNAME (alias)."
   },
   {
     "rozdzial": "9. Sieci komputerowe",
     "temat": "ARP",
-    "fakt": "tłumaczy znany adres IP na nieznany adres MAC w sieci lokalnej"
+    "fakt": "tłumaczy znany adres IP na nieznany adres MAC w sieci lokalnej",
+    "teoria": "Potrzebny, bo ramka Ethernet wymaga adresu MAC. Wynik trafia do tablicy ARP, żeby nie pytać za każdym razem. W IPv6 zastępuje go NDP.",
+    "przyklad": "„Kto ma 192.168.1.5?” (do wszystkich) → „Ja, mój MAC to AA:BB:...” (do pytającego). Podgląd tablicy: arp -a."
   },
   {
     "rozdzial": "9. Sieci komputerowe",
     "temat": "ICMP",
-    "fakt": "protokół diagnostyczny (ping, traceroute), zgłasza błędy typu 'Destination Unreachable'"
+    "fakt": "protokół diagnostyczny (ping, traceroute), zgłasza błędy typu 'Destination Unreachable'",
+    "teoria": "Nie przenosi danych użytkownika, tylko informacje o stanie sieci. Działa w warstwie sieciowej razem z IP.",
+    "przyklad": "ping 8.8.8.8 mierzy czas odpowiedzi. traceroute wysyła pakiety z TTL = 1, 2, 3..., a każdy kolejny router odsyła „Time Exceeded” i zdradza swój adres."
   },
   {
     "rozdzial": "9. Sieci komputerowe",
     "temat": "Port",
-    "fakt": "16-bitowa liczba (0-65535) identyfikująca proces/usługę na urządzeniu"
+    "fakt": "16-bitowa liczba (0-65535) identyfikująca proces/usługę na urządzeniu",
+    "teoria": "Adres IP wskazuje komputer, a port konkretny program na nim. Para IP:port to gniazdo. Porty 0-1023 są zarezerwowane dla znanych usług.",
+    "przyklad": "HTTP 80, HTTPS 443, SSH 22, DNS 53, SMTP 25. Jednocześnie działa przeglądarka i gra, bo każda używa innego portu lokalnego."
   },
   {
     "rozdzial": "9. Sieci komputerowe",
     "temat": "Maska podsieci",
-    "fakt": "określa, która część adresu IP to sieć, a która to host"
+    "fakt": "określa, która część adresu IP to sieć, a która to host",
+    "teoria": "Adres sieci = IP AND maska. Host po masce poznaje, czy cel jest w jego sieci, czy trzeba wysłać pakiet do bramy. Hostów jest 2^(32−n) − 2.",
+    "przyklad": "172.16.200.77/20: maska 255.255.240.0, sieć 172.16.192.0, rozgłoszeniowy 172.16.207.255, hostów 4094. Dla /24: 254 hosty, dla /26: 62."
   },
   {
     "rozdzial": "9. Sieci komputerowe",
     "temat": "Model TCP/IP",
-    "fakt": "4 warstwy: dostępu do sieci, internetu (IP), transportowa (TCP/UDP), aplikacji (HTTP, DNS); w odróżnieniu od 7-warstwowego OSI to model faktycznie używany w Internecie"
+    "fakt": "4 warstwy: dostępu do sieci, internetu (IP), transportowa (TCP/UDP), aplikacji (HTTP, DNS); w odróżnieniu od 7-warstwowego OSI to model faktycznie używany w Internecie",
+    "teoria": "Powstał z działających protokołów, a OSI jako teoretyczny wzorzec. Trzy górne warstwy OSI są tu jedną warstwą aplikacji, dwie dolne - dostępem do sieci.",
+    "przyklad": "Otwarcie strony: HTTP (aplikacji) → TCP, port 443 (transportowa) → IP (internetu) → Wi-Fi (dostępu do sieci)."
+  },
+  {
+    "rozdzial": "9. Sieci komputerowe",
+    "temat": "Enkapsulacja danych w sieci",
+    "fakt": "każda warstwa dokłada własny nagłówek: dane → segment (TCP) → pakiet (IP) → ramka (Ethernet) → bity; odbiorca zdejmuje je w odwrotnej kolejności",
+    "teoria": "Dzięki temu warstwy są niezależne. Router czyta nagłówek IP i wymienia ramkę, switch patrzy tylko na adresy MAC.",
+    "przyklad": "Jak list: kartka w kopercie z nazwiskiem (port), koperta w paczce z adresem (IP), paczka w aucie jadącym do najbliższej sortowni (MAC)."
+  },
+  {
+    "rozdzial": "9. Sieci komputerowe",
+    "temat": "Hub, switch, router",
+    "fakt": "hub: warstwa 1, powtarza sygnał do wszystkich portów; switch: warstwa 2, wysyła ramkę do właściwego portu według tablicy MAC; router: warstwa 3, łączy różne sieci i wybiera trasę według IP",
+    "teoria": "Switch dzieli domenę kolizyjną, router także rozgłoszeniową. Nieznany adres MAC switch rozsyła na wszystkie porty.",
+    "przyklad": "Domowe pudełko od operatora to zwykle router, switch i punkt dostępowy Wi-Fi w jednym."
+  },
+  {
+    "rozdzial": "9. Sieci komputerowe",
+    "temat": "DHCP",
+    "fakt": "automatycznie przydziela adres IP, maskę, bramę i serwer DNS; kroki DORA: Discover, Offer, Request, Acknowledge; adres dzierżawiony na określony czas",
+    "teoria": "Bez DHCP każdy komputer trzeba by ustawiać ręcznie i pilnować, by adresy się nie powtarzały. Używa UDP, porty 67 i 68.",
+    "przyklad": "Łączysz telefon z Wi-Fi: „Jest tu serwer DHCP?” → „Proponuję 192.168.1.23” → „Biorę” → „Potwierdzam, na 24 h”."
+  },
+  {
+    "rozdzial": "9. Sieci komputerowe",
+    "temat": "HTTP i HTTPS",
+    "fakt": "protokół żądanie-odpowiedź, bezstanowy; metody: GET (pobierz), POST (wyślij), PUT (zastąp), DELETE (usuń); kody: 2xx sukces, 3xx przekierowanie, 4xx błąd klienta, 5xx błąd serwera; HTTPS = HTTP + szyfrowanie TLS",
+    "teoria": "Skoro protokół nie pamięta poprzednich żądań, logowanie utrzymują ciasteczka lub tokeny. Porty: 80 i 443.",
+    "przyklad": "GET /produkty/5 → 200 i dane. Zły adres → 404. Brak uprawnień → 403. Awaria na serwerze → 500."
+  },
+  {
+    "rozdzial": "9. Sieci komputerowe",
+    "temat": "NAT i adresy prywatne",
+    "fakt": "NAT zamienia adresy prywatne na publiczny adres routera i rozróżnia połączenia portami; zakresy prywatne: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16",
+    "teoria": "Pozwolił oszczędzić adresy IPv4 (jest ich ok. 4,3 mld). IPv6 ma 128 bitów, więc NAT nie jest tam potrzebny.",
+    "przyklad": "Laptop 192.168.1.10 i telefon 192.168.1.11 otwierają strony - serwer widzi jeden adres publiczny, ale dwa różne porty."
+  },
+  {
+    "rozdzial": "9. Sieci komputerowe",
+    "temat": "Routing i brama domyślna",
+    "fakt": "router wybiera trasę według tablicy routingu, zawsze z najdłuższym pasującym prefiksem; brama domyślna obsługuje cele spoza własnej sieci; protokoły: RIP (liczba skoków), OSPF (algorytm Dijkstry), BGP (między operatorami)",
+    "teoria": "Trasy statyczne wpisuje się ręcznie, dynamiczne routery uzgadniają same i omijają awarie.",
+    "przyklad": "Tablica: 10.0.0.0/8 → A, 10.1.0.0/16 → B, 0.0.0.0/0 → C. Cel 10.1.2.3 idzie do B (dłuższy prefiks), a 8.8.8.8 do C."
   },
   {
     "rozdzial": "10. Metody numeryczne",
     "temat": "Interpolacja vs aproksymacja",
-    "fakt": "interpolacja PRZECHODZI dokładnie przez punkty danych; aproksymacja tylko się do nich zbliża"
+    "fakt": "interpolacja PRZECHODZI dokładnie przez punkty danych; aproksymacja tylko się do nich zbliża",
+    "teoria": "Interpoluje się dane dokładne (tablice, geometrię), aproksymuje dane z szumem (pomiary). Przejście przez zaszumione punkty odwzorowałoby błędy pomiaru.",
+    "przyklad": "20 pomiarów siły i wydłużenia sprężyny: aproksymacja prostą (współczynnik k). Tablica gęstości wody co 10°C, a potrzebna wartość dla 25°C: interpolacja."
   },
   {
     "rozdzial": "10. Metody numeryczne",
     "temat": "Interpolacja Lagrange'a",
-    "fakt": "wielomian przechodzący dokładnie przez zadane punkty - trzeba liczyć od nowa po dodaniu węzła"
+    "fakt": "wielomian przechodzący dokładnie przez zadane punkty - trzeba liczyć od nowa po dodaniu węzła",
+    "teoria": "Każdy węzeł ma wielomian bazowy równy 1 w tym węźle i 0 w pozostałych. Wygodna, gdy te same węzły służą wielu zestawom danych, np. funkcje kształtu w MES.",
+    "przyklad": "Punkty (0,1), (1,2), (2,5) → wielomian x² + 1, więc w x = 1,5 wynosi 3,25. Dwa punkty dają zwykłą prostą."
   },
   {
     "rozdzial": "10. Metody numeryczne",
     "temat": "Interpolacja Newtona",
-    "fakt": "pozwala dodawać kolejne węzły bez przeliczania wszystkiego (ilorazy różnicowe)"
+    "fakt": "pozwala dodawać kolejne węzły bez przeliczania wszystkiego (ilorazy różnicowe)",
+    "teoria": "To ten sam wielomian co u Lagrange'a, tylko inaczej zapisany. Wartość liczy się tanio schematem Hornera.",
+    "przyklad": "Punkty (0,1), (1,2), (2,5): ilorazy 1, potem 3, a drugiego rzędu (3−1)/2 = 1. Wynik: 1 + 1·x + 1·x(x−1) = x² + 1. Nowy punkt dodaje tylko kolejny składnik."
   },
   {
     "rozdzial": "10. Metody numeryczne",
     "temat": "Metoda najmniejszych kwadratów",
-    "fakt": "minimalizuje sumę kwadratów odchyleń między danymi a funkcją aproksymującą"
+    "fakt": "minimalizuje sumę kwadratów odchyleń między danymi a funkcją aproksymującą",
+    "teoria": "Kwadraty sprawiają, że odchylenia się nie znoszą, a duże błędy ważą więcej. Warunek minimum daje układ równań normalnych. Wrażliwa na punkty odstające.",
+    "przyklad": "Punkty (1,2), (2,3), (3,5) → prosta y ≈ 1,5x + 0,33. Zastosowania: kalibracja czujników, regresja, dopasowanie krzywej umocnienia materiału."
   },
   {
     "rozdzial": "10. Metody numeryczne",
     "temat": "Metoda bisekcji",
-    "fakt": "dzieli przedział na pół; wymaga funkcji ciągłej i f(a)*f(b)<0; zawsze zbieżna, ale wolna (liniowo)"
+    "fakt": "dzieli przedział na pół; wymaga funkcji ciągłej i f(a)*f(b)<0; zawsze zbieżna, ale wolna (liniowo)",
+    "teoria": "Szuka miejsca zerowego f(x) = 0, gdy nie da się go wyliczyć wzorem. Nie potrzebuje pochodnej i zawsze działa, więc często lokalizuje pierwiastek, a dokładny wynik daje potem szybszy Newton. Każdy krok zmniejsza błąd 2 razy: ok. 3,3 kroku na cyfrę.",
+    "przyklad": "√2, czyli f(x) = x² − 2 na [1, 2]:\nx = 1,5    f > 0  → [1; 1,5]\nx = 1,25   f < 0  → [1,25; 1,5]\nx = 1,375  f < 0  → [1,375; 1,5]   ... → 1,4142\nW inżynierii: równania stanu, punkt równowagi, temperatura spełniająca bilans."
   },
   {
     "rozdzial": "10. Metody numeryczne",
     "temat": "Metoda Newtona-Raphsona (stycznych)",
-    "fakt": "wymaga pochodnej; blisko pierwiastka zbieżność kwadratowa (liczba poprawnych cyfr się podwaja), ale bez dobrego punktu startowego może się rozbiec - w przeciwieństwie do bisekcji"
+    "fakt": "wymaga pochodnej; blisko pierwiastka zbieżność kwadratowa (liczba poprawnych cyfr się podwaja), ale bez dobrego punktu startowego może się rozbiec - w przeciwieństwie do bisekcji",
+    "teoria": "Prowadzi styczną i bierze jej przecięcie z osią: x₁ = x₀ − f(x₀)/f'(x₀). Zawodzi, gdy pochodna jest bliska zera albo start jest zły. Dla układów równań zamiast pochodnej jest macierz Jacobiego (nieliniowa MES).",
+    "przyklad": "√2 z f(x) = x² − 2, start 3: 1,833 → 1,462 → 1,415 → 1,4142. Cztery kroki, a bisekcja na taką dokładność potrzebuje kilkunastu."
   },
   {
     "rozdzial": "10. Metody numeryczne",
     "temat": "Metoda Eulera (równania różniczkowe)",
-    "fakt": "nowa wartość = stara + krok × pochodna na początku kroku; metoda rzędu 1 (błąd globalny ~h), najprostsza, ale mało dokładna i przy dużym kroku niestabilna"
+    "fakt": "nowa wartość = stara + krok × pochodna na początku kroku; metoda rzędu 1 (błąd globalny ~h), najprostsza, ale mało dokładna i przy dużym kroku niestabilna",
+    "teoria": "Symuluje zmianę w czasie, gdy znamy tylko prędkość zmian: y' = f(t, y). Zakłada stałe nachylenie przez cały krok, stąd błąd. Wersja niejawna jest stabilna także dla równań sztywnych.",
+    "przyklad": "y' = y, y(0) = 1, krok 0,5: y = 1 → 1,5 → 2,25, a dokładnie e ≈ 2,718. Krok 0,25 daje 2,44. Tak liczy się np. stygnięcie herbaty albo ruch w prostej grze."
   },
   {
     "rozdzial": "10. Metody numeryczne",
     "temat": "Metoda Rungego-Kutty (RK4)",
-    "fakt": "liczy 4 przybliżenia nachylenia w jednym kroku i bierze ich średnią ważoną; rząd 4 (błąd globalny ~h⁴) - najpopularniejsza metoda ogólnego przeznaczenia"
+    "fakt": "liczy 4 przybliżenia nachylenia w jednym kroku i bierze ich średnią ważoną; rząd 4 (błąd globalny ~h⁴) - najpopularniejsza metoda ogólnego przeznaczenia",
+    "teoria": "Sprawdza nachylenie na początku, dwa razy w środku i na końcu kroku: y₁ = y₀ + h/6·(k₁ + 2k₂ + 2k₃ + k₄). Wersje RK45 same dobierają krok (ode45, solve_ivp).",
+    "przyklad": "y' = y, y(0) = 1, jeden krok h = 1: wynik 2,7083, a dokładnie 2,7183. Euler tym samym krokiem dałby 2. Zastosowania: tor rakiety, drgania, wahadło."
   },
   {
     "rozdzial": "10. Metody numeryczne",
     "temat": "Rozkład LU",
-    "fakt": "A = L·U (macierz dolno- i górnotrójkątna); rozwiązanie przez dwa proste podstawienia"
+    "fakt": "A = L·U (macierz dolno- i górnotrójkątna); rozwiązanie przez dwa proste podstawienia",
+    "teoria": "Rozwiązuje układ Ax = b: Ly = b, potem Ux = y. Rozkład O(n³) robi się raz, a każda nowa prawa strona kosztuje już tylko O(n²). Dla macierzy symetrycznych dodatnio określonych (MES) tańszy jest Cholesky.",
+    "przyklad": "[2 1]   [1 0] [2 1]\n[4 5] = [2 1]·[0 3]\nb = (4, 14)\nLy = b → y = (4, 6)\nUx = y → x = (1, 2)\nTa sama konstrukcja, 50 wariantów obciążenia: jeden rozkład, 50 tanich podstawień."
   },
   {
     "rozdzial": "10. Metody numeryczne",
     "temat": "Efekt Rungego",
-    "fakt": "interpolacja wielomianem wysokiego stopnia na RÓWNOODLEGŁYCH węzłach daje silne oscylacje przy końcach przedziału; lekarstwo: węzły Czebyszewa albo funkcje sklejane (splajny)"
+    "fakt": "interpolacja wielomianem wysokiego stopnia na RÓWNOODLEGŁYCH węzłach daje silne oscylacje przy końcach przedziału; lekarstwo: węzły Czebyszewa albo funkcje sklejane (splajny)",
+    "teoria": "Pokazuje, że więcej węzłów nie zawsze znaczy lepiej. Splajn kubiczny używa niskiego stopnia na każdym odcinku i gładko je łączy, stąd jego popularność w CAD.",
+    "przyklad": "f(x) = 1/(1 + 25x²) na [−1, 1]: 11 równoodległych węzłów daje przy końcach błąd ok. 1,9, choć sama funkcja nie przekracza 1."
   },
   {
     "rozdzial": "10. Metody numeryczne",
     "temat": "Uwarunkowanie vs stabilność",
-    "fakt": "uwarunkowanie to cecha ZADANIA (czy mała zmiana danych mocno zmienia wynik, np. wskaźnik uwarunkowania macierzy); stabilność to cecha ALGORYTMU (czy nie wzmacnia błędów zaokrągleń)"
+    "fakt": "uwarunkowanie to cecha ZADANIA (czy mała zmiana danych mocno zmienia wynik, np. wskaźnik uwarunkowania macierzy); stabilność to cecha ALGORYTMU (czy nie wzmacnia błędów zaokrągleń)",
+    "teoria": "Złego uwarunkowania nie naprawi żaden algorytm, trzeba zmienić sformułowanie lub zwiększyć precyzję. Niestabilność usuwa się zmianą algorytmu, np. wyborem elementu głównego w metodzie Gaussa.",
+    "przyklad": "x + y = 2,  x + 1,0001y = 2,0001  →  x = 1, y = 1\nx + y = 2,  x + 1,0001y = 2,0002  →  x = 0, y = 2\nZmiana danych o 0,0001 całkiem zmieniła wynik: proste są prawie równoległe."
+  },
+  {
+    "rozdzial": "10. Metody numeryczne",
+    "temat": "Metoda siecznych i regula falsi",
+    "fakt": "sieczne: jak Newton, ale pochodną zastępuje prosta przez dwa ostatnie punkty; regula falsi: sieczna, ale zawsze z przedziałem o różnych znakach na końcach, więc zawsze zbieżna",
+    "teoria": "Sieczne przydają się, gdy pochodnej nie znamy lub jest droga (rząd ok. 1,62). Regula falsi jest pewna, ale bywa wolna, bo jeden koniec się nie rusza.",
+    "przyklad": "f(x) = x² − 2 na [1, 2]: prosta przez (1, −1) i (2, 2) przecina oś w x = 1,333. Bisekcja dałaby 1,5, a √2 = 1,414."
+  },
+  {
+    "rozdzial": "10. Metody numeryczne",
+    "temat": "Eliminacja Gaussa",
+    "fakt": "sprowadza układ Ax = b do macierzy trójkątnej, a potem liczy niewiadome od końca (podstawianie wsteczne); koszt ok. n³/3; wybór elementu głównego chroni przed dzieleniem przez małą liczbę",
+    "teoria": "Podstawowa metoda dokładna dla niedużych, gęstych układów, np. siły w prętach kratownicy lub prądy w obwodzie.",
+    "przyklad": "2x +  y = 4\n4x + 5y = 14\nDrugi wiersz − 2·pierwszy: 3y = 6, więc y = 2, a potem x = 1."
+  },
+  {
+    "rozdzial": "10. Metody numeryczne",
+    "temat": "Metody Jacobiego i Gaussa-Seidla",
+    "fakt": "iteracyjne rozwiązywanie Ax = b: z i-tego równania wylicza się xᵢ i powtarza; Jacobi używa samych starych wartości, Gauss-Seidel od razu nowych; pewna zbieżność, gdy macierz jest silnie diagonalnie dominująca",
+    "teoria": "Dla ogromnych macierzy rzadkich (MES, MRS), gdzie eliminacja Gaussa zużyłaby za dużo pamięci. Jacobi łatwo zrównoleglić.",
+    "przyklad": "4x + y = 9, x + 3y = 5, start (0, 0). Jacobi: (2,25; 1,667). Gauss-Seidel: (2,25; 0,917), bo y liczy już z nowego x. Dokładnie (2, 1)."
+  },
+  {
+    "rozdzial": "10. Metody numeryczne",
+    "temat": "Rozkład Cholesky'ego",
+    "fakt": "A = L·Lᵀ dla macierzy symetrycznej, dodatnio określonej; ok. 2 razy tańszy niż LU (n³/6 mnożeń) i stabilny bez wyboru elementu głównego",
+    "teoria": "Naturalny wybór w MES, bo macierz sztywności po uwzględnieniu podparcia jest zwykle symetryczna i dodatnio określona. Nieudany rozkład to też sprawdzian, że macierz taka nie jest.",
+    "przyklad": "[4 2]   [2 0] [2 1]\n[2 5] = [1 2]·[0 2]"
+  },
+  {
+    "rozdzial": "10. Metody numeryczne",
+    "temat": "Całkowanie: trapezy, Simpson, Gauss",
+    "fakt": "trapezy: łączy punkty odcinkami, błąd O(h²); Simpson: parabole, błąd O(h⁴), wymaga parzystej liczby przedziałów; Gauss: n dobrze dobranych punktów całkuje dokładnie wielomiany do stopnia 2n−1",
+    "teoria": "Gdy całki nie da się policzyć wzorem albo mamy tylko pomiary. Kwadratura Gaussa jest standardem przy macierzach elementów w MES.",
+    "przyklad": "∫₀¹ x² dx = 1/3. Trapez jednym odcinkiem: 0,5. Simpson: (0 + 4·0,25 + 1)/6 = 1/3, dokładnie. Gauss na [−1, 1] z 2 punktami: x = ±1/√3, wagi 1."
+  },
+  {
+    "rozdzial": "10. Metody numeryczne",
+    "temat": "Równania sztywne",
+    "fakt": "rozwiązanie ma składniki o bardzo różnych szybkościach zmian; metody jawne wymagają wtedy maleńkiego kroku, by być stabilne; stosuje się niejawne: Euler niejawny, BDF",
+    "teoria": "Metoda niejawna liczy nową wartość z równania, w którym ona sama występuje. Krok jest droższy, ale może być dużo większy.",
+    "przyklad": "y' = −100y, krok 0,05: Euler jawny mnoży wynik przez 1 − 5 = −4 i wybucha. Niejawny dzieli przez 1 + 5 = 6 i spokojnie dąży do 0. Przykłady: reakcje chemiczne, układy elektroniczne."
+  },
+  {
+    "rozdzial": "10. Metody numeryczne",
+    "temat": "Splajn kubiczny",
+    "fakt": "funkcja sklejona z wielomianów 3. stopnia, osobnego na każdym odcinku; w węzłach ciągła jest wartość oraz pierwsza i druga pochodna; nie ma efektu Rungego",
+    "teoria": "Gładka krzywa przez wiele punktów bez oscylacji. Współczynniki wynikają z układu trójdiagonalnego, więc liczy się je szybko, w O(n).",
+    "przyklad": "Rysowanie gładkiej linii przez punkty pomiarowe, trajektoria robota, animacja. Spokrewnione B-splajny i NURBS opisują krzywe w CAD."
+  },
+  {
+    "rozdzial": "10. Metody numeryczne",
+    "temat": "Błędy numeryczne",
+    "fakt": "danych wejściowych (pomiar); obcięcia metody (skończona liczba kroków); zaokrągleń (skończona precyzja); utrata cyfr znaczących przy odejmowaniu bliskich liczb",
+    "teoria": "Mniejszy krok zmniejsza błąd metody, ale zwiększa udział zaokrągleń, więc istnieje krok optymalny. Błąd bezwzględny |x − x̃|, względny: podzielony przez |x|.",
+    "przyklad": "√(x+1) − √x dla x = 10¹⁵ traci większość cyfr. Po przekształceniu 1/(√(x+1) + √x) wynik jest dokładny."
   },
   {
     "rozdzial": "11. Programowanie aplikacji użytkowych",
     "temat": "MVC",
-    "fakt": "rozdziela Model (dane), View (widok) i Controller (logikę sterowania)"
+    "fakt": "rozdziela Model (dane), View (widok) i Controller (logikę sterowania)",
+    "teoria": "Zmiana wyglądu nie rusza logiki, a logikę da się testować bez okna. Widok zwykle obserwuje model (wzorzec Obserwator).",
+    "przyklad": "Sklep: Model = produkty i koszyk, View = strona HTML, Controller = obsługa kliknięcia „dodaj do koszyka”. Frameworki: Spring MVC, ASP.NET MVC, Django (wariant MTV)."
   },
   {
     "rozdzial": "11. Programowanie aplikacji użytkowych",
     "temat": "MVVM",
-    "fakt": "Model-View-ViewModel (z WPF/.NET): widok jest powiązany z ViewModelem przez wiązanie danych (data binding), ViewModel nie zna widoku; dziś też Android Jetpack, Angular, Vue"
+    "fakt": "Model-View-ViewModel (z WPF/.NET): widok jest powiązany z ViewModelem przez wiązanie danych (data binding), ViewModel nie zna widoku; dziś też Android Jetpack, Angular, Vue",
+    "teoria": "Zmiana właściwości w ViewModelu sama odświeża ekran i odwrotnie, więc znika ręczne ustawianie pól. ViewModel łatwo testować.",
+    "przyklad": "WPF: <TextBox Text=\"{Binding Imie}\"/>. Użytkownik pisze - zmienia się właściwość Imie. Program zmienia Imie - zmienia się tekst w polu."
   },
   {
     "rozdzial": "11. Programowanie aplikacji użytkowych",
     "temat": "Monolit vs mikroserwisy",
-    "fakt": "monolit to jedna spójna aplikacja; mikroserwisy to wiele małych, niezależnie skalowalnych usług"
+    "fakt": "monolit to jedna spójna aplikacja; mikroserwisy to wiele małych, niezależnie skalowalnych usług",
+    "teoria": "Monolit jest prostszy na start, w testach i we wdrożeniu. Mikroserwisy opłacają się przy wielu zespołach i nierównym obciążeniu, ale dokładają problemy sieci i spójności danych.",
+    "przyklad": "Sklep na mikroserwisach: osobno płatności, katalog, wysyłka. W Black Friday zwiększasz tylko liczbę kopii katalogu."
   },
   {
     "rozdzial": "11. Programowanie aplikacji użytkowych",
     "temat": "Java Swing vs JavaFX",
-    "fakt": "Swing rysuje własne komponenty (lekkie, nienatywne); JavaFX to nowszy następca: widok można opisać w FXML, styl w CSS, ma grafikę sceny i animacje"
+    "fakt": "Swing rysuje własne komponenty (lekkie, nienatywne); JavaFX to nowszy następca: widok można opisać w FXML, styl w CSS, ma grafikę sceny i animacje",
+    "teoria": "Najstarsze AWT używało kontrolek systemu. Swing wygląda tak samo wszędzie, a JavaFX rozdziela wygląd od logiki, co ułatwia pracę projektanta.",
+    "przyklad": "Swing: JFrame, JButton w kodzie Javy. JavaFX: <Button text=\"OK\" onAction=\"#zapisz\"/> w pliku FXML, a metoda zapisz() w kontrolerze."
   },
   {
     "rozdzial": "11. Programowanie aplikacji użytkowych",
     "temat": "Przenośność oprogramowania",
-    "fakt": "najłatwiej przenieść kod interpretowany; najtrudniej kod mocno zależny od sprzętu"
+    "fakt": "najłatwiej przenieść kod interpretowany; najtrudniej kod mocno zależny od sprzętu",
+    "teoria": "Pośrodku jest kod pośredni (Java, C#): wystarczy maszyna wirtualna. Problemy sprawiają też ścieżki plików, końce linii, rozmiary typów i ekrany telefonów.",
+    "przyklad": "Skrypt Pythona ruszy na Windows i Linuksie. Program C++ trzeba skompilować osobno, a wersja z WinAPI wymaga przepisania. Pomaga Qt, Flutter, Docker."
   },
   {
     "rozdzial": "11. Programowanie aplikacji użytkowych",
     "temat": "Architektura SOA",
-    "fakt": "integruje niezależne usługi realizujące cele biznesowe - pomost między monolitem a mikroserwisami"
+    "fakt": "integruje niezależne usługi realizujące cele biznesowe - pomost między monolitem a mikroserwisami",
+    "teoria": "Usługi odpowiadają procesom firmy i często łączy je wspólna szyna (ESB). Mikroserwisy są mniejsze, a każdy ma własną bazę.",
+    "przyklad": "Bank: usługa „sprawdź klienta” używana jednocześnie przez aplikację mobilną, okienko w oddziale i system kredytowy."
+  },
+  {
+    "rozdzial": "11. Programowanie aplikacji użytkowych",
+    "temat": "Programowanie zdarzeniowe",
+    "fakt": "program czeka w pętli zdarzeń i reaguje na kliknięcia, klawisze, wiadomości; na każde zdarzenie działa procedura obsługi (handler); o kolejności decyduje użytkownik, a nie program",
+    "teoria": "Podstawa aplikacji okienkowych, mobilnych i stron. Realizuje wzorzec Obserwator.",
+    "przyklad": "przycisk.addEventListener('click', zapisz); - funkcja zapisz ruszy dopiero po kliknięciu."
+  },
+  {
+    "rozdzial": "11. Programowanie aplikacji użytkowych",
+    "temat": "Wątek interfejsu (UI)",
+    "fakt": "jeden wątek rysuje okno i obsługuje zdarzenia; długie operacje trzeba przenieść do wątku w tle, inaczej aplikacja zamiera; kontrolki wolno zmieniać tylko z wątku UI",
+    "teoria": "To najczęstsza przyczyna okna „nie odpowiada”. Pomagają async/await i zadania w tle.",
+    "przyklad": "Pobieranie 100 MB w obsłudze kliknięcia: okno zastyga. Poprawnie: SwingWorker w Javie albo await w C#, a po zakończeniu odświeżenie paska w wątku UI."
+  },
+  {
+    "rozdzial": "11. Programowanie aplikacji użytkowych",
+    "temat": "Aplikacje natywne, wieloplatformowe, webowe",
+    "fakt": "natywna: osobna na każdy system, najszybsza, z pełnym dostępem do sprzętu; wieloplatformowa: jeden kod na kilka systemów (Flutter, React Native, Qt); webowa: działa w przeglądarce bez instalacji",
+    "teoria": "Wybór zależy od budżetu, wydajności i potrzebnych czujników. PWA to strona, którą można zainstalować i używać offline.",
+    "przyklad": "Wymagająca gra 3D: natywna (Swift, Kotlin, C++). Aplikacja sklepu na iOS i Androida z małym zespołem: Flutter. Panel administracyjny: webowa."
+  },
+  {
+    "rozdzial": "11. Programowanie aplikacji użytkowych",
+    "temat": "Klient-serwer i architektura trójwarstwowa",
+    "fakt": "klient wysyła żądania, serwer odpowiada; trzy warstwy: prezentacji (interfejs), logiki biznesowej (serwer aplikacji), danych (baza)",
+    "teoria": "Każdą warstwę można rozwijać i skalować osobno, a klient nigdy nie łączy się wprost z bazą, co zwiększa bezpieczeństwo.",
+    "przyklad": "Bank: aplikacja w telefonie → serwer sprawdza limit i saldo → baza danych. Limit musi sprawdzać serwer, bo aplikację na telefonie można podrobić."
   },
   {
     "rozdzial": "12. Modelowanie matematyczne",
     "temat": "Równanie ciągłości",
-    "fakt": "zasada zachowania masy - zmiana masy w objętości = bilans przepływu przez jej granice"
+    "fakt": "zasada zachowania masy - zmiana masy w objętości = bilans przepływu przez jej granice",
+    "teoria": "Podstawa obliczeń przepływów: ∂ρ/∂t + ∇·(ρv) = 0. Dla płynu nieściśliwego upraszcza się do ∇·v = 0.",
+    "przyklad": "Zwężenie rury: A₁v₁ = A₂v₂. Gdy przekrój maleje 2 razy, prędkość rośnie 2 razy - jak po przytkaniu palcem węża ogrodowego."
   },
   {
     "rozdzial": "12. Modelowanie matematyczne",
     "temat": "Twierdzenie Greena-Gaussa-Ostrogradskiego",
-    "fakt": "całka objętościowa z dywergencji pola = strumień tego pola przez powierzchnię zamkniętą ograniczającą obszar; używane do wyprowadzania praw zachowania i w MOS/MES"
+    "fakt": "całka objętościowa z dywergencji pola = strumień tego pola przez powierzchnię zamkniętą ograniczającą obszar; używane do wyprowadzania praw zachowania i w MOS/MES",
+    "teoria": "Zamienia całkę po objętości na całkę po powierzchni. Dzięki temu bilans w obszarze przechodzi w równanie różniczkowe, a w MOS dywergencja staje się sumą strumieni przez ścianki.",
+    "przyklad": "Pole F = (x, y, z) i kula o promieniu R: dywergencja 3 razy objętość = 4πR³, a strumień R·4πR² = 4πR³. Zgadza się."
   },
   {
     "rozdzial": "12. Modelowanie matematyczne",
     "temat": "Dywergencja pola",
-    "fakt": "dodatnia = więcej wypływa niż wpływa; ujemna = odwrotnie; zerowa = bilans równy"
+    "fakt": "dodatnia = więcej wypływa niż wpływa; ujemna = odwrotnie; zerowa = bilans równy",
+    "teoria": "∇·v = ∂vx/∂x + ∂vy/∂y + ∂vz/∂z, czyli wydajność źródeł w punkcie. Występuje w prawach zachowania.",
+    "przyklad": "v = (x, y): dywergencja 2, pole rozchodzi się jak woda z fontanny. v = (−y, x): dywergencja 0, sam wir."
   },
   {
     "rozdzial": "12. Modelowanie matematyczne",
     "temat": "MRS (różnice skończone)",
-    "fakt": "zastępuje pochodne w równaniu ilorazami różnicowymi na siatce punktów"
+    "fakt": "zastępuje pochodne w równaniu ilorazami różnicowymi na siatce punktów",
+    "teoria": "Najprostsza metoda dla równań cząstkowych: różnica w przód ma błąd O(h), centralna O(h²). Kłopotliwa przy skomplikowanych kształtach.",
+    "przyklad": "f(x) = x², x = 1, h = 0,1: w przód (1,21 − 1)/0,1 = 2,1, centralnie (1,21 − 0,81)/0,2 = 2,0 (dokładnie 2). Zastosowanie: temperatura w płaskiej ścianie."
   },
   {
     "rozdzial": "12. Modelowanie matematyczne",
     "temat": "MES (elementy skończone)",
-    "fakt": "sformułowanie całkowe (słabe); dzieli obszar na elementy (triangulacja) i funkcje kształtu"
+    "fakt": "sformułowanie całkowe (słabe); dzieli obszar na elementy (triangulacja) i funkcje kształtu",
+    "teoria": "Standard w wytrzymałości i cieple, bo radzi sobie z dowolnym kształtem. Kroki: siatka, funkcje kształtu, macierze elementów, złożenie układu Ku = F, warunki brzegowe, rozwiązanie.",
+    "przyklad": "Wspornik pod obciążeniem: K - sztywność, u - przemieszczenia węzłów, F - siły. Z przemieszczeń liczy się odkształcenia i naprężenia i szuka miejsc zagrożonych. Programy: Abaqus, ANSYS."
   },
   {
     "rozdzial": "12. Modelowanie matematyczne",
     "temat": "MOS (objętości skończone)",
-    "fakt": "bilans strumieni przez ścianki małych objętości kontrolnych"
+    "fakt": "bilans strumieni przez ścianki małych objętości kontrolnych",
+    "teoria": "Co wypłynie z jednej komórki, wpływa do sąsiedniej, więc masa i energia bilansują się dokładnie. Dlatego to standard w mechanice płynów (CFD).",
+    "przyklad": "Opływ samochodu albo wentylacja sali: OpenFOAM, ANSYS Fluent. Dla komórki: zmiana masy w czasie = wpływ − wypływ przez ścianki."
   },
   {
     "rozdzial": "12. Modelowanie matematyczne",
     "temat": "Adaptacja h vs p",
-    "fakt": "h = zagęszczanie siatki (mniejsze elementy); p = wyższy stopień wielomianu funkcji kształtu"
+    "fakt": "h = zagęszczanie siatki (mniejsze elementy); p = wyższy stopień wielomianu funkcji kształtu",
+    "teoria": "Zmniejsza błąd tam, gdzie jest duży, zamiast zagęszczać wszystko. Pętla: rozwiąż → oszacuj błąd → popraw siatkę → powtórz. Łącznie: hp-adaptacja.",
+    "przyklad": "Blacha z otworem: h zagęszcza siatkę przy krawędzi otworu, gdzie naprężenia szybko się zmieniają. Gładkie pole temperatury: lepiej podnieść stopień (p)."
   },
   {
     "rozdzial": "12. Modelowanie matematyczne",
     "temat": "Zbieżność metody numerycznej",
-    "fakt": "rozwiązanie numeryczne dąży do dokładnego przy zagęszczaniu siatki/kroku; twierdzenie Laxa: dla poprawnie postawionego zagadnienia liniowego schemat zgodny jest zbieżny wtedy i tylko wtedy, gdy jest stabilny"
+    "fakt": "rozwiązanie numeryczne dąży do dokładnego przy zagęszczaniu siatki/kroku; twierdzenie Laxa: dla poprawnie postawionego zagadnienia liniowego schemat zgodny jest zbieżny wtedy i tylko wtedy, gdy jest stabilny",
+    "teoria": "Bezpośrednio trudno udowodnić zbieżność, więc sprawdza się zgodność i stabilność. W praktyce robi się badanie zbieżności siatki.",
+    "przyklad": "Maksymalne naprężenie dla siatek 1 tys., 4 tys., 16 tys. elementów: 180, 195, 197 MPa. Wynik prawie się nie zmienia, więc siatka wystarcza (liczby przykładowe)."
   },
   {
     "rozdzial": "12. Modelowanie matematyczne",
     "temat": "Warunki brzegowe Dirichleta i Neumanna",
-    "fakt": "Dirichleta - zadana wartość na brzegu (np. temperatura); Neumanna - zadana pochodna normalna, czyli strumień (np. strumień ciepła, izolacja = 0); Robina - kombinacja (konwekcja)"
+    "fakt": "Dirichleta - zadana wartość na brzegu (np. temperatura); Neumanna - zadana pochodna normalna, czyli strumień (np. strumień ciepła, izolacja = 0); Robina - kombinacja (konwekcja)",
+    "teoria": "Bez warunków brzegowych równanie ma nieskończenie wiele rozwiązań. W zagadnieniach zmiennych w czasie potrzebny jest też warunek początkowy.",
+    "przyklad": "Ściana domu: Dirichlet - powierzchnia ma 20°C; Neumann - izolacja, strumień 0; Robin - wiatr chłodzi: −k·∂T/∂n = α(T − T_otoczenia)."
+  },
+  {
+    "rozdzial": "12. Modelowanie matematyczne",
+    "temat": "Równanie Naviera-Stokesa",
+    "fakt": "II zasada dynamiki dla płynu: ρ(∂v/∂t + v·∇v) = −∇p + μ∇²v + ρg (płyn nieściśliwy); po lewej bezwładność, po prawej siły ciśnienia, lepkości i ciężkości",
+    "teoria": "Opisuje pogodę, krew i opływ samolotu. Człon v·∇v jest nieliniowy, więc zwykle rozwiązuje się je numerycznie. Liczba Reynoldsa Re = ρvL/μ mówi, czy przepływ jest laminarny czy turbulentny.",
+    "przyklad": "Woda w rurze 5 cm przy 1 m/s: Re = 1000·1·0,05/0,001 = 50 000, czyli przepływ turbulentny (w rurach laminarny poniżej ok. 2300)."
+  },
+  {
+    "rozdzial": "12. Modelowanie matematyczne",
+    "temat": "Równanie przewodnictwa ciepła",
+    "fakt": "prawo Fouriera: q = −k∇T (ciepło płynie od cieplejszego do zimniejszego); bilans energii: ρc·∂T/∂t = ∇·(k∇T) + Q; stan ustalony bez źródeł, stałe k: ∇²T = 0",
+    "teoria": "Oblicza temperaturę w ścianach, silnikach, procesorach i przy obróbce cieplnej. Ta sama postać opisuje dyfuzję.",
+    "przyklad": "Ściana 0,2 m, k = 0,5 W/(m·K), 20°C w środku i 0°C na zewnątrz: q = 0,5·20/0,2 = 50 W/m². Dwa razy grubsza ściana traci dwa razy mniej."
+  },
+  {
+    "rozdzial": "12. Modelowanie matematyczne",
+    "temat": "Prawo Hooke'a",
+    "fakt": "w zakresie sprężystym naprężenie jest proporcjonalne do odkształcenia: σ = E·ε; E to moduł Younga; w 3D dochodzi współczynnik Poissona ν; po odciążeniu kształt wraca",
+    "teoria": "Model materiału w liniowej MES. Po przekroczeniu granicy plastyczności nie obowiązuje i potrzebny jest model plastyczności.",
+    "przyklad": "Stalowy pręt (E = 210 GPa) o długości 1 m przy naprężeniu 210 MPa: ε = 0,001, więc wydłuży się o 1 mm."
+  },
+  {
+    "rozdzial": "12. Modelowanie matematyczne",
+    "temat": "Warunek CFL",
+    "fakt": "ogranicza krok czasowy metod jawnych: C = u·Δt/Δx ≤ C_max (często 1); informacja nie może w jednym kroku przeskoczyć więcej niż oczko siatki; złamanie = wynik wybucha",
+    "teoria": "Dlatego zagęszczenie siatki wymusza też mniejszy krok czasu. Metody niejawne zwykle tego ograniczenia nie mają, ale duży krok psuje dokładność.",
+    "przyklad": "u = 10 m/s, Δx = 0,01 m: Δt ≤ 0,001 s. Dla jawnego przewodnictwa ciepła 1D: Δt ≤ Δx²/(2a), więc 2 razy gęstsza siatka = 4 razy mniejszy krok."
+  },
+  {
+    "rozdzial": "12. Modelowanie matematyczne",
+    "temat": "Funkcje kształtu w MES",
+    "fakt": "wielomiany opisujące rozkład wielkości wewnątrz elementu na podstawie wartości w węzłach: u(x) = Σ Nᵢ(x)·uᵢ; Nᵢ = 1 w swoim węźle i 0 w pozostałych; suma wszystkich Nᵢ = 1",
+    "teoria": "MES liczy wartości tylko w węzłach, a funkcje kształtu uzupełniają resztę. Wyższy stopień wielomianu to większa dokładność.",
+    "przyklad": "Element 1D od x = 0 do 2 m, temperatury 20 i 40°C: N₁ = 1 − x/2, N₂ = x/2. W x = 0,5: 0,75·20 + 0,25·40 = 25°C."
+  },
+  {
+    "rozdzial": "12. Modelowanie matematyczne",
+    "temat": "Liniowe a nieliniowe zadania MES",
+    "fakt": "źródła nieliniowości: materiał (plastyczność), geometria (duże odkształcenia), kontakt; rozwiązuje się metodą Newtona-Raphsona: obciążenie dodaje się krokami i powtarza aż do równowagi",
+    "teoria": "W zadaniu liniowym dwa razy większa siła to dwa razy większe ugięcie i jeden układ równań. W nieliniowym ta proporcja nie działa.",
+    "przyklad": "Lekko ugięta półka: liniowe. Kucie, zderzenie auta, zginanie gumy: nieliniowe. Bardzo szybkie zjawiska liczy się solwerem jawnym (LS-DYNA)."
   },
   {
     "rozdzial": "13. Statystyczna analiza danych",
     "temat": "Skośność rozkładu",
-    "fakt": "miara asymetrii rozkładu: dodatnia = długi prawy ogon, ujemna = długi lewy ogon; rozkład symetryczny ma skośność 0"
+    "fakt": "miara asymetrii rozkładu: dodatnia = długi prawy ogon, ujemna = długi lewy ogon; rozkład symetryczny ma skośność 0",
+    "teoria": "Podpowiada, czy średnia dobrze opisuje dane. Przy silnej skośności lepsza jest mediana. Przy długim prawym ogonie zwykle moda < mediana < średnia.",
+    "przyklad": "Zarobki: większość blisko średnich kwot, kilka bardzo wysokich. Skośność dodatnia, średnia zawyżona względem mediany."
   },
   {
     "rozdzial": "13. Statystyczna analiza danych",
     "temat": "Kurtoza",
-    "fakt": "miara koncentracji wokół średniej i 'ciężkości' ogonów; klasyczna (Pearsona) dla rozkładu normalnego = 3, a NADWYŻKOWA (eksces = kurtoza - 3) = 0; programy różnie ją liczą (np. SciPy i pandas podają nadwyżkową) - zawsze powiedz, której definicji używasz"
+    "fakt": "miara koncentracji wokół średniej i 'ciężkości' ogonów; klasyczna (Pearsona) dla rozkładu normalnego = 3, a NADWYŻKOWA (eksces = kurtoza - 3) = 0; programy różnie ją liczą (np. SciPy i pandas podają nadwyżkową) - zawsze powiedz, której definicji używasz",
+    "teoria": "Duża kurtoza ostrzega, że wartości skrajne zdarzają się częściej niż w rozkładzie normalnym. Ma znaczenie w ocenie ryzyka i kontroli jakości.",
+    "przyklad": "Dzienne zmiany kursów akcji: zwykle drobne, czasem krach - gruby ogon, nadwyżkowa kurtoza dodatnia. Rozkład jednostajny: nadwyżkowa ujemna (−1,2)."
   },
   {
     "rozdzial": "13. Statystyczna analiza danych",
     "temat": "Przedział ufności",
-    "fakt": "przedział wyznaczony z próby metodą, która w (1-α)·100% powtórzeń obejmuje prawdziwy parametr populacji (np. 95%); węższy dla większej próby i mniejszej zmienności"
+    "fakt": "przedział wyznaczony z próby metodą, która w (1-α)·100% powtórzeń obejmuje prawdziwy parametr populacji (np. 95%); węższy dla większej próby i mniejszej zmienności",
+    "teoria": "Pokazuje niepewność oszacowania, a nie tylko jedną liczbę. Dla średniej: x̄ ± t·s/√n. Cztery razy większa próba daje przedział ok. 2 razy węższy.",
+    "przyklad": "Średnia z próby 23, przedział 95%: (19; 27). NIE mówimy „parametr wpadnie tu z prawdopodobieństwem 95%”, tylko „metoda trafia w 95% prób”."
   },
   {
     "rozdzial": "13. Statystyczna analiza danych",
     "temat": "Rozkład normalny",
-    "fakt": "symetryczny 'dzwon'; średnia = mediana = moda; opisany przez μ i σ"
+    "fakt": "symetryczny 'dzwon'; średnia = mediana = moda; opisany przez μ i σ",
+    "teoria": "Pojawia się, gdy na wynik składa się wiele drobnych, niezależnych wpływów (centralne twierdzenie graniczne). Reguła 3 sigm: 68,3% / 95,4% / 99,7%.",
+    "przyklad": "Wałki o średnicy N(50 mm; 0,1 mm): ok. 95% ma od 49,8 do 50,2 mm. Standaryzacja: z = (50,2 − 50)/0,1 = 2."
   },
   {
     "rozdzial": "13. Statystyczna analiza danych",
     "temat": "Błąd I rodzaju",
-    "fakt": "odrzucenie PRAWDZIWEJ hipotezy zerowej (fałszywy alarm) - prawdopodobieństwo to poziom istotności α"
+    "fakt": "odrzucenie PRAWDZIWEJ hipotezy zerowej (fałszywy alarm) - prawdopodobieństwo to poziom istotności α",
+    "teoria": "Ryzyko ustalamy sami przed badaniem, zwykle α = 0,05. Zmniejszenie α przy tej samej próbie zwiększa ryzyko błędu II rodzaju.",
+    "przyklad": "Test ciążowy pokazuje ciążę u mężczyzny. W sądzie (H0: niewinny): skazanie niewinnego. W fabryce: odrzucenie dobrej partii."
   },
   {
     "rozdzial": "13. Statystyczna analiza danych",
     "temat": "Błąd II rodzaju",
-    "fakt": "NIEODRZUCENIE fałszywej hipotezy zerowej (przeoczenie realnego efektu); jego prawdopodobieństwo β, a moc testu = 1-β"
+    "fakt": "NIEODRZUCENIE fałszywej hipotezy zerowej (przeoczenie realnego efektu); jego prawdopodobieństwo β, a moc testu = 1-β",
+    "teoria": "Zmniejsza się go większą próbą. Moc rośnie też, gdy prawdziwy efekt jest duży. Zwykle planuje się moc co najmniej 80%.",
+    "przyklad": "Test nie wykrywa choroby u chorego. W sądzie: uniewinnienie winnego. W fabryce: przepuszczenie wadliwej partii."
   },
   {
     "rozdzial": "13. Statystyczna analiza danych",
     "temat": "Korelacja Pearsona",
-    "fakt": "mierzy siłę LINIOWEJ zależności zmiennych ilościowych, wartości od -1 do 1; wrażliwa na wartości odstające; test istotności zakłada normalność; korelacja ≠ przyczynowość"
+    "fakt": "mierzy siłę LINIOWEJ zależności zmiennych ilościowych, wartości od -1 do 1; wrażliwa na wartości odstające; test istotności zakłada normalność; korelacja ≠ przyczynowość",
+    "teoria": "Zawsze zacznij od wykresu rozrzutu. Dla danych porządkowych lub z odstającymi lepsza jest korelacja rang Spearmana.",
+    "przyklad": "Wzrost i masa ciała: r dodatnie. y = x² dla x symetrycznych wokół 0: r = 0, choć zależność jest pełna. Lody i utonięcia: korelacja przez upał, nie przyczyna."
   },
   {
     "rozdzial": "13. Statystyczna analiza danych",
     "temat": "Test Shapiro-Wilka",
-    "fakt": "sprawdza normalność rozkładu, dobry nawet dla małych prób"
+    "fakt": "sprawdza normalność rozkładu, dobry nawet dla małych prób",
+    "teoria": "H0: dane mają rozkład normalny. Używany przed testem t lub ANOVA. Przy ogromnych próbach wykrywa nawet nieistotne odchylenia, więc warto spojrzeć też na wykres Q-Q.",
+    "przyklad": "p = 0,34 > 0,05: brak podstaw do odrzucenia normalności, można użyć testu t. p = 0,01: rozkład nie jest normalny, np. test Manna-Whitneya."
   },
   {
     "rozdzial": "13. Statystyczna analiza danych",
     "temat": "Wykres ramka-wąsy (boxplot)",
-    "fakt": "pokazuje medianę, kwartyle i wartości odstające"
+    "fakt": "pokazuje medianę, kwartyle i wartości odstające",
+    "teoria": "Ramka to środkowe 50% danych (od Q1 do Q3), a wąsy sięgają najdalszych punktów w odległości 1,5·IQR. Świetny do porównywania grup.",
+    "przyklad": "Q1 = 10, mediana 14, Q3 = 20: IQR = 10, granice −5 i 35. Wynik 40 rysuje się jako osobny punkt odstający."
   },
   {
     "rozdzial": "13. Statystyczna analiza danych",
     "temat": "p-wartość",
-    "fakt": "prawdopodobieństwo uzyskania wyniku co najmniej tak skrajnego jak obserwowany, PRZY ZAŁOŻENIU prawdziwości H0; gdy p < α, odrzucamy H0; to NIE jest prawdopodobieństwo, że H0 jest prawdziwa"
+    "fakt": "prawdopodobieństwo uzyskania wyniku co najmniej tak skrajnego jak obserwowany, PRZY ZAŁOŻENIU prawdziwości H0; gdy p < α, odrzucamy H0; to NIE jest prawdopodobieństwo, że H0 jest prawdziwa",
+    "teoria": "Mała p-wartość znaczy: takie dane byłyby dziwne, gdyby H0 była prawdziwa. Nie mówi, jak duży ani jak ważny jest efekt.",
+    "przyklad": "Producent deklaruje 500 g. Próba n = 25: średnia 495, s = 10, więc t = −2,5 i p ≈ 0,02 < 0,05. Odrzucamy H0: masa istotnie różni się od 500 g."
+  },
+  {
+    "rozdzial": "13. Statystyczna analiza danych",
+    "temat": "Miary położenia i rozproszenia",
+    "fakt": "położenie: średnia, mediana (środkowa wartość), moda (najczęstsza); rozproszenie: wariancja, odchylenie standardowe, rozstęp, IQR = Q3 − Q1; wariancja z próby dzieli przez n−1",
+    "teoria": "Średnia i odchylenie są wrażliwe na wartości odstające, mediana i IQR nie. Sama średnia bez rozproszenia mówi mało.",
+    "przyklad": "Zarobki 4, 5, 5, 6, 30 tys.: średnia 10, mediana 5, moda 5. Mediana lepiej opisuje typową osobę."
+  },
+  {
+    "rozdzial": "13. Statystyczna analiza danych",
+    "temat": "Rodzaje danych i dobór wykresu",
+    "fakt": "jakościowe: nominalne (kolor) i porządkowe (ocena); ilościowe: dyskretne (liczba sztuk) i ciągłe (masa); histogram: rozkład ciągłej; słupkowy: kategorie; rozrzutu: związek dwóch zmiennych; liniowy: zmiana w czasie",
+    "teoria": "Typ danych decyduje też o wyborze testu. Histogram ma słupki stykające się, bo oś jest ciągła, a jego wygląd zależy od liczby przedziałów.",
+    "przyklad": "500 pomiarów średnicy: histogram. Sprzedaż według miast: słupkowy. Wzrost i masa: rozrzutu. Temperatura w tygodniu: liniowy."
+  },
+  {
+    "rozdzial": "13. Statystyczna analiza danych",
+    "temat": "Regresja liniowa i R²",
+    "fakt": "model y = b₀ + b₁x dopasowany najmniejszymi kwadratami; b₁ mówi, o ile zmienia się y, gdy x rośnie o 1; R² to część zmienności y wyjaśniona modelem (0-1)",
+    "teoria": "Do przewidywania i opisu zależności. Reszty powinny być losowe, bez wzoru. Wysokie R² nie dowodzi przyczyny, a przewidywanie poza zakresem danych jest ryzykowne.",
+    "przyklad": "cena [tys. zł] = 50 + 10·metraż, R² = 0,8: każdy m² to 10 tys. więcej, a metraż wyjaśnia 80% różnic cen (liczby przykładowe)."
+  },
+  {
+    "rozdzial": "13. Statystyczna analiza danych",
+    "temat": "Rozkład dwumianowy i Poissona",
+    "fakt": "dwumianowy: liczba sukcesów w n niezależnych próbach o szansie p, średnia np, wariancja np(1−p); Poissona: liczba rzadkich zdarzeń w ustalonym czasie, średnia = wariancja = λ",
+    "teoria": "Dwumianowy przy dużym n i małym p przybliża się Poissonem (λ = np), a przy dużym np i n(1−p) - normalnym.",
+    "przyklad": "10 rzutów monetą, dokładnie 5 orłów: 252/1024 ≈ 24,6%. Średnio 2 awarie w miesiącu, szansa na zero: e⁻² ≈ 13,5%."
+  },
+  {
+    "rozdzial": "13. Statystyczna analiza danych",
+    "temat": "Test t-Studenta i ANOVA",
+    "fakt": "test t: porównuje średnią z wartością albo dwie średnie (niezależne lub sparowane); ANOVA: czy co najmniej jedna z 3+ średnich się różni; założenia: rozkład zbliżony do normalnego, podobne wariancje",
+    "teoria": "Kilka testów t zamiast ANOVA zwiększa szansę fałszywego alarmu. ANOVA nie mówi, które grupy się różnią - to sprawdza test post-hoc (Tukeya).",
+    "przyklad": "Ciśnienie tych samych pacjentów przed lekiem i po: t sparowany. Dwie maszyny: t niezależny. Trzy stopy metalu: ANOVA. Przy 3 grupach trzy testy t dają ryzyko ok. 14% zamiast 5%."
+  },
+  {
+    "rozdzial": "13. Statystyczna analiza danych",
+    "temat": "Etapy testowania hipotez",
+    "fakt": "1) hipotezy H0 i H1; 2) poziom istotności α, zwykle 0,05; 3) dobór testu i sprawdzenie założeń; 4) statystyka i p-wartość; 5) decyzja: p < α → odrzucamy H0, inaczej brak podstaw do odrzucenia",
+    "teoria": "H0 to brak efektu lub różnicy. Nie mówi się „przyjmujemy H0”, bo brak dowodu na różnicę to nie dowód jej braku.",
+    "przyklad": "H0: nowy stop ma taką samą wytrzymałość jak stary; H1: inną. p = 0,01 → odrzucamy H0. p = 0,30 → brak podstaw do odrzucenia."
+  },
+  {
+    "rozdzial": "13. Statystyczna analiza danych",
+    "temat": "Centralne twierdzenie graniczne",
+    "fakt": "średnia z wielu niezależnych obserwacji o tym samym rozkładzie ze skończoną wariancją ma w przybliżeniu rozkład normalny, nawet gdy same dane go nie mają; błąd standardowy średniej = σ/√n",
+    "teoria": "Dzięki niemu działają przedziały ufności i testy dla większych prób (często podaje się n ≥ 30, ale przy silnej skośności potrzeba więcej).",
+    "przyklad": "Jedna kostka: każdy wynik równie prawdopodobny. Średnia z 30 rzutów: dzwon wokół 3,5. Cztery razy więcej rzutów to 2 razy mniejszy błąd."
   },
   {
     "rozdzial": "14. Przetwarzanie równoległe i rozproszone",
     "temat": "Zakleszczenie (deadlock)",
-    "fakt": "procesy czekają wzajemnie na siebie - żaden nigdy się nie kończy"
+    "fakt": "procesy czekają wzajemnie na siebie - żaden nigdy się nie kończy",
+    "teoria": "Wymaga czterech warunków Coffmana naraz. Najprostsza obrona: blokady zawsze w tej samej kolejności albo z limitem czasu (try-lock).",
+    "przyklad": "Dwa procesy MPI wykonują najpierw blokujący Recv od siebie nawzajem: oba czekają wiecznie. Rozwiązanie: MPI_Sendrecv albo jeden zaczyna od Send."
   },
   {
     "rozdzial": "14. Przetwarzanie równoległe i rozproszone",
     "temat": "Zagłodzenie (starvation)",
-    "fakt": "proces nigdy nie dostaje potrzebnego zasobu (np. problem ucztujących filozofów)"
+    "fakt": "proces nigdy nie dostaje potrzebnego zasobu (np. problem ucztujących filozofów)",
+    "teoria": "Reszta systemu działa, tylko jeden proces ciągle przegrywa. Pomagają sprawiedliwe kolejki FIFO i postarzanie, czyli podnoszenie priorytetu długo czekających.",
+    "przyklad": "Zadanie o niskim priorytecie nie dostaje procesora, bo wciąż przychodzą ważniejsze. Podobnie pisarz, gdy stale napływają czytelnicy."
   },
   {
     "rozdzial": "14. Przetwarzanie równoległe i rozproszone",
     "temat": "Livelock",
-    "fakt": "procesy w kółko 'grzecznie' reagują na siebie, marnują cykle, ale formalnie nie utykają"
+    "fakt": "procesy w kółko 'grzecznie' reagują na siebie, marnują cykle, ale formalnie nie utykają",
+    "teoria": "Gorszy do zauważenia niż zakleszczenie, bo procesor pracuje. Rozwiązanie: losowe opóźnienia lub ustalone pierwszeństwo.",
+    "przyklad": "Dwie osoby w wąskim korytarzu ustępują sobie jednocześnie w tę samą stronę, w kółko. Ethernet radził sobie z tym losowym czasem odczekania po kolizji."
   },
   {
     "rozdzial": "14. Przetwarzanie równoległe i rozproszone",
     "temat": "Race condition",
-    "fakt": "wynik zależy od kolejności/czasu wykonania wątków - potrzebne wzajemne wykluczanie"
+    "fakt": "wynik zależy od kolejności/czasu wykonania wątków - potrzebne wzajemne wykluczanie",
+    "teoria": "Najtrudniejsze błędy, bo pojawiają się losowo. Chroni sekcja krytyczna (muteks), operacja atomowa albo unikanie wspólnych danych.",
+    "przyklad": "licznik++  to: odczyt, dodanie, zapis\nwątek A czyta 5, wątek B czyta 5\nA zapisuje 6, B zapisuje 6   → jedno zwiększenie zginęło"
   },
   {
     "rozdzial": "14. Przetwarzanie równoległe i rozproszone",
     "temat": "Prawo Amdahla",
-    "fakt": "przyspieszenie ograniczone przez sekwencyjną część programu s: S = 1 / (s + (1−s)/p), więc nawet przy nieskończonej liczbie procesorów S ≤ 1/s (np. s = 5% daje najwyżej 20x)"
+    "fakt": "przyspieszenie ograniczone przez sekwencyjną część programu s: S = 1 / (s + (1−s)/p), więc nawet przy nieskończonej liczbie procesorów S ≤ 1/s (np. s = 5% daje najwyżej 20x)",
+    "teoria": "Mówi, czy w ogóle warto dokładać procesory. Wniosek: skracaj część sekwencyjną. Prawo pomija koszt komunikacji, więc rzeczywistość jest jeszcze gorsza.",
+    "przyklad": "s = 10%, p = 8: S = 1/(0,1 + 0,9/8) ≈ 4,7. Nawet z tysiącem procesorów nie przekroczysz 10."
   },
   {
     "rozdzial": "14. Przetwarzanie równoległe i rozproszone",
     "temat": "Prawo Gustafsona",
-    "fakt": "gdy rozmiar zadania rośnie razem z liczbą procesorów, przyspieszenie rośnie prawie liniowo: S = p − s·(p−1); koryguje pesymizm Amdahla, który zakłada stały rozmiar zadania"
+    "fakt": "gdy rozmiar zadania rośnie razem z liczbą procesorów, przyspieszenie rośnie prawie liniowo: S = p − s·(p−1); koryguje pesymizm Amdahla, który zakłada stały rozmiar zadania",
+    "teoria": "Opisuje skalowanie słabe: więcej procesorów to większe zadanie w tym samym czasie. Tak używa się superkomputerów.",
+    "przyklad": "s = 10%, p = 8: S = 8 − 0,1·7 = 7,3. Prognoza pogody: 8 razy więcej procesorów to gęstsza siatka, a nie 8 razy szybsza ta sama prognoza."
   },
   {
     "rozdzial": "14. Przetwarzanie równoległe i rozproszone",
     "temat": "OpenMP: shared vs private",
-    "fakt": "shared = zmienna wspólna dla wątków; private = osobna kopia dla każdego wątku"
+    "fakt": "shared = zmienna wspólna dla wątków; private = osobna kopia dla każdego wątku",
+    "teoria": "Zmienna wspólna modyfikowana przez wiele wątków to wyścig. Sumy załatwia klauzula reduction. Zmienne prywatne są niezainicjowane, wartość początkową daje firstprivate.",
+    "przyklad": "double suma = 0;\n#pragma omp parallel for reduction(+:suma)\nfor (int i = 0; i < n; i++)\n  suma += a[i] * b[i];     // iloczyn skalarny"
   },
   {
     "rozdzial": "14. Przetwarzanie równoległe i rozproszone",
     "temat": "MPI",
-    "fakt": "Message Passing Interface — standard wymiany komunikatów (send/recv) między procesami, zwykle na wielu węzłach klastra; każdy proces ma osobną pamięć (inaczej niż wątki w OpenMP)"
+    "fakt": "Message Passing Interface — standard wymiany komunikatów (send/recv) między procesami, zwykle na wielu węzłach klastra; każdy proces ma osobną pamięć (inaczej niż wątki w OpenMP)",
+    "teoria": "Standard na klastrach i superkomputerach. Wszystkie procesy uruchamiają ten sam program i rozróżniają się numerem (rank). Często łączony z OpenMP wewnątrz węzła.",
+    "przyklad": "MPI_Comm_rank(MPI_COMM_WORLD, &rank);\ndouble moja = policz(rank), suma;\nMPI_Reduce(&moja, &suma, 1, MPI_DOUBLE, MPI_SUM, 0, MPI_COMM_WORLD);\nUruchomienie: mpirun -np 4 ./program"
   },
   {
     "rozdzial": "14. Przetwarzanie równoległe i rozproszone",
     "temat": "SIMD vs MIMD",
-    "fakt": "SIMD = jedna instrukcja na wiele danych; MIMD = różne instrukcje na różne dane"
+    "fakt": "SIMD = jedna instrukcja na wiele danych; MIMD = różne instrukcje na różne dane",
+    "teoria": "Pochodzi z klasyfikacji Flynna (jest jeszcze SISD i MISD). SIMD świetnie działa na wektorach, macierzach i obrazach, a MIMD na niezależnych zadaniach.",
+    "przyklad": "SIMD: rozjaśnienie zdjęcia, AVX dodaje 8 liczb float jednym rozkazem. MIMD: procesor wielordzeniowy, gdzie jeden rdzeń kompiluje, a drugi odtwarza muzykę."
   },
   {
     "rozdzial": "14. Przetwarzanie równoległe i rozproszone",
     "temat": "Przyspieszenie i efektywność",
-    "fakt": "przyspieszenie S = czas sekwencyjny / czas na p procesorach (idealnie p); efektywność E = S / p (idealnie 1)"
+    "fakt": "przyspieszenie S = czas sekwencyjny / czas na p procesorach (idealnie p); efektywność E = S / p (idealnie 1)",
+    "teoria": "Efektywność mówi, jaka część mocy nie poszła na komunikację, synchronizację i czekanie. S > p (superliniowe) zdarza się dzięki cache.",
+    "przyklad": "Program: 100 s na jednym procesorze, 20 s na ośmiu. S = 5, E = 5/8 = 62,5%."
+  },
+  {
+    "rozdzial": "14. Przetwarzanie równoległe i rozproszone",
+    "temat": "Muteks, bariera, zmienna warunkowa",
+    "fakt": "muteks: do sekcji krytycznej wchodzi jeden wątek, a zwalnia go właściciel; bariera: wszystkie wątki czekają, aż dojdzie ostatni; zmienna warunkowa: wątek śpi, aż inny zgłosi, że warunek mógł się spełnić",
+    "teoria": "Każda synchronizacja kosztuje czas, więc sekcje krytyczne powinny być krótkie.",
+    "przyklad": "Muteks: klucz do jednej toalety. Bariera: grupa rusza na szlak dopiero, gdy wszyscy przyjdą; w symulacji - koniec kroku czasowego. OpenMP: critical, barrier."
+  },
+  {
+    "rozdzial": "14. Przetwarzanie równoległe i rozproszone",
+    "temat": "Projektowanie równoległe: PCAM",
+    "fakt": "Partitioning: podział na małe zadania (danych albo funkcji); Communication: ustalenie wymiany danych; Agglomeration: łączenie zadań, by ograniczyć komunikację; Mapping: przydział do procesorów z równym obciążeniem",
+    "teoria": "Metodyka Fostera. Zbyt drobne zadania giną w kosztach komunikacji, zbyt duże trudno równo rozdzielić.",
+    "przyklad": "Rozkład temperatury na płycie: podział na punkty → każdy potrzebuje sąsiadów → łączymy punkty w bloki → jeden blok na procesor, wymieniane są tylko brzegi."
+  },
+  {
+    "rozdzial": "14. Przetwarzanie równoległe i rozproszone",
+    "temat": "Planowanie pętli w OpenMP (schedule)",
+    "fakt": "static: iteracje dzielone równo z góry, mały narzut; dynamic: wolny wątek bierze kolejną porcję; guided: porcje maleją",
+    "teoria": "Chodzi o równe obciążenie: program kończy się wtedy, gdy skończy najwolniejszy wątek.",
+    "przyklad": "#pragma omp parallel for schedule(dynamic, 4)\nfor (int i = 0; i < n; i++) policz(i);\nRówne iteracje (dodawanie wektorów): static. Nierówne (zbiór Mandelbrota): dynamic."
+  },
+  {
+    "rozdzial": "14. Przetwarzanie równoległe i rozproszone",
+    "temat": "Komunikacja w MPI",
+    "fakt": "punkt-punkt: MPI_Send i MPI_Recv (blokujące), Isend i Irecv (nieblokujące, kończy je Wait); grupowa: Bcast (jeden do wszystkich), Scatter (rozdaj części), Gather (zbierz), Reduce (połącz, np. suma), Barrier",
+    "teoria": "Funkcje grupowe są prostsze i zwykle szybsze od ręcznych pętli. Nieblokujące pozwalają liczyć w czasie przesyłania i unikać zakleszczeń.",
+    "przyklad": "Średnia z milionów liczb: Scatter rozdaje fragmenty, każdy proces liczy swoją sumę, Reduce z MPI_SUM składa wynik w procesie 0."
+  },
+  {
+    "rozdzial": "14. Przetwarzanie równoległe i rozproszone",
+    "temat": "Skalowalność silna i słaba",
+    "fakt": "silna: stały rozmiar zadania, coraz więcej procesorów (Amdahl); słaba: stała ilość pracy na procesor, zadanie rośnie razem z ich liczbą (Gustafson)",
+    "teoria": "Bada się ją, by wiedzieć, ile procesorów naprawdę się opłaca. Ogranicza komunikacja, synchronizacja i nierówny podział pracy.",
+    "przyklad": "Silna: siatka 1 mln komórek na 1, 2, 4, 8 rdzeniach - idealnie czas maleje 8 razy. Słaba: 1 mln komórek na KAŻDY rdzeń - idealnie czas się nie zmienia."
+  },
+  {
+    "rozdzial": "14. Przetwarzanie równoległe i rozproszone",
+    "temat": "Pamięć wspólna, rozproszona i GPU",
+    "fakt": "wspólna: wątki widzą te same dane (OpenMP), prosta, ale ograniczona do jednego komputera; rozproszona: każdy węzeł ma własną pamięć, wymiana komunikatów (MPI); GPU: tysiące prostych jednostek do tych samych obliczeń na wielu danych (CUDA, OpenCL)",
+    "teoria": "Superkomputery łączą wszystkie trzy. Na GPU wąskim gardłem bywa kopiowanie danych między pamięcią CPU i karty.",
+    "przyklad": "Laptop 8-rdzeniowy: OpenMP. Klaster 100 komputerów: MPI. Mnożenie wielkich macierzy, sieci neuronowe: GPU."
   },
   {
     "rozdzial": "15. Optymalizacja",
     "temat": "Minimum globalne vs lokalne",
-    "fakt": "globalne = najlepsze w całej dziedzinie; lokalne = najlepsze tylko w pewnym otoczeniu"
+    "fakt": "globalne = najlepsze w całej dziedzinie; lokalne = najlepsze tylko w pewnym otoczeniu",
+    "teoria": "Metody lokalne utykają w najbliższym dołku, więc uruchamia się je z wielu punktów albo używa metod stochastycznych. Dla funkcji wypukłej każde minimum lokalne jest globalne.",
+    "przyklad": "Schodzenie we mgle z góry: zawsze w dół doprowadzi do doliny, ale niekoniecznie najniższej. f(x) = x² ma jedno minimum, więc problemu nie ma."
   },
   {
     "rozdzial": "15. Optymalizacja",
     "temat": "Metody deterministyczne vs stochastyczne",
-    "fakt": "deterministyczne dają zawsze ten sam wynik z tych samych danych; stochastyczne wprowadzają losowość"
+    "fakt": "deterministyczne dają zawsze ten sam wynik z tych samych danych; stochastyczne wprowadzają losowość",
+    "teoria": "Deterministyczne są szybkie, gdy funkcja jest gładka. Stochastyczne potrzebują wielu obliczeń, ale mogą uciec z minimum lokalnego i nie wymagają pochodnych.",
+    "przyklad": "Dopasowanie prostej: metoda deterministyczna. Układanie planu zajęć lub trasy kuriera: algorytm genetyczny, wyżarzanie."
   },
   {
     "rozdzial": "15. Optymalizacja",
     "temat": "Metoda najszybszego spadku",
-    "fakt": "kierunek przeciwny do gradientu, a długość kroku dobierana minimalizacją wzdłuż tego kierunku; kolejne kierunki są prostopadłe, więc w wąskich dolinach 'zygzakuje'"
+    "fakt": "kierunek przeciwny do gradientu, a długość kroku dobierana minimalizacją wzdłuż tego kierunku; kolejne kierunki są prostopadłe, więc w wąskich dolinach 'zygzakuje'",
+    "teoria": "Wersja ze stałym krokiem (gradient prosty) uczy sieci neuronowe. Za duży krok przeskakuje minimum, za mały wlecze się.",
+    "przyklad": "f(x) = x², start x = 4, stały krok 0,1: x ← x − 0,1·2x, czyli 4 → 3,2 → 2,56 → ... → 0. Z minimalizacją długości kroku trafiłby od razu w 0."
   },
   {
     "rozdzial": "15. Optymalizacja",
     "temat": "Metoda Newtona (optymalizacja)",
-    "fakt": "przybliża funkcję celu rozwinięciem Taylora 2. rzędu (gradient + hesjan) i skacze do minimum tej paraboli; bardzo szybka blisko minimum, ale hesjan jest kosztowny, a daleko od minimum metoda może się rozbiec"
+    "fakt": "przybliża funkcję celu rozwinięciem Taylora 2. rzędu (gradient + hesjan) i skacze do minimum tej paraboli; bardzo szybka blisko minimum, ale hesjan jest kosztowny, a daleko od minimum metoda może się rozbiec",
+    "teoria": "Zbieżność kwadratowa, funkcję kwadratową minimalizuje w jednym kroku. Żeby nie liczyć hesjanu, stosuje się metody quasi-Newtona, np. BFGS.",
+    "przyklad": "f(x) = (x − 3)² + 1, start x = 0: f' = −6, f'' = 2, więc x = 0 + 6/2 = 3. Minimum po jednym kroku."
   },
   {
     "rozdzial": "15. Optymalizacja",
     "temat": "Metoda Neldera-Meada",
-    "fakt": "bezgradientowa; operuje na sympleksie przez odbicie, ekspansję, zawężenie i redukcję"
+    "fakt": "bezgradientowa; operuje na sympleksie przez odbicie, ekspansję, zawężenie i redukcję",
+    "teoria": "Sympleks to n+1 punktów (w 2D trójkąt), który „przetacza się” w stronę minimum. Dobra przy kilku zmiennych i zaszumionej funkcji, gdy nie ma pochodnych.",
+    "przyklad": "Dobór 2-3 parametrów symulacji MES tak, by pasowała do pomiaru. W MATLAB-ie: fminsearch, w SciPy: method='Nelder-Mead'."
   },
   {
     "rozdzial": "15. Optymalizacja",
     "temat": "Metoda Hooke'a-Jeevesa",
-    "fakt": "etap próbny (badanie kierunków) + etap roboczy (skok w stronę poprawy)"
+    "fakt": "etap próbny (badanie kierunków) + etap roboczy (skok w stronę poprawy)",
+    "teoria": "Prosta, bez pochodnych. Gdy żaden krok próbny nie poprawia wyniku, krok się zmniejsza. Wolna w dolinach ukośnych do osi.",
+    "przyklad": "Start (0, 0), krok 1: próba x+1 poprawia, y+1 poprawia, więc nowy punkt (1, 1). Etap roboczy skacze dalej w tym samym kierunku do (2, 2) i znów bada otoczenie."
   },
   {
     "rozdzial": "15. Optymalizacja",
     "temat": "Metoda Powella",
-    "fakt": "bezgradientowa; jedna iteracja to n kolejnych minimalizacji jednowymiarowych, po czym najstarszy kierunek zastępuje się kierunkiem wypadkowego przesunięcia - kierunki stają się wzajemnie sprzężone"
+    "fakt": "bezgradientowa; jedna iteracja to n kolejnych minimalizacji jednowymiarowych, po czym najstarszy kierunek zastępuje się kierunkiem wypadkowego przesunięcia - kierunki stają się wzajemnie sprzężone",
+    "teoria": "Sprzężone kierunki nie psują sobie nawzajem postępu, więc dla funkcji kwadratowej wystarcza skończona liczba kroków. Dobra, gdy nie ma gradientu, a funkcja jest w miarę gładka.",
+    "przyklad": "Dwie zmienne: minimalizuj po x, potem po y, a trzeci kierunek to linia od punktu startowego do osiągniętego. Dalej używa się go zamiast najstarszego. SciPy: method='Powell'."
   },
   {
     "rozdzial": "15. Optymalizacja",
     "temat": "Metoda gradientów sprzężonych",
-    "fakt": "nowy kierunek łączy antygradient z poprzednim kierunkiem, więc kierunki są sprzężone - brak zygzakowania; dla funkcji kwadratowej n zmiennych minimum w najwyżej n krokach; mało pamięci"
+    "fakt": "nowy kierunek łączy antygradient z poprzednim kierunkiem, więc kierunki są sprzężone - brak zygzakowania; dla funkcji kwadratowej n zmiennych minimum w najwyżej n krokach; mało pamięci",
+    "teoria": "Potrzebuje tylko gradientu i kilku wektorów, więc nadaje się do ogromnych zadań. Tak samo rozwiązuje się wielkie układy równań z macierzą symetryczną dodatnio określoną.",
+    "przyklad": "f = ½(x₁² + 10x₂²): najszybszy spadek zygzakuje przez wiele kroków, gradienty sprzężone trafiają w minimum w 2 krokach (n = 2). Układ Ku = F w MES z milionem niewiadomych."
   },
   {
     "rozdzial": "15. Optymalizacja",
     "temat": "Algorytm genetyczny",
-    "fakt": "populacja rozwiązań oceniana funkcją przystosowania; selekcja wybiera rodziców, krzyżowanie łączy ich cechy, mutacja dodaje losowe zmiany i utrzymuje różnorodność; elitaryzm zachowuje najlepszego"
+    "fakt": "populacja rozwiązań oceniana funkcją przystosowania; selekcja wybiera rodziców, krzyżowanie łączy ich cechy, mutacja dodaje losowe zmiany i utrzymuje różnorodność; elitaryzm zachowuje najlepszego",
+    "teoria": "Dla zadań z wieloma minimami, zmiennymi dyskretnymi lub bez wzoru na funkcję. Nie gwarantuje optimum i wymaga wielu obliczeń funkcji celu.",
+    "przyklad": "Komiwojażer: osobnik = kolejność miast, przystosowanie = krótka trasa, krzyżowanie łączy fragmenty tras rodziców, mutacja zamienia dwa miasta."
   },
   {
     "rozdzial": "15. Optymalizacja",
     "temat": "Front Pareto",
-    "fakt": "w optymalizacji wielokryterialnej zbiór rozwiązań niezdominowanych: nie da się poprawić jednego kryterium bez pogorszenia innego; wybór z frontu należy do decydenta"
+    "fakt": "w optymalizacji wielokryterialnej zbiór rozwiązań niezdominowanych: nie da się poprawić jednego kryterium bez pogorszenia innego; wybór z frontu należy do decydenta",
+    "teoria": "Pojawia się, gdy kryteria są sprzeczne: koszt i jakość, masa i sztywność. A dominuje B, gdy jest nie gorsze w niczym i lepsze w czymś. Inna droga: suma ważona kryteriów.",
+    "przyklad": "Belki (masa, ugięcie, oba minimalizujemy): A (10 kg, 5 mm), B (12, 3), C (13, 4). C odpada, bo B jest lepsze w obu. Front: A i B."
+  },
+  {
+    "rozdzial": "15. Optymalizacja",
+    "temat": "Sformułowanie zadania optymalizacji",
+    "fakt": "zmienne decyzyjne (co zmieniamy); funkcja celu (co minimalizujemy lub maksymalizujemy); ograniczenia (równościowe i nierównościowe); max f = −min(−f)",
+    "teoria": "Poprawne sformułowanie to połowa rozwiązania i decyduje o doborze metody: liniowe czy nie, z ograniczeniami czy bez, ciągłe czy dyskretne.",
+    "przyklad": "Puszka o objętości 330 cm³: zmienne r i h, cel: minimum powierzchni 2πr² + 2πrh, ograniczenie πr²h = 330. Wynik: h = 2r."
+  },
+  {
+    "rozdzial": "15. Optymalizacja",
+    "temat": "Warunki optymalności",
+    "fakt": "konieczny (funkcja gładka, bez ograniczeń): gradient = 0; wystarczający minimum lokalnego: dodatkowo hesjan dodatnio określony; hesjan nieokreślony = punkt siodłowy",
+    "teoria": "Gradient zerowy sam nie wystarcza - może to być też maksimum lub siodło. W funkcji wypukłej minimum lokalne jest globalne.",
+    "przyklad": "f = x² + y²: gradient 0 w (0, 0), hesjan dodatni → minimum. f = x² − y²: gradient też 0 w (0, 0), ale to siodło. Dla x³ w zerze: ani minimum, ani maksimum."
+  },
+  {
+    "rozdzial": "15. Optymalizacja",
+    "temat": "Mnożniki Lagrange'a i warunki KKT",
+    "fakt": "ograniczenia równościowe: szukamy punktu stacjonarnego L = f + λ·h; KKT dodaje ograniczenia nierównościowe g ≤ 0: mnożnik μ ≥ 0 oraz μ·g = 0 (ograniczenie działa albo jego mnożnik jest zerem)",
+    "teoria": "Zamienia zadanie z ograniczeniami na układ równań. Mnożnik mówi, ile zyskamy, luzując ograniczenie.",
+    "przyklad": "Min x² + y² przy x + y = 2: 2x + λ = 0 i 2y + λ = 0, więc x = y = 1. Geometrycznie: punkt prostej najbliższy zera."
+  },
+  {
+    "rozdzial": "15. Optymalizacja",
+    "temat": "Programowanie liniowe",
+    "fakt": "liniowa funkcja celu i liniowe ograniczenia; obszar dopuszczalny to wielościan, a jeśli optimum istnieje i ma on wierzchołki, to któryś z nich jest optymalny; metoda simpleks przechodzi po wierzchołkach",
+    "teoria": "Planowanie produkcji, transport, mieszanki, diety. Gdy zmienne muszą być całkowite, zadanie staje się dużo trudniejsze.",
+    "przyklad": "Max 3x + 2y przy x + y ≤ 4, x ≤ 2, x, y ≥ 0. Wierzchołki: (0,0) → 0, (2,0) → 6, (2,2) → 10, (0,4) → 8. Najlepszy: x = 2, y = 2."
+  },
+  {
+    "rozdzial": "15. Optymalizacja",
+    "temat": "Metoda złotego podziału",
+    "fakt": "szuka minimum funkcji jednej zmiennej z jednym minimum w przedziale; każdy krok zostawia 0,618 długości przedziału i wymaga tylko JEDNEGO nowego obliczenia funkcji; nie potrzebuje pochodnej",
+    "teoria": "Odpowiednik bisekcji, tyle że szuka minimum, a nie miejsca zerowego. Używana do wyboru długości kroku w metodach wielowymiarowych.",
+    "przyklad": "f(x) = (x−2)² na [0, 5]: punkty 1,91 i 3,09. f(1,91) < f(3,09), więc zostaje [0; 3,09]. Po 10 krokach przedział ma ok. 0,04."
+  },
+  {
+    "rozdzial": "15. Optymalizacja",
+    "temat": "Metoda funkcji kary",
+    "fakt": "ograniczenia wchodzą do funkcji celu jako kara za ich złamanie: F = f + r·Σ max(0, g)²; kara zewnętrzna: r stopniowo rośnie; bariera (kara wewnętrzna) nie pozwala wyjść z obszaru",
+    "teoria": "Pozwala użyć zwykłych metod bez ograniczeń. Zbyt duże r od razu psuje uwarunkowanie, dlatego zwiększa się je stopniowo.",
+    "przyklad": "Min x² przy x ≥ 1: F = x² + r·max(0, 1−x)². Dla r = 1 wychodzi x = 0,5, dla r = 9 x = 0,9, dla r = 99 x = 0,99 → 1."
+  },
+  {
+    "rozdzial": "15. Optymalizacja",
+    "temat": "Symulowane wyżarzanie",
+    "fakt": "metoda stochastyczna: lepsze rozwiązanie przyjmuje zawsze, gorsze z prawdopodobieństwem e^(−Δ/T); temperatura T stopniowo maleje, więc na końcu gorsze prawie nie przechodzą",
+    "teoria": "Dzięki przyjmowaniu gorszych wydostaje się z minimów lokalnych. Wzorowane na wolnym studzeniu metalu. Pracuje na jednym rozwiązaniu, a algorytm genetyczny na populacji.",
+    "przyklad": "Trasa kuriera: zamień dwa miasta. Krócej - bierz. O 10 km dłużej przy T = 20: przyjmij z szansą e^(−0,5) ≈ 61%, a przy T = 2 już tylko 0,7%."
   },
   {
     "rozdzial": "16. Wizualizacja danych",
     "temat": "Grafika rastrowa vs wektorowa",
-    "fakt": "rastrowa to siatka pikseli (traci jakość przy powiększeniu); wektorowa to wzory matematyczne (skaluje się bez utraty jakości)"
+    "fakt": "rastrowa to siatka pikseli (traci jakość przy powiększeniu); wektorowa to wzory matematyczne (skaluje się bez utraty jakości)",
+    "teoria": "Raster pasuje do zdjęć, wektor do logo, schematów, map i czcionek. Na ekranie wektor i tak zamienia się w piksele (rasteryzacja).",
+    "przyklad": "Logo w SVG wygląda ostro na wizytówce i na billboardzie, a w PNG 100×100 po powiększeniu widać piksele. Raster: JPG, PNG. Wektor: SVG, PDF, DXF."
   },
   {
     "rozdzial": "16. Wizualizacja danych",
     "temat": "Głębia koloru",
-    "fakt": "liczba bitów na piksel; 24-bit daje ok. 16,7 mln kolorów (RGB)"
+    "fakt": "liczba bitów na piksel; 24-bit daje ok. 16,7 mln kolorów (RGB)",
+    "teoria": "b bitów daje 2ᵇ kolorów. 8 bitów to 256 barw (np. odcienie szarości), 32 bity to 24 bity koloru i 8 bitów przezroczystości.",
+    "przyklad": "Obraz 1920×1080 w 24 bitach: 1920·1080·3 bajty ≈ 6,2 MB bez kompresji."
   },
   {
     "rozdzial": "16. Wizualizacja danych",
     "temat": "Rozdzielczość (ppi)",
-    "fakt": "liczba pikseli przypadająca na cal długości obrazu"
+    "fakt": "liczba pikseli przypadająca na cal długości obrazu",
+    "teoria": "Decyduje o ostrości wydruku i ekranu. Ta sama liczba pikseli na większej powierzchni daje mniejsze ppi. Do druku przyjmuje się ok. 300 ppi.",
+    "przyklad": "Zdjęcie 10×15 cm w 300 ppi wymaga ok. 1181×1772 pikseli. Zdjęcie 600×900 px w tym rozmiarze będzie już nieostre."
   },
   {
     "rozdzial": "16. Wizualizacja danych",
     "temat": "Teksturowanie",
-    "fakt": "nakładanie płaskich obrazów (tekstur) na trójwymiarowy szkielet bryły"
+    "fakt": "nakładanie płaskich obrazów (tekstur) na trójwymiarowy szkielet bryły",
+    "teoria": "Dodaje szczegóły bez dokładania trójkątów. Wierzchołki dostają współrzędne tekstury (u, v), a mipmapy usuwają migotanie odległych powierzchni.",
+    "przyklad": "Ściana z cegieł w grze: dwa trójkąty i zdjęcie muru, zamiast modelowania każdej cegły. Podobnie mapa Ziemi naciągnięta na kulę."
   },
   {
     "rozdzial": "16. Wizualizacja danych",
     "temat": "Mapowanie wypukłości (bump mapping)",
-    "fakt": "symuluje chropowatość powierzchni manipulując światłem, bez zmiany geometrii"
+    "fakt": "symuluje chropowatość powierzchni manipulując światłem, bez zmiany geometrii",
+    "teoria": "Zaburza normalne używane do oświetlenia, więc światło układa się jak na nierównej powierzchni. Kontur zostaje gładki. Prawdziwie przesuwa geometrię dopiero displacement mapping.",
+    "przyklad": "Skórka pomarańczy na gładkiej kuli: z przodu wygląda chropowato, ale na krawędzi widać idealne koło."
   },
   {
     "rozdzial": "16. Wizualizacja danych",
     "temat": "Rendering czasu rzeczywistego vs offline",
-    "fakt": "czasu rzeczywistego = szybko, ale uproszczona jakość; offline (CGI) = wysoka jakość, długi czas"
+    "fakt": "czasu rzeczywistego = szybko, ale uproszczona jakość; offline (CGI) = wysoka jakość, długi czas",
+    "teoria": "W czasie rzeczywistym klatka ma kilkanaście ms (60 kl./s = 16,7 ms), więc używa się rasteryzacji i uproszczeń. Offline stosuje śledzenie ścieżek.",
+    "przyklad": "Gra: 60 klatek na sekundę. Film animowany: jedna klatka może się liczyć godzinami na farmie komputerów."
   },
   {
     "rozdzial": "16. Wizualizacja danych",
     "temat": "Z-bufor",
-    "fakt": "dla każdego piksela pamięta głębokość najbliższego dotąd obiektu i rysuje nowy tylko, gdy jest bliżej; prosty, sprzętowy, niezależny od kolejności rysowania (poza obiektami przezroczystymi), kosztem pamięci na bufor"
+    "fakt": "dla każdego piksela pamięta głębokość najbliższego dotąd obiektu i rysuje nowy tylko, gdy jest bliżej; prosty, sprzętowy, niezależny od kolejności rysowania (poza obiektami przezroczystymi), kosztem pamięci na bufor",
+    "teoria": "Rozwiązuje problem widoczności: co zasłania co. Przy bardzo bliskich powierzchniach ograniczona precyzja daje migotanie (z-fighting).",
+    "przyklad": "Piksel ma zapisaną głębokość 10 (ściana). Przychodzi fragment o głębokości 4 (postać): 4 < 10, więc rysujemy i zapisujemy 4. Fragment o głębokości 7 odrzucamy."
   },
   {
     "rozdzial": "16. Wizualizacja danych",
     "temat": "Cieniowanie płaskie / Gourauda / Phonga",
-    "fakt": "płaskie - jeden kolor na ścianę; Gourauda - oświetlenie w wierzchołkach, kolory interpolowane; Phonga - interpolowane normalne i oświetlenie w każdym pikselu (najładniejsze, najdroższe)"
+    "fakt": "płaskie - jeden kolor na ścianę; Gourauda - oświetlenie w wierzchołkach, kolory interpolowane; Phonga - interpolowane normalne i oświetlenie w każdym pikselu (najładniejsze, najdroższe)",
+    "teoria": "Określa, w ilu miejscach liczy się oświetlenie. Nie mylić z MODELEM oświetlenia Phonga (otoczenie + rozproszone + odblask).",
+    "przyklad": "Kula z małej liczby trójkątów: płaskie - widać ścianki jak w kuli dyskotekowej; Gourauda - gładka, ale odblask może zniknąć; Phonga - gładka z ładnym odblaskiem."
+  },
+  {
+    "rozdzial": "16. Wizualizacja danych",
+    "temat": "Potok graficzny",
+    "fakt": "wierzchołki → transformacje (model, widok, rzutowanie) → obcinanie → rasteryzacja (trójkąty na fragmenty) → cieniowanie fragmentów → test głębokości i mieszanie → obraz",
+    "teoria": "Tak karta graficzna rysuje scenę 3D. Etapy wierzchołków i fragmentów programuje się shaderami (OpenGL, DirectX, Vulkan).",
+    "przyklad": "Postać w grze: shader wierzchołków ustawia jej trójkąty przed kamerą, a shader fragmentów koloruje każdy piksel z tekstury i światła."
+  },
+  {
+    "rozdzial": "16. Wizualizacja danych",
+    "temat": "Transformacje i współrzędne jednorodne",
+    "fakt": "przesunięcie, obrót i skalowanie zapisane jako mnożenie macierzy 4×4; punkt dostaje czwartą współrzędną w = 1; kolejność ma znaczenie, bo mnożenie macierzy nie jest przemienne",
+    "teoria": "Sam obrót i skalowanie mieszczą się w 3×3, a przesunięcie nie - stąd czwarta współrzędna. Wiele przekształceń składa się w jedną macierz.",
+    "przyklad": "Punkt (1, 0): obrót o 90°, potem przesunięcie o (2, 0) → (2, 1). W odwrotnej kolejności → (0, 3)."
+  },
+  {
+    "rozdzial": "16. Wizualizacja danych",
+    "temat": "Rzut równoległy i perspektywiczny",
+    "fakt": "równoległy: promienie równoległe, wymiary i równoległość zachowane, brak głębi; perspektywiczny: promienie zbiegają się w oku, dalsze obiekty są mniejsze",
+    "teoria": "Równoległy w rysunku technicznym i CAD, bo można z niego mierzyć. Perspektywiczny w grach i wizualizacjach, bo tak widzi człowiek.",
+    "przyklad": "x' = d·x/z: słup wysoki na 2 m w odległości 10 m wygląda dwa razy większy niż w odległości 20 m. Tory kolejowe zbiegają się na horyzoncie."
+  },
+  {
+    "rozdzial": "16. Wizualizacja danych",
+    "temat": "Model oświetlenia Phonga",
+    "fakt": "jasność punktu = składowa otoczenia (stała) + rozproszona (zależna od kąta między światłem a normalną, N·L) + odblask (R·V)ⁿ, im większe n, tym mniejszy i ostrzejszy",
+    "teoria": "Tani, lokalny model: nie liczy sam z siebie cieni ani odbić innych obiektów. Czym innym jest CIENIOWANIE Phonga, czyli interpolacja normalnych.",
+    "przyklad": "Kreda: prawie sama składowa rozproszona. Bila: mocny odblask, n ok. 100. Światło padające pod kątem 60° do normalnej daje połowę jasności (cos 60° = 0,5)."
+  },
+  {
+    "rozdzial": "16. Wizualizacja danych",
+    "temat": "Śledzenie promieni (ray tracing)",
+    "fakt": "z oka przez każdy piksel wysyła się promień; w punkcie trafienia liczy się światło i wysyła promienie dalej: do światła (cień), odbity, załamany; realistyczne, ale kosztowne",
+    "teoria": "Naturalnie daje cienie, lustra i szkło. Przyspieszają je hierarchie brył otaczających (BVH) i sprzęt (karty RTX).",
+    "przyklad": "Szklanka na stole: rasteryzacja musi oszukiwać, a ray tracing sam pokaże załamany obraz i odbicie. 1920×1080 to ponad 2 mln promieni tylko z oka."
+  },
+  {
+    "rozdzial": "16. Wizualizacja danych",
+    "temat": "Algorytm Bresenhama",
+    "fakt": "rysuje odcinek na siatce pikseli, używając tylko dodawania i porównań liczb całkowitych; zmienna błędu decyduje, czy drugą współrzędną zwiększyć o 1",
+    "teoria": "Klasyczna rasteryzacja linii: szybka, bez liczb zmiennoprzecinkowych. Podobna wersja istnieje dla okręgu. Ząbkowanie linii łagodzi antyaliasing.",
+    "przyklad": "Od (0,0) do (5,2): piksele (0,0), (1,0), (2,1), (3,1), (4,2), (5,2)."
+  },
+  {
+    "rozdzial": "16. Wizualizacja danych",
+    "temat": "Reprezentacja obiektów 3D",
+    "fakt": "siatka wielokątów (zwykle trójkąty); powierzchnie parametryczne: Béziera, B-splajn, NURBS; CSG: bryły łączone sumą, różnicą i iloczynem; B-rep: opis brzegiem (ściany, krawędzie, wierzchołki); woksele: sześciany 3D",
+    "teoria": "Gry używają siatek, bo karta graficzna rysuje trójkąty. CAD - B-rep z NURBS, bo kształt jest dokładny. Woksele - dane objętościowe.",
+    "przyklad": "Płytka z otworem w CSG: prostopadłościan minus walec. Tomografia w medycynie: woksele. Postać w grze: kilkadziesiąt tysięcy trójkątów."
+  },
+  {
+    "rozdzial": "16. Wizualizacja danych",
+    "temat": "Obcinanie i usuwanie niewidocznych",
+    "fakt": "obcinanie: odrzuca to, co jest poza oknem lub bryłą widzenia (odcinki: Cohen-Sutherland, wielokąty: Sutherland-Hodgman); tylne ściany: pomijane, gdy są odwrócone od kamery; algorytm malarza: rysuje od najdalszych do najbliższych",
+    "teoria": "Oszczędza pracę i zapewnia poprawne zasłanianie. Algorytm malarza zawodzi przy przecinających się lub cyklicznie zasłaniających się wielokątach, tam działa Z-bufor.",
+    "przyklad": "Zamknięty sześcian: naraz widać najwyżej 3 z 6 ścian, resztę można pominąć jako tylne."
+  },
+  {
+    "rozdzial": "16. Wizualizacja danych",
+    "temat": "Modele barw RGB, CMYK, HSV",
+    "fakt": "RGB: addytywny, światło ekranu; CMYK: subtraktywny, farby w druku; HSV: odcień, nasycenie, jasność - wygodny do wybierania kolorów",
+    "teoria": "Ten sam kolor na ekranie i wydruku różni się, bo oba urządzenia mają inny zakres barw. Dlatego przed drukiem konwertuje się RGB na CMYK.",
+    "przyklad": "RGB: czerwony + zielony = żółty (255, 255, 0). W druku żółty to po prostu farba Y. Suma wszystkich świateł to biel, a farb - ciemny brąz, stąd osobny czarny (K)."
   },
   {
     "rozdzial": "17. Narzędzia modelowania w inżynierii",
     "temat": "CAD",
-    "fakt": "projektowanie geometrii 2D/3D, np. SolidWorks, AutoCAD"
+    "fakt": "projektowanie geometrii 2D/3D, np. SolidWorks, AutoCAD",
+    "teoria": "Modele są parametryczne: zmiana wymiaru przebudowuje całą część. Program sprawdza kolizje i masę oraz tworzy rysunki wykonawcze.",
+    "przyklad": "Zmieniasz średnicę otworu z 8 na 10 mm, a model, złożenie i rysunek aktualizują się same. Wymiana plików: STEP, IGES."
   },
   {
     "rozdzial": "17. Narzędzia modelowania w inżynierii",
     "temat": "CAM",
-    "fakt": "zamienia model 3D na ścieżki narzędzi / G-code dla obrabiarek CNC"
+    "fakt": "zamienia model 3D na ścieżki narzędzi / G-code dla obrabiarek CNC",
+    "teoria": "Dobiera narzędzia i parametry skrawania, a przed obróbką symuluje ją i wykrywa kolizje. Postprocesor dopasowuje kod do konkretnej maszyny.",
+    "przyklad": "G01 X10 Y5 F500    ; ruch roboczy, posuw 500 mm/min\nDla drukarek 3D to samo robi slicer, np. Cura."
   },
   {
     "rozdzial": "17. Narzędzia modelowania w inżynierii",
     "temat": "CAE",
-    "fakt": "analiza i symulacja (MES/CFD) zachowania modelu pod obciążeniem"
+    "fakt": "analiza i symulacja (MES/CFD) zachowania modelu pod obciążeniem",
+    "teoria": "Pozwala sprawdzić wiele wariantów bez budowy prototypów. Wynik zależy od jakości danych i siatki, więc wymaga walidacji z pomiarem.",
+    "przyklad": "Zderzenie samochodu w LS-DYNA zamiast rozbijania kolejnych aut. Kolejność: CAD (kształt) → CAE (wytrzyma?) → CAM (jak zrobić)."
   },
   {
     "rozdzial": "17. Narzędzia modelowania w inżynierii",
     "temat": "MES vs MEB",
-    "fakt": "MES dzieli CAŁY obszar na elementy; MEB (elementy brzegowe) dyskretyzuje tylko BRZEG - dobre dla obszarów nieskończonych"
+    "fakt": "MES dzieli CAŁY obszar na elementy; MEB (elementy brzegowe) dyskretyzuje tylko BRZEG - dobre dla obszarów nieskończonych",
+    "teoria": "MEB zmniejsza wymiar zadania o 1 (z bryły zostaje powierzchnia), ale jej macierze są gęste. MES ma więcej niewiadomych, ale macierz rzadką i radzi sobie z niejednorodnym materiałem.",
+    "przyklad": "Hałas wokół głośnika w otwartej przestrzeni: MEB, bo powietrza bez końca nie da się pokryć siatką. Naprężenia we wsporniku: MES."
   },
   {
     "rozdzial": "17. Narzędzia modelowania w inżynierii",
     "temat": "Analiza modalna (CAE)",
-    "fakt": "wyznacza częstotliwości i postacie drgań własnych konstrukcji"
+    "fakt": "wyznacza częstotliwości i postacie drgań własnych konstrukcji",
+    "teoria": "Sprawdza, czy częstotliwość wymuszenia nie trafi w częstotliwość własną, bo wtedy rezonans gwałtownie zwiększa drgania. Rozwiązuje się zagadnienie własne dla macierzy sztywności i mas.",
+    "przyklad": "Silnik pracuje przy 3000 obr./min, czyli 50 Hz. Jeśli rama ma częstotliwość własną ok. 50 Hz, trzeba ją usztywnić albo zmienić masę."
   },
   {
     "rozdzial": "17. Narzędzia modelowania w inżynierii",
     "temat": "Dobór narzędzia CAx",
-    "fakt": "zależy od rodzaju zagadnienia, wymaganej dokładności, kosztu licencji i integracji CAD/CAM/CAE"
+    "fakt": "zależy od rodzaju zagadnienia, wymaganej dokładności, kosztu licencji i integracji CAD/CAM/CAE",
+    "teoria": "Zaczyna się od pytania, co chcemy wiedzieć i z jaką dokładnością. Proste przypadki wystarczy policzyć wzorem albo w module wbudowanym w CAD.",
+    "przyklad": "Rysunek części: SolidWorks. Duże odkształcenia i kontakt: Abaqus. Zderzenia: LS-DYNA. Przepływ: Fluent lub darmowy OpenFOAM. Kilka zjawisk naraz: COMSOL."
+  },
+  {
+    "rozdzial": "17. Narzędzia modelowania w inżynierii",
+    "temat": "CFD",
+    "fakt": "numeryczne obliczanie przepływów i wymiany ciepła z płynem, najczęściej metodą objętości skończonych; kroki: geometria → siatka (gęsta przy ściankach) → model turbulencji i warunki brzegowe → obliczenia → analiza",
+    "teoria": "Zastępuje część drogich badań w tunelu aerodynamicznym. Modele turbulencji: RANS (szybki, uśredniony), LES (dokładniejszy), DNS (pełny, tylko małe zadania).",
+    "przyklad": "Opór powietrza samochodu, chłodzenie procesora, wentylacja sali, przepływ krwi. Programy: Fluent, OpenFOAM (darmowy), STAR-CCM+."
+  },
+  {
+    "rozdzial": "17. Narzędzia modelowania w inżynierii",
+    "temat": "Weryfikacja i walidacja modelu",
+    "fakt": "weryfikacja: czy dobrze rozwiązujemy równania (zbieżność siatki, zadania ze znanym wynikiem); walidacja: czy to właściwe równania (porównanie z eksperymentem)",
+    "teoria": "Kolorowy obraz z programu nie jest dowodem. Najpierw weryfikacja, potem walidacja. Kalibracja to dostrajanie parametrów i wymaga innych danych niż walidacja.",
+    "przyklad": "Belka wspornikowa: weryfikacja - ugięcie z MES zgodne ze wzorem FL³/(3EI). Walidacja - ugięcie prawdziwej belki zmierzone czujnikiem."
+  },
+  {
+    "rozdzial": "17. Narzędzia modelowania w inżynierii",
+    "temat": "Cyfrowy bliźniak (digital twin)",
+    "fakt": "wirtualny model KONKRETNEGO obiektu, na bieżąco zasilany danymi z jego czujników; służy do nadzoru, przewidywania awarii i testowania decyzji",
+    "teoria": "Różni się od zwykłej symulacji stałym połączeniem z rzeczywistym obiektem. Żeby liczył na bieżąco, stosuje się modele zastępcze, np. uczenie maszynowe.",
+    "przyklad": "Turbina wiatrowa: czujniki drgań i temperatury zasilają model, który ostrzega, że łożysko trzeba wymienić, zanim się zatrze."
+  },
+  {
+    "rozdzial": "17. Narzędzia modelowania w inżynierii",
+    "temat": "Etapy analizy MES w praktyce",
+    "fakt": "preprocessing: geometria, materiał, siatka, warunki brzegowe i obciążenia; solver: rozwiązanie układu równań; postprocessing: mapy naprężeń, przemieszczeń i ocena wyników",
+    "teoria": "Najwięcej błędów powstaje na początku: złe podparcie, jednostki, uproszczenia. Usuwa się nieistotne szczegóły geometrii i wykorzystuje symetrię.",
+    "przyklad": "Wspornik: import STEP z CAD → stal E = 210 GPa → siatka gęstsza przy karbie → utwierdzone śruby, siła 1 kN → naprężenia Hubera-Misesa porównane z granicą plastyczności."
+  },
+  {
+    "rozdzial": "17. Narzędzia modelowania w inżynierii",
+    "temat": "Hierarchia modeli: od prostego do 3D",
+    "fakt": "zaczyna się od najprostszego modelu, który odpowiada na pytanie: wzory → modele 1D → 2D (płaski stan, symetria osiowa) → pełne 3D; dokładność kosztuje czas i licencje",
+    "teoria": "Prosty model daje punkt odniesienia, dzięki któremu widać gruby błąd w złożonym. Dobór zależy też od fizyki, danych materiałowych i sprzętu.",
+    "przyklad": "Belka: wzór w minutę. Zbiornik ciśnieniowy: model 2D osiowosymetryczny. Obudowa silnika o złożonym kształcie: 3D."
+  },
+  {
+    "rozdzial": "17. Narzędzia modelowania w inżynierii",
+    "temat": "MATLAB, Simulink, Python, Modelica",
+    "fakt": "MATLAB: obliczenia macierzowe i prototypy, komercyjny; Simulink: układy dynamiczne ze schematów blokowych; Python (NumPy, SciPy): darmowy i uniwersalny; Modelica: układy łączone z komponentów fizycznych",
+    "teoria": "Używane, gdy potrzebne są własne obliczenia lub zachowanie układu w czasie, a nie rozkład naprężeń w bryle. Do przekształceń wzorów: Mathematica, SymPy.",
+    "przyklad": "Regulator temperatury pieca: Simulink. Analiza 10 tys. pomiarów: Python z pandas. Układ silnik + przekładnia + chłodzenie: Modelica."
   }
 ]

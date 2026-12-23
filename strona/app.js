@@ -1,8 +1,7 @@
 // Zderzeniownik — wersja statyczna (bez serwera). Postęp w localStorage tej przeglądarki.
-import { STAN_POCZATKOWY, PO_NAUCE, wynikOceny, nastepnaKarta, dataISO, passa } from './srs.js';
+import { STAN_POCZATKOWY, PO_NAUCE, OPANOWANE_OD, UMIEM, wynikOceny, nastepnaKarta, dataISO, passa } from './srs.js';
 
 const KLUCZ = 'zderzeniownik.v1';
-const OPANOWANE_OD = 21; // dni interwału, jak w app/storage.py
 const $app = document.getElementById('app');
 
 // ─────────────────────────────────────────── stan i dane
@@ -101,10 +100,19 @@ function biezacaKarta() {
   return k;
 }
 
+const proza = (s) => esc(s).replace(/ - /g, ' – ');
+
 // fakty to wyliczenia po średnikach — jako lista czyta się je szybciej (średniki w nawiasach zostają)
 function faktHTML(fakt) {
-  const czesci = fakt.split(/;\s+(?![^(]*\))/).map((c) => esc(c).replace(/ - /g, ' – '));
+  const czesci = fakt.split(/;\s+(?![^(]*\))/).map(proza);
   return czesci.length === 1 ? `<p>${czesci[0]}</p>` : `<ul>${czesci.map((c) => `<li>${c}</li>`).join('')}</ul>`;
+}
+
+// przykład wielolinijkowy to kod albo rachunek — zostaje z odstępami, jak w edytorze
+function teoriaHTML({ teoria, przyklad }) {
+  const przykladHTML = przyklad?.includes('\n') ? `<pre>${esc(przyklad)}</pre>` : `<p>${proza(przyklad)}</p>`;
+  return (teoria ? `<div class="etykieta">O co chodzi</div><p>${proza(teoria)}</p>` : '')
+    + (przyklad ? `<div class="etykieta">Przykład</div>${przykladHTML}` : '');
 }
 
 function kiedyWroci({ powrot, due }) {
@@ -125,6 +133,7 @@ function widokKarta() {
   const rodzaj = faza === 'nauka' ? 'Nowe pojęcie' : jestNowe(k) ? 'Pierwszy test' : k.p.due > dataISO() ? 'Utrwalenie' : 'Powtórka';
   const skr = faza === 'test' ? [] : skrotyW(`${k.temat} ${k.fakt}`); // w teście rozwinięcie skrótu zdradzałoby odpowiedź
   const mn = k.p?.mnemonik || '';
+  const umiem = `<button class="btn btn-umiem" data-akcja="ocena" data-ocena="${UMIEM}">Już to umiem <kbd>${UMIEM}</kbd></button>`;
   const dol = faza === 'test'
     ? `<div class="pole-faktu zakryte"><p>Przypomnij sobie fakt, zanim go odsłonisz.</p>
         <button class="btn btn-primary" data-akcja="odslon" data-fokus>Odsłoń fakt <kbd>spacja</kbd></button></div>`
@@ -132,6 +141,7 @@ function widokKarta() {
         <div class="etykieta">Fakt</div>${faktHTML(k.fakt)}
         ${skr.length ? `<div class="skroty-karty">${skr.map((s) => `<a class="znaczek" href="#/skroty/${encodeURIComponent(s)}" title="${esc(SKROTY[s].ang)}">${esc(s)}</a>`).join('')}</div>` : ''}
       </div>
+      ${k.teoria || k.przyklad ? `<div class="teoria">${teoriaHTML(k)}</div>` : ''}
       <details class="zderzenie" ${mn ? 'open' : ''}>
         <summary>${mn ? 'Twoje zderzenie' : 'Dopisz zderzenie (skojarzenie)'}</summary>
         <textarea id="mnemonik" rows="3" aria-label="Zderzenie" placeholder="Absurdalna scena łącząca pojęcie z faktem…">${esc(mn)}</textarea>
@@ -139,9 +149,9 @@ function widokKarta() {
         <p id="iskra" class="iskra" hidden></p>
       </details>
       ${faza === 'nauka'
-    ? '<div class="stopka-nauki"><button class="btn btn-primary" data-akcja="dalej" data-fokus>Przeczytane, dalej <kbd>spacja</kbd></button></div>'
+    ? '<div class="stopka-nauki"><button class="btn btn-primary" data-akcja="dalej" data-fokus>Przeczytane, dalej <kbd>spacja</kbd></button>' + umiem + '</div>'
     : `<div class="oceny" role="group" aria-label="Jak poszło?">${[['Nie pamiętam', 'zle'], ['Trudne', 'trudne'], ['Dobrze', 'dobrze'], ['Łatwo', 'latwo']].map(([opis, klasa], i) =>
-      `<button class="ocena ${klasa}" data-akcja="ocena" data-ocena="${i + 1}"><span>${opis} <kbd>${i + 1}</kbd></span><small>${kiedyWroci(wynikOceny(k.p, i + 1, dataISO()))}</small></button>`).join('')}</div>`}`;
+      `<button class="ocena ${klasa}" data-akcja="ocena" data-ocena="${i + 1}"><span>${opis} <kbd>${i + 1}</kbd></span><small>${kiedyWroci(wynikOceny(k.p, i + 1, dataISO()))}</small></button>`).join('')}</div><div class="stopka-nauki">${umiem}</div>`}`;
   return `
     <article class="karta-nauki">
       <header class="pole-pojecia">
@@ -407,7 +417,7 @@ document.addEventListener('keydown', (e) => {
     if (['BUTTON', 'A', 'SUMMARY'].includes(e.target.tagName) || biezaca.faza === 'fakt') return;
     e.preventDefault();
     if (biezaca.faza === 'nauka') dalej(); else odslon();
-  } else if (biezaca.faza === 'fakt' && ['1', '2', '3', '4'].includes(e.key)) {
+  } else if ((biezaca.faza === 'fakt' && ['1', '2', '3', '4'].includes(e.key)) || (biezaca.faza !== 'test' && e.key === String(UMIEM))) {
     ocen(+e.key);
   }
 });

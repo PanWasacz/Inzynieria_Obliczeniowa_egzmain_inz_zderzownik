@@ -41,9 +41,16 @@ export function passa(dni, dzis = dataISO()) {
 
 // ── kolejka „jedno pojęcie naraz”: w trakcie nauki karty wracają po kilku innych, a między dniami rządzi SM-2
 export const PO_NAUCE = 3; // nowe pojęcie po przeczytaniu wraca jako test po tylu kartach
+export const OPANOWANE_OD = 21; // dni interwału, jak w app/storage.py
+export const UMIEM = 5; // przycisk „Już to umiem”: od razu opanowane, sprawdzenie dopiero po OPANOWANE_OD dniach
 
 // p = zapisany postęp pojęcia (albo null). Zwraca nowy stan i `powrot` = po ilu kartach pokazać je znowu (null = już nie dziś).
 export function wynikOceny(p, ocena, dzis) {
+  if (ocena === UMIEM) {
+    const { ease, interval, repetitions } = p || STAN_POCZATKOWY;
+    const dni = Math.max(OPANOWANE_OD, interval);
+    return { ease, interval: dni, repetitions: Math.max(2, repetitions), due: dodajDni(dzis, dni), powrot: null };
+  }
   const pierwszyRaz = !p?.due;
   const powrot = { 1: 3, 2: 6, 3: pierwszyRaz ? 12 : null }[ocena] ?? null;
   // powtórka przed terminem to tylko ćwiczenie: nie wydłuża interwału, ale zapomnienie go zeruje
