@@ -25,17 +25,23 @@ Cloudflare Pages albo GitHub Pages (patrz „Publikacja strony” niżej).
 
 - Postęp (oceny, zderzenia, własne pojęcia, passa dni) zapisuje się w
   `localStorage` **tej przeglądarki**. Inny komputer lub telefon to osobny
-  postęp; przenosisz go zakładką **💾 Kopia zapasowa** (eksport/import JSON).
+  postęp; przenosisz go zakładką **Kopia** (eksport/import JSON).
 - Import przyjmuje też plik z `python main.py eksportuj kopia.json`, więc
   postęp z wersji okienkowej da się przenieść na stronę.
-- W sesji działa klawiatura: spacja odsłania odpowiedź, 1–4 to ocena.
+- Niczego się nie wybiera: pulpit pokazuje od razu jedno pojęcie, a po ocenie
+  następne. Nowe pojęcie najpierw czytasz, po 3 kartach wraca jako test.
+  „Nie pamiętam” wraca po 3 kartach, „Trudne” po 6, pierwsze „Dobrze” po 12,
+  a w kolejne dni powtórki ustala SM-2 (zaległe mają pierwszeństwo przed nowymi).
+- Klawiatura: spacja odsłania fakt i przechodzi dalej, 1–4 to ocena.
 
 Lokalnie (przeglądarka nie wczyta danych z `file://`):
 
 ```bash
 python -m http.server 8000      # w folderze projektu, potem http://localhost:8000
-node testy/srs.test.mjs         # test: SM-2 w JS liczy to samo co app/srs.py
+node testy/srs.test.mjs         # test: SM-2 w JS liczy to samo co app/srs.py + kolejka kart
 ```
+
+Kroje pisma w `strona/fonty/` (Bricolage Grotesque, Onest) są na licencji OFL.
 
 ## Instalacja
 

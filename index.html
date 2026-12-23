@@ -2,30 +2,27 @@
 <html lang="pl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Nauka do egzaminu kierunkowego (Inżynieria Obliczeniowa) metodą zderzeniową i powtórkami SM-2.">
+  <meta name="theme-color" content="#15131f">
   <title>Zderzeniownik</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💥</text></svg>">
+  <link rel="icon" href="strona/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="strona/fonty/onest.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="strona/style.css">
   <script type="module" src="strona/app.js"></script>
 </head>
 <body>
-  <div class="uklad">
-    <header class="boczny">
-      <a class="marka" href="#/">💥 Zderzeniownik</a>
-      <div class="muted maly">egzamin kierunkowy IO</div>
-      <nav aria-label="Główne menu">
-        <a href="#/" data-trasa="">📊 Dashboard</a>
-        <a href="#/sesja" data-trasa="sesja">💥 Sesja nauki</a>
-        <a href="#/skroty" data-trasa="skroty">🔤 Skróty</a>
-        <a href="#/metoda" data-trasa="metoda">📖 Metoda i liczby</a>
-        <a href="#/dodaj" data-trasa="dodaj">➕ Dodaj pojęcie</a>
-        <a href="#/dane" data-trasa="dane">💾 Kopia zapasowa</a>
-      </nav>
-      <p class="muted maly stopka-boczna">Postęp zapisuje się tylko w tej przeglądarce.</p>
-    </header>
-    <main id="app" tabindex="-1"><p class="muted">Wczytywanie…</p></main>
-  </div>
+  <header class="gora">
+    <a class="marka" href="#/"><img src="strona/logo.svg" alt="" width="34" height="34">Zderzeniownik</a>
+    <nav aria-label="Główne menu">
+      <a href="#/" data-trasa=""><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="13" rx="2.5"/><path d="M7 3.5h10"/></svg>Nauka</a>
+      <a href="#/skroty" data-trasa="skroty"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18 7.5 6 12 18M4.6 14h5.8M15 6h6M15 12h6M15 18h6"/></svg>Skróty</a>
+      <a href="#/metoda" data-trasa="metoda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.500 3.500 4.500v14C7 18.500 10 19 12 20.500c2-1.500 5-2 8.500-2v-14C17 4.500 14 5 12 6.500zM12 6.500v14"/></svg>Metoda</a>
+      <a href="#/dodaj" data-trasa="dodaj"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Dodaj</a>
+      <a href="#/dane" data-trasa="dane"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 10.500 12 15l4.500-4.500M4.500 19.500h15"/></svg>Kopia</a>
+    </nav>
+  </header>
+  <main id="app" tabindex="-1"><p class="muted">Wczytywanie…</p></main>
   <noscript><p>Ta strona wymaga JavaScriptu.</p></noscript>
 </body>
 </html>

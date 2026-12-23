@@ -52,7 +52,7 @@
   {
     "rozdzial": "1. Podstawy informatyki",
     "temat": "Klasy P, NP i NP-zupełne",
-    "fakt": "P - rozwiązywalne w czasie wielomianowym; NP - rozwiązanie da się szybko SPRAWDZIĆ; NP-zupełne (komiwojażer, plecak) - najtrudniejsze w NP, nie znamy dla nich algorytmu wielomianowego; czy P = NP - otwarty problem"
+    "fakt": "klasy problemów decyzyjnych (tak/nie): P - rozwiązywalne w czasie wielomianowym; NP - rozwiązanie da się w czasie wielomianowym SPRAWDZIĆ; NP-zupełne (SAT, komiwojażer w wersji decyzyjnej, plecak 0/1) - najtrudniejsze w NP, nie znamy dla nich algorytmu wielomianowego; czy P = NP - otwarty problem"
   },
   {
     "rozdzial": "1. Podstawy informatyki",
@@ -77,7 +77,7 @@
   {
     "rozdzial": "2. Podstawy programowania",
     "temat": "Wskaźnik NULL",
-    "fakt": "niezainicjowany wskaźnik powinien wskazywać NULL, nigdy losowy adres pamięci"
+    "fakt": "wskaźnik pusty, celowo nie wskazuje na żaden obiekt; niezainicjowany wskaźnik lokalny ma przypadkowy adres, dlatego ustawia się go na NULL (także po free()); wyłuskanie NULL to niezdefiniowane zachowanie, zwykle błąd segmentacji"
   },
   {
     "rozdzial": "2. Podstawy programowania",
@@ -92,7 +92,7 @@
   {
     "rozdzial": "2. Podstawy programowania",
     "temat": "sizeof",
-    "fakt": "zwraca rozmiar typu/obiektu w bajtach (liczony w czasie kompilacji); sizeof(t)/sizeof(t[0]) daje liczbę elementów tylko tam, gdzie t jest prawdziwą tablicą - NIE w funkcji, która dostała ją jako parametr (tam to wskaźnik)"
+    "fakt": "zwraca rozmiar typu/obiektu w bajtach (liczony w czasie kompilacji, wyjątek: tablice VLA); sizeof(t)/sizeof(t[0]) daje liczbę elementów tylko tam, gdzie t jest prawdziwą tablicą - NIE w funkcji, która dostała ją jako parametr (tam to wskaźnik)"
   },
   {
     "rozdzial": "2. Podstawy programowania",
@@ -132,7 +132,7 @@
   {
     "rozdzial": "3. Architektury komputerów",
     "temat": "Cache hit vs cache miss",
-    "fakt": "miss = danych nie ma w cache, trzeba iść do wolniejszej pamięci - RZĄD WIELKOŚCI nawet 100x wolniej (RAM ~50-100ns vs cache ~1-4ns), nie sztywna liczba"
+    "fakt": "hit = dane są w cache; miss = nie ma ich i trzeba sięgnąć do wolniejszej pamięci; dostęp do RAM (~50-100 ns) trwa dziesiątki razy dłużej niż do cache L1/L2 (~1-4 ns)"
   },
   {
     "rozdzial": "3. Architektury komputerów",
@@ -187,7 +187,7 @@
   {
     "rozdzial": "4. Algorytmy i struktury danych",
     "temat": "Algorytm Forda-Bellmana — UWAGA korekta",
-    "fakt": "działa z ujemnymi wagami krawędzi, ale BEZ ujemnych CYKLI wagowych (nie: bez cykli w ogóle)"
+    "fakt": "najkrótsze ścieżki z jednego źródła także przy ujemnych wagach krawędzi, ale BEZ ujemnych CYKLI (nie: bez cykli w ogóle); ujemny cykl osiągalny ze źródła potrafi wykryć; złożoność O(V·E)"
   },
   {
     "rozdzial": "4. Algorytmy i struktury danych",
@@ -212,7 +212,7 @@
   {
     "rozdzial": "4. Algorytmy i struktury danych",
     "temat": "Drzewo",
-    "fakt": "graf acykliczny i spójny - ma korzeń, liście, rodziców i dzieci"
+    "fakt": "graf spójny i acykliczny; n wierzchołków łączy dokładnie n-1 krawędzi; drzewo ukorzenione ma wyróżniony korzeń, a więc też rodziców, dzieci i liście"
   },
   {
     "rozdzial": "4. Algorytmy i struktury danych",
@@ -227,7 +227,7 @@
   {
     "rozdzial": "5. Systemy operacyjne",
     "temat": "Stronicowanie",
-    "fakt": "eliminuje fragmentację zewnętrzną, ale wprowadza fragmentację wewnętrzną"
+    "fakt": "pamięć logiczna podzielona na strony, a fizyczna na ramki tej samej wielkości, powiązane tablicą stron; eliminuje fragmentację zewnętrzną, ale wprowadza wewnętrzną"
   },
   {
     "rozdzial": "5. Systemy operacyjne",
@@ -242,12 +242,12 @@
   {
     "rozdzial": "5. Systemy operacyjne",
     "temat": "Planowanie SJF",
-    "fakt": "najpierw najkrótsze zadanie; DOWIEDZIONO, że minimalizuje ŚREDNI czas oczekiwania wśród algorytmów niewywłaszczających (nie jest \"optymalne\" pod każdym względem) - problem: trudno przewidzieć długość zadania z góry"
+    "fakt": "najpierw najkrótsze zadanie; DOWIEDZIONO, że minimalizuje ŚREDNI czas oczekiwania, gdy wszystkie zadania są dostępne jednocześnie (nie jest \"optymalne\" pod każdym względem); problemy: długości zadania nie znamy z góry, długie zadania mogą być głodzone"
   },
   {
     "rozdzial": "5. Systemy operacyjne",
     "temat": "Planowanie Round-Robin",
-    "fakt": "każdy proces dostaje kwant czasu, po czym wraca na koniec kolejki gotowych"
+    "fakt": "wywłaszczający: każdy proces dostaje kwant czasu, po czym wraca na koniec kolejki gotowych"
   },
   {
     "rozdzial": "5. Systemy operacyjne",
@@ -287,7 +287,7 @@
   {
     "rozdzial": "6. Programowanie obiektowe",
     "temat": "Dziedziczenie public/protected/private (C++)",
-    "fakt": "określa, jak zmieniają się modyfikatory dostępu składowych bazy w klasie pochodnej"
+    "fakt": "public - dostęp do składowych bazy bez zmian; protected - publiczne stają się chronione; private - publiczne i chronione stają się prywatne; prywatne składowe bazy są zawsze niedostępne w klasie pochodnej; domyślnie: class - private, struct - public"
   },
   {
     "rozdzial": "6. Programowanie obiektowe",
@@ -297,7 +297,7 @@
   {
     "rozdzial": "6. Programowanie obiektowe",
     "temat": "Polimorfizm",
-    "fakt": "wymaga: funkcji wirtualnych + relacji dziedziczenia + wywołania przez wskaźnik/referencję klasy bazowej"
+    "fakt": "dynamiczny (czasu wykonania) wymaga: funkcji wirtualnych + relacji dziedziczenia + wywołania przez wskaźnik/referencję klasy bazowej; statyczny (czasu kompilacji) to przeciążanie funkcji i szablony"
   },
   {
     "rozdzial": "6. Programowanie obiektowe",
@@ -357,12 +357,12 @@
   {
     "rozdzial": "7. Podstawy baz danych",
     "temat": "Rzutowanie (algebra relacji)",
-    "fakt": "wybiera z relacji tylko wskazane kolumny"
+    "fakt": "wybiera z relacji tylko wskazane kolumny i usuwa powtarzające się krotki (w SQL trzeba do tego DISTINCT)"
   },
   {
     "rozdzial": "7. Podstawy baz danych",
     "temat": "Krotka porzucona (dangling tuple)",
-    "fakt": "wiersz z jednej relacji, do którego przy złączeniu nie pasuje żaden wiersz z drugiej"
+    "fakt": "inaczej wisząca: wiersz z jednej relacji, do którego przy złączeniu nie pasuje żaden wiersz z drugiej; złączenie wewnętrzne ją gubi, zewnętrzne zachowuje i uzupełnia NULL-ami"
   },
   {
     "rozdzial": "7. Podstawy baz danych",
@@ -467,12 +467,12 @@
   {
     "rozdzial": "9. Sieci komputerowe",
     "temat": "TCP vs UDP",
-    "fakt": "TCP jest połączeniowy i niezawodny (retransmisje); UDP jest bezpołączeniowy"
+    "fakt": "TCP jest połączeniowy i niezawodny (potwierdzenia, retransmisje, kolejność); UDP jest bezpołączeniowy i zawodny, za to ma mały narzut"
   },
   {
     "rozdzial": "9. Sieci komputerowe",
     "temat": "UDP niezawodność — UWAGA korekta",
-    "fakt": "UDP jest ZAWODNY (best-effort) - nie 'nieniezawodny', bo to podwójne przeczenie i błąd"
+    "fakt": "UDP jest ZAWODNY (best-effort): nie potwierdza odbioru, nie retransmituje i nie pilnuje kolejności; ma tylko sumę kontrolną; jeśli niezawodność jest potrzebna, zapewnia ją warstwa wyżej (np. QUIC)"
   },
   {
     "rozdzial": "9. Sieci komputerowe",
@@ -532,7 +532,7 @@
   {
     "rozdzial": "10. Metody numeryczne",
     "temat": "Metoda bisekcji",
-    "fakt": "dzieli przedział na pół; zbieżna, ale wolna; wymaga f(a)*f(b)<0"
+    "fakt": "dzieli przedział na pół; wymaga funkcji ciągłej i f(a)*f(b)<0; zawsze zbieżna, ale wolna (liniowo)"
   },
   {
     "rozdzial": "10. Metody numeryczne",
@@ -632,7 +632,7 @@
   {
     "rozdzial": "12. Modelowanie matematyczne",
     "temat": "Zbieżność metody numerycznej",
-    "fakt": "rozwiązanie numeryczne dąży do dokładnego przy zagęszczaniu siatki/kroku; twierdzenie Laxa (zagadnienia liniowe): zgodność + stabilność ⇔ zbieżność"
+    "fakt": "rozwiązanie numeryczne dąży do dokładnego przy zagęszczaniu siatki/kroku; twierdzenie Laxa: dla poprawnie postawionego zagadnienia liniowego schemat zgodny jest zbieżny wtedy i tylko wtedy, gdy jest stabilny"
   },
   {
     "rozdzial": "12. Modelowanie matematyczne",
@@ -647,7 +647,7 @@
   {
     "rozdzial": "13. Statystyczna analiza danych",
     "temat": "Kurtoza",
-    "fakt": "miara 'smukłości' rozkładu; kurtoza NADWYŻKOWA (excess - tak liczy większość programów, np. Python/R) dla rozkładu normalnego = 0, ale klasyczna kurtoza Pearsona dla rozkładu normalnego = 3 - sprawdź, której definicji używa prowadzący"
+    "fakt": "miara koncentracji wokół średniej i 'ciężkości' ogonów; klasyczna (Pearsona) dla rozkładu normalnego = 3, a NADWYŻKOWA (eksces = kurtoza - 3) = 0; programy różnie ją liczą (np. SciPy i pandas podają nadwyżkową) - zawsze powiedz, której definicji używasz"
   },
   {
     "rozdzial": "13. Statystyczna analiza danych",
@@ -712,12 +712,12 @@
   {
     "rozdzial": "14. Przetwarzanie równoległe i rozproszone",
     "temat": "Prawo Amdahla",
-    "fakt": "przyspieszenie ograniczone przez sekwencyjną część programu, nawet przy nieskończonej liczbie procesorów"
+    "fakt": "przyspieszenie ograniczone przez sekwencyjną część programu s: S = 1 / (s + (1−s)/p), więc nawet przy nieskończonej liczbie procesorów S ≤ 1/s (np. s = 5% daje najwyżej 20x)"
   },
   {
     "rozdzial": "14. Przetwarzanie równoległe i rozproszone",
     "temat": "Prawo Gustafsona",
-    "fakt": "przy rosnącym rozmiarze zadania przyspieszenie rośnie z liczbą procesorów - koryguje pesymizm Amdahla"
+    "fakt": "gdy rozmiar zadania rośnie razem z liczbą procesorów, przyspieszenie rośnie prawie liniowo: S = p − s·(p−1); koryguje pesymizm Amdahla, który zakłada stały rozmiar zadania"
   },
   {
     "rozdzial": "14. Przetwarzanie równoległe i rozproszone",
@@ -727,7 +727,7 @@
   {
     "rozdzial": "14. Przetwarzanie równoległe i rozproszone",
     "temat": "MPI",
-    "fakt": "Message Passing Interface — standard send/recv między procesami na osobnych węzłach klastra; każdy proces ma osobną pamięć (inaczej niż OpenMP)"
+    "fakt": "Message Passing Interface — standard wymiany komunikatów (send/recv) między procesami, zwykle na wielu węzłach klastra; każdy proces ma osobną pamięć (inaczej niż wątki w OpenMP)"
   },
   {
     "rozdzial": "14. Przetwarzanie równoległe i rozproszone",
@@ -772,7 +772,7 @@
   {
     "rozdzial": "15. Optymalizacja",
     "temat": "Metoda Powella",
-    "fakt": "minimalizacja wzdłuż kierunków sprzężonych, po jednym kierunku na iterację"
+    "fakt": "bezgradientowa; jedna iteracja to n kolejnych minimalizacji jednowymiarowych, po czym najstarszy kierunek zastępuje się kierunkiem wypadkowego przesunięcia - kierunki stają się wzajemnie sprzężone"
   },
   {
     "rozdzial": "15. Optymalizacja",
@@ -822,7 +822,7 @@
   {
     "rozdzial": "16. Wizualizacja danych",
     "temat": "Z-bufor",
-    "fakt": "dla każdego piksela pamięta głębokość najbliższego dotąd obiektu i rysuje nowy tylko, gdy jest bliżej; prosty, sprzętowy, niezależny od kolejności rysowania, kosztem pamięci na bufor"
+    "fakt": "dla każdego piksela pamięta głębokość najbliższego dotąd obiektu i rysuje nowy tylko, gdy jest bliżej; prosty, sprzętowy, niezależny od kolejności rysowania (poza obiektami przezroczystymi), kosztem pamięci na bufor"
   },
   {
     "rozdzial": "16. Wizualizacja danych",

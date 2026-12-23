@@ -1,7 +1,7 @@
 // Uruchom: node testy/srs.test.mjs — porównuje JS z app/srs.py na tych samych sekwencjach ocen.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { nastepnyStan, STAN_POCZATKOWY, dodajDni, passa } from '../strona/srs.js';
+import { nastepnyStan, STAN_POCZATKOWY, dodajDni, passa, wynikOceny, nastepnaKarta } from '../strona/srs.js';
 
 const sekwencje = [[3, 3, 3, 3, 3], [4, 4, 4, 4], [1, 3, 2, 4, 3, 1, 3], [2, 2, 2, 2, 2, 2], [3, 1, 1, 1, 4]];
 const py = JSON.parse(execFileSync('python', ['-c', `
@@ -29,4 +29,22 @@ assert.equal(dodajDni('2026-03-01', -1), '2026-02-28');
 assert.equal(passa(['2026-12-04', '2026-12-03', '2026-12-01'], '2026-12-04'), 2);
 assert.equal(passa(['2026-12-03', '2026-12-02'], '2026-12-04'), 2); // dziś jeszcze nic — liczymy od wczoraj
 assert.equal(passa([], '2026-12-04'), 0);
-console.log('OK: SM-2 w JS zgodny z app/srs.py');
+
+// wynikOceny: pierwszy raz, ćwiczenie przed terminem, prawdziwa powtórka
+const D = '2026-12-04';
+const p1 = wynikOceny(null, 3, D);
+assert.deepEqual(p1, { ease: 2.5, interval: 1, repetitions: 1, due: '2026-12-05', powrot: 12 });
+assert.deepEqual(wynikOceny(p1, 4, D), { ...p1, powrot: null }); // ćwiczenie nie wydłuża interwału
+assert.deepEqual(wynikOceny({ ...p1, interval: 40, repetitions: 5, due: '2027-01-01' }, 1, D), { ease: 2.5, interval: 1, repetitions: 0, due: '2026-12-05', powrot: 3 });
+assert.equal(wynikOceny(p1, 3, '2026-12-05').interval, 6);
+assert.equal(wynikOceny({ ...STAN_POCZATKOWY, due: null, mnemonik: 'x' }, 3, D).powrot, 12); // samo zderzenie ≠ nauczone
+
+// nastepnaKarta: pora wrócić → zaległe → nowe → powrót przed czasem → koniec
+const zal = { id: 'z', p: { due: '2026-12-01' } }, nowa = { id: 'n', p: null }, jutro = { id: 'j', p: { due: '2026-12-05' } };
+const wybor = (karty, powroty, licznik) => nastepnaKarta(karty, powroty, licznik, D, () => 0)?.id;
+assert.equal(wybor([zal, nowa, jutro], [{ id: 'j', po: 5 }], 5), 'j');
+assert.equal(wybor([zal, nowa, jutro], [{ id: 'j', po: 5 }], 4), 'z');
+assert.equal(wybor([nowa, jutro], [{ id: 'j', po: 5 }], 4), 'n');
+assert.equal(wybor([jutro], [{ id: 'j', po: 5 }], 4), 'j');
+assert.equal(wybor([jutro], [{ id: 'usunięte', po: 0 }], 4), undefined);
+console.log('OK: SM-2 w JS zgodny z app/srs.py, kolejka kart działa');

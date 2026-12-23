@@ -4,7 +4,7 @@
     "pol": "Interfejs przekazywania komunikatów",
     "opis": "Standardowe API do komunikacji między procesami w środowiskach wieloprocesorowych i rozproszonych. Każdy proces ma własną przestrzeń adresową — dane przesyłane są przez jawne wysyłanie (Send) i odbieranie (Recv) komunikatów. Nie zakłada wspólnej pamięci, w odróżnieniu od OpenMP.",
     "przyklad": "// Wysyłka od procesu 0 do procesu 1:\nMPI_Send(&x, 1, MPI_INT, 1, tag, MPI_COMM_WORLD);\n// Odbiór w procesie 1:\nMPI_Recv(&y, 1, MPI_INT, 0, tag, MPI_COMM_WORLD, MPI_STATUS_IGNORE);\n// Rozgłoszenie od procesu 0 do wszystkich:\nMPI_Bcast(&x, 1, MPI_INT, 0, MPI_COMM_WORLD);\n// Redukcja (suma) z wszystkich procesów:\nMPI_Reduce(&local, &global, 1, MPI_INT, MPI_SUM, 0, MPI_COMM_WORLD);",
-    "uwaga": "Standard MPI-4.0 (2021). Implementacje: OpenMPI, MPICH, Intel MPI. Typowy schemat hybrydowy: MPI między węzłami klastra + OpenMP wewnątrz węzła."
+    "uwaga": "Aktualny standard: MPI-5.0 (2025). Implementacje: OpenMPI, MPICH, Intel MPI. Typowy schemat hybrydowy: MPI między węzłami klastra + OpenMP wewnątrz węzła."
   },
   "OpenMP": {
     "ang": "Open Multi-Processing",
@@ -31,7 +31,7 @@
     "ang": "Complex Instruction Set Computing",
     "pol": "Obliczenia ze złożonym zestawem instrukcji",
     "opis": "Filozofia architektury CPU z bogatym zestawem złożonych, wielocyklowych instrukcji. Celem było uproszczenie kompilatora i zmniejszenie liczby instrukcji w programie (gęstszy kod).",
-    "przyklad": "x86 (CISC):\n  PUSHA — odkłada na stos wszystkie rejestry ogólne (1 instrukcja, wiele cykli)\n  MOVS  — kopiuje blok pamięci w pętli (jeden MOVS zastępuje całą pętlę)\n  IMUL  — mnożenie z pamięcią jako operandem bezpośrednim\n\nNowoczesny x86 jest zewnętrznie CISC, ale wewnętrznie\ntłumaczy każdą instrukcję na proste mikro-operacje (μ-ops) — styl RISC.",
+    "przyklad": "x86 (CISC):\n  PUSHA — odkłada na stos wszystkie rejestry ogólne (1 instrukcja, wiele cykli)\n  REP MOVS — kopiuje blok pamięci (jedna instrukcja zastępuje całą pętlę)\n  IMUL  — mnożenie, w którym operand może leżeć wprost w pamięci\n\nNowoczesny x86 jest zewnętrznie CISC, ale wewnętrznie\ntłumaczy każdą instrukcję na proste mikro-operacje (μ-ops) — styl RISC.",
     "uwaga": "Granica CISC/RISC zaciera się: współczesne x86 (Intel Core, AMD Zen) dekodują CISC → μ-ops i przetwarzają jak RISC. x86 dominuje w PC/serwerach, ARM (RISC) w urządzeniach mobilnych."
   },
   "RISC": {
@@ -52,7 +52,7 @@
     "ang": "Model-View-Controller",
     "pol": "Model-Widok-Kontroler",
     "opis": "Wzorzec architektoniczny dzielący aplikację na 3 warstwy: Model (logika biznesowa i dane), View (prezentacja), Controller (obsługa wejścia, koordynacja M↔V).",
-    "przyklad": "Django (Python):\n  models.py   → Model    (klasy ORM, tabele DB)\n  views.py    → Controller (logika, wybór template)\n  templates/  → View    (HTML/Jinja2)\n\nSpring MVC (Java):\n  @Entity     → Model\n  @Controller → Controller\n  Thymeleaf   → View",
+    "przyklad": "Django (Python):\n  models.py   → Model    (klasy ORM, tabele DB)\n  views.py    → Controller (logika, wybór template)\n  templates/  → View    (HTML, szablony Django)\n\nSpring MVC (Java):\n  @Entity     → Model\n  @Controller → Controller\n  Thymeleaf   → View",
     "uwaga": "Django nazywa swój wzorzec MTV (Model-Template-View). Rails, Laravel, ASP.NET MVC — warianty MVC. Kluczowe: separacja odpowiedzialności ułatwia testowanie i utrzymanie."
   },
   "MVVM": {
@@ -73,7 +73,7 @@
     "ang": "Array of Structures",
     "pol": "Tablica struktur",
     "opis": "Układ danych w pamięci: tablica, gdzie każdy element to pełna struktura z wszystkimi polami obok siebie. Naturalny dla programistów OOP. Często gorszy dla SIMD, bo ładujesz do cache'a pola, których nie używasz.",
-    "przyklad": "struct Particle { float x, y, z, mass; };\nParticle arr[1000];  // AOS\n// Dostęp do arr[i].x ładuje do cache'a też y, z, mass\n// — marnotrawstwo jeśli przetwarzasz tylko x (np. wektoryzacja)\n\n// SOA (lepsza dla SIMD):\nstruct Particles { float x[1000], y[1000], z[1000], mass[1000]; };\n// _mm_load_ps(&x[i]) ładuje 4 kolejne x-y — 100% wykorzystanie cache'a",
+    "przyklad": "struct Particle { float x, y, z, mass; };\nParticle arr[1000];  // AOS\n// Dostęp do arr[i].x ładuje do cache'a też y, z, mass\n// — marnotrawstwo jeśli przetwarzasz tylko x (np. wektoryzacja)\n\n// SOA (lepsza dla SIMD):\nstruct Particles { float x[1000], y[1000], z[1000], mass[1000]; };\n// _mm_load_ps(&x[i]) ładuje 4 kolejne wartości x — 100% wykorzystanie cache'a",
     "uwaga": "AOS vs SOA to kluczowy trade-off w HPC i silnikach gier. SOA + SIMD = praktycznie obowiązkowe przy masowych obliczeniach na danych. Hybrid: SOA wewnątrz, AOS na zewnątrz (ECS — Entity Component System)."
   },
   "DNS": {
@@ -109,7 +109,7 @@
     "pol": "Protokół datagramów użytkownika",
     "opis": "Bezpołączeniowy, zawodny (best-effort) protokół warstwy transportowej (L4). Brak gwarancji dostarczenia, kolejności i braku duplikatów. Nagłówek ma tylko 8 bajtów (vs ~20 TCP) — minimalny narzut.",
     "przyklad": "Zastosowania gdzie szybkość > niezawodność:\n  DNS    — jedno zapytanie, jedna odpowiedź, połączenie niepotrzebne\n  VoIP   — lepsza strata pakietu niż czekanie na retransmisję\n  Gry    — pozycja gracza: liczy się najnowsza, nie stara\n  DHCP   — broadcast przed poznaniem adresu serwera\n  QUIC   — własna niezawodność implementowana na UDP",
-    "uwaga": "UDP jest ZAWODNY (best-effort) — to NIE jest double negation. Własna niezawodność na UDP: QUIC (HTTP/3), DTLS, RTP z FEC. UDP checksum opcjonalny w IPv4, obowiązkowy w IPv6."
+    "uwaga": "UDP jest ZAWODNY (best-effort), czyli nie gwarantuje dostarczenia. Własna niezawodność na UDP: QUIC (HTTP/3), DTLS, RTP z FEC. UDP checksum opcjonalny w IPv4, obowiązkowy w IPv6."
   },
   "OSI": {
     "ang": "Open Systems Interconnection (model)",
@@ -123,7 +123,7 @@
     "pol": "Adres kontroli dostępu do medium",
     "opis": "48-bitowy (6 bajtów) unikalny identyfikator sprzętowy interfejsu sieciowego. Przypisany przez producenta (OUI — pierwsze 3 bajty). Używany w warstwie 2 do adresowania w sieci lokalnej — nie do routingu.",
     "przyklad": "aa:bb:cc:dd:ee:ff\n  aa:bb:cc = OUI (Organizationally Unique Identifier) — identyfikuje producenta\n  dd:ee:ff = numer seryjny interfejsu\n\n$ ip link show eth0\n→ link/ether aa:bb:cc:dd:ee:ff\n\nBroadcast MAC = FF:FF:FF:FF:FF:FF (odbierają wszystkie urządzenia w LAN)",
-    "uwaga": "MAC można zmienić programowo (MAC spoofing: ip link set dev eth0 address ...). iOS/Android od wersji 14/10: randomizacja MAC przy każdym połączeniu Wi-Fi dla prywatności. Adresy lokalne mają bit U/L ustawiony."
+    "uwaga": "MAC można zmienić programowo (MAC spoofing: ip link set dev eth0 address ...). iOS/Android od wersji 14/10: losowy MAC, osobny dla każdej sieci Wi-Fi (prywatność). Adresy lokalne mają bit U/L ustawiony."
   },
   "CAD": {
     "ang": "Computer-Aided Design",
@@ -136,7 +136,7 @@
     "ang": "Computer-Aided Manufacturing",
     "pol": "Wytwarzanie wspomagane komputerowo",
     "opis": "Oprogramowanie przekształcające model CAD 3D w ścieżki narzędzi i G-code sterujący obrabiarkami CNC, drukarkami 3D, plazmowymi itp. Odpowiada za strategię obróbki, parametry skrawania i kolejność operacji.",
-    "przyklad": "Fusion 360 CAM → G-code:\nG00 G90 G94 G17 G49 G40   ; inicjalizacja\nT1 M06                     ; zmiana narzędzia #1\nM03 S3000                  ; wrzeciono 3000 RPM\nG01 X10.0 Y5.0 Z-2.0 F500 ; ruch liniowy (posuw 500mm/min)\nG03 X0.0 Y0.0 I-10.0 J0.0 ; łuk w lewo\nM05 M30                    ; stop wrzeciono, koniec programu",
+    "przyklad": "Fusion 360 CAM → G-code:\nG00 G90 G94 G17 G49 G40   ; inicjalizacja\nT1 M06                     ; zmiana narzędzia #1\nM03 S3000                  ; wrzeciono 3000 RPM\nG01 X10.0 Y5.0 Z-2.0 F500 ; ruch liniowy (posuw 500mm/min)\nG03 X0.0 Y15.0 I-10.0 J0.0 ; łuk w lewo, promień 10\nM05 M30                    ; stop wrzeciono, koniec programu",
     "uwaga": "Symulacja przed cięciem (kolizje, podcięcia) oszczędza materiał i narzędzia. Postprocesor: tłumaczy uniwersalny G-code na dialekt konkretnej obrabiarki (Fanuc, Siemens). 5-osiowa obróbka CNC pozwala na skomplikowane kształty bez przekładania detalu."
   },
   "CAE": {
@@ -178,15 +178,15 @@
     "ang": "Computational Fluid Dynamics",
     "pol": "Obliczeniowa mechanika płynów",
     "opis": "Dziedzina CAE zajmująca się numeryczną symulacją przepływów płynów, gazów i zjawisk cieplnych. Dominująca metoda to MOS (FVM). Rozwiązuje równania Naviera-Stokesa lub ich uproszczone formy.",
-    "przyklad": "Symulacje CFD:\n  Aerodynamika: opływ samochodu F1 (siatka ~100M komórek)\n  Energetyka: spalanie w silniku odrzutowym\n  Budownictwo: przepływ wiatru wokół budynku\n  Medycyna: przepływ krwi przez zastawkę serca\n\nOprogramowanie:\n  OpenFOAM (open-source, Python/C++)\n  Ansys Fluent / CFX (komercyjne)\n  COMSOL Multiphysics (wielofizyczne)",
-    "uwaga": "Turbulencja = największe nierozwiązane zagadnienie mechaniki klasycznej. Modele turbulencji: k-ε, k-ω SST (inżynierskie), LES (dokładniejsze), DNS (dokładne, ogromny koszt). Walidacja przez pomiary PIV (Particle Image Velocimetry)."
+    "przyklad": "Symulacje CFD:\n  Aerodynamika: opływ samochodu F1 (siatka ~100M komórek)\n  Energetyka: spalanie w silniku odrzutowym\n  Budownictwo: przepływ wiatru wokół budynku\n  Medycyna: przepływ krwi przez zastawkę serca\n\nOprogramowanie:\n  OpenFOAM (open-source, C++)\n  Ansys Fluent / CFX (komercyjne)\n  COMSOL Multiphysics (wielofizyczne)",
+    "uwaga": "Turbulencja = jedno z największych nierozwiązanych zagadnień mechaniki klasycznej. Modele turbulencji: k-ε, k-ω SST (inżynierskie), LES (dokładniejsze), DNS (dokładne, ogromny koszt). Walidacja przez pomiary PIV (Particle Image Velocimetry)."
   },
   "DDL": {
     "ang": "Data Definition Language",
     "pol": "Język definicji danych",
-    "opis": "Podzbiór SQL do definiowania struktury bazy danych — tworzenia, modyfikowania i usuwania tabel, indeksów, widoków i schematów. W większości RDBMS polecenia DDL są auto-commit.",
-    "przyklad": "CREATE TABLE users (\n    id   INT PRIMARY KEY AUTOINCREMENT,\n    name VARCHAR(100) NOT NULL,\n    email VARCHAR(200) UNIQUE\n);\nALTER TABLE users ADD COLUMN age INT;\nCREATE INDEX idx_email ON users(email);\nDROP TABLE users;  -- usuwa tabelę (nie tylko zawartość!)",
-    "uwaga": "DDL vs DML: DDL definiuje STRUKTURĘ, DML manipuluje DANYMI. PostgreSQL wyjątkowo opakowuje DDL w transakcje (można ROLLBACK). TRUNCATE zalicza się do DDL — czyści zawartość, nie strukturę."
+    "opis": "Podzbiór SQL do definiowania struktury bazy danych — tworzenia, modyfikowania i usuwania tabel, indeksów, widoków i schematów. W części baz (Oracle, MySQL) polecenia DDL zatwierdzają się automatycznie.",
+    "przyklad": "CREATE TABLE users (\n    id   INTEGER PRIMARY KEY AUTOINCREMENT, -- SQLite (MySQL: AUTO_INCREMENT)\n    name VARCHAR(100) NOT NULL,\n    email VARCHAR(200) UNIQUE\n);\nALTER TABLE users ADD COLUMN age INT;\nCREATE INDEX idx_email ON users(email);\nDROP TABLE users;  -- usuwa tabelę (nie tylko zawartość!)",
+    "uwaga": "DDL vs DML: DDL definiuje STRUKTURĘ, DML manipuluje DANYMI. PostgreSQL, SQL Server i SQLite wykonują DDL w transakcji (można ROLLBACK). TRUNCATE zalicza się do DDL — czyści zawartość, nie strukturę."
   },
   "DML": {
     "ang": "Data Manipulation Language",
@@ -205,7 +205,7 @@
   "SJF": {
     "ang": "Shortest Job First",
     "pol": "Najpierw najkrótsze zadanie",
-    "opis": "Algorytm planowania CPU wybierający zawsze proces o najkrótszym przewidywanym czasie wykonania. Dowiedziono, że minimalizuje średni czas oczekiwania wśród algorytmów niewywłaszczających.",
+    "opis": "Algorytm planowania CPU wybierający zawsze proces o najkrótszym przewidywanym czasie wykonania. Dowiedziono, że minimalizuje średni czas oczekiwania, gdy wszystkie zadania są dostępne jednocześnie.",
     "przyklad": "Procesy: P1(6ms), P2(3ms), P3(8ms), P4(7ms)\nKolejność SJF: P2(3) → P1(6) → P4(7) → P3(8)\nCzasy oczekiwania: 0, 3, 9, 16\nŚredni: (0+3+9+16)/4 = 7ms\n\nvs FCFS (kolejność P1,P2,P3,P4):\nCzasy oczekiwania: 0, 6, 9, 17\nŚredni: (0+6+9+17)/4 = 8ms",
     "uwaga": "Problem praktyczny: długość kolejnego CPU burst jest nieznana z góry. Estymacja przez średnią wykładniczą: τ_(n+1) = α·t_n + (1-α)·τ_n. Wywłaszczający wariant = SRTF (Shortest Remaining Time First)."
   },

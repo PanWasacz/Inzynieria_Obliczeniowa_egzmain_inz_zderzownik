@@ -38,3 +38,35 @@ export function passa(dni, dzis = dataISO()) {
   while (zbior.has(kursor)) { n++; kursor = dodajDni(kursor, -1); }
   return n;
 }
+
+// ── kolejka „jedno pojęcie naraz”: w trakcie nauki karty wracają po kilku innych, a między dniami rządzi SM-2
+export const PO_NAUCE = 3; // nowe pojęcie po przeczytaniu wraca jako test po tylu kartach
+
+// p = zapisany postęp pojęcia (albo null). Zwraca nowy stan i `powrot` = po ilu kartach pokazać je znowu (null = już nie dziś).
+export function wynikOceny(p, ocena, dzis) {
+  const pierwszyRaz = !p?.due;
+  const powrot = { 1: 3, 2: 6, 3: pierwszyRaz ? 12 : null }[ocena] ?? null;
+  // powtórka przed terminem to tylko ćwiczenie: nie wydłuża interwału, ale zapomnienie go zeruje
+  if (!pierwszyRaz && p.due > dzis) {
+    const { ease, interval, repetitions, due } = p;
+    return ocena === 1
+      ? { ease, interval: 1, repetitions: 0, due: dodajDni(dzis, 1), powrot }
+      : { ease, interval, repetitions, due, powrot };
+  }
+  const nowy = nastepnyStan(p || STAN_POCZATKOWY, ocena);
+  return { ...nowy, due: dodajDni(dzis, nowy.interval), powrot };
+}
+
+// Kolejność: karty, których pora wrócić → zaległe → losowe nowe → powroty przed czasem, gdy nic innego nie zostało.
+export function nastepnaKarta(karty, powroty, licznik, dzis, losuj = Math.random) {
+  const poId = new Map(karty.map((k) => [k.id, k]));
+  const kolejka = powroty.filter((x) => poId.has(x.id)).sort((a, b) => a.po - b.po);
+  if (kolejka[0]?.po <= licznik) return poId.get(kolejka[0].id);
+  const czeka = new Set(kolejka.map((x) => x.id));
+  const wolne = karty.filter((k) => !czeka.has(k.id));
+  const zalegle = wolne.filter((k) => k.p?.due && k.p.due <= dzis).sort((a, b) => a.p.due.localeCompare(b.p.due));
+  if (zalegle.length) return zalegle[0];
+  const nowe = wolne.filter((k) => !k.p?.due);
+  if (nowe.length) return nowe[Math.floor(losuj() * nowe.length)];
+  return kolejka.length ? poId.get(kolejka[0].id) : null;
+}

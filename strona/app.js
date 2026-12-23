@@ -1,5 +1,5 @@
 // Zderzeniownik — wersja statyczna (bez serwera). Postęp w localStorage tej przeglądarki.
-import { nastepnyStan, STAN_POCZATKOWY, dataISO, dodajDni, passa } from './srs.js';
+import { STAN_POCZATKOWY, PO_NAUCE, wynikOceny, nastepnaKarta, dataISO, passa } from './srs.js';
 
 const KLUCZ = 'zderzeniownik.v1';
 const OPANOWANE_OD = 21; // dni interwału, jak w app/storage.py
@@ -10,14 +10,17 @@ const $app = document.getElementById('app');
 let bank = [];      // data/koncepty.json
 let SKROTY = {};    // data/skroty.json
 let stan = wczytajStan();
-let sesja = null;   // { ids, idx, faza, ctPow, ctNowe }
+let biezaca = null; // { id, faza: 'nauka' | 'test' | 'fakt' } — pojęcie na pulpicie
+let ostatnio = '';  // co stało się z poprzednią kartą
 
+// powroty: [{ id, po }] — pokaż pojęcie znowu, gdy licznik obejrzanych kart dojdzie do `po`
+function pustyStan() { return { postep: {}, wlasne: [], dni: [], powroty: [], licznik: 0 }; }
 function wczytajStan() {
   try {
     const s = JSON.parse(localStorage.getItem(KLUCZ));
-    if (s && typeof s === 'object') return { postep: s.postep || {}, wlasne: s.wlasne || [], dni: s.dni || [] };
+    if (s && typeof s === 'object') return { ...pustyStan(), ...s };
   } catch { /* uszkodzony wpis — zaczynamy od zera */ }
-  return { postep: {}, wlasne: [], dni: [] };
+  return pustyStan();
 }
 function zapisz() { localStorage.setItem(KLUCZ, JSON.stringify(stan)); }
 
@@ -51,13 +54,7 @@ function statystyki() {
 // ─────────────────────────────────────────── pomocnicze
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const pogrub = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 const losuj = (t) => t[Math.floor(Math.random() * t.length)];
-function tasuj(t) {
-  const a = [...t];
-  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
-  return a;
-}
 function skrotyW(tekst) {
   return Object.keys(SKROTY).filter((k) => new RegExp(`(^|[^A-Za-z0-9])${k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^A-Za-z0-9]|$)`).test(tekst));
 }
@@ -65,153 +62,122 @@ function ustawTytul(t) { document.title = t ? `${t} · Zderzeniownik` : 'Zderzen
 
 // ─────────────────────────────────────────── widoki
 
-function widokDashboard() {
+function widokPulpit() {
   const s = statystyki();
-  ustawTytul('Dashboard');
+  ustawTytul('');
+  const liczba = (n, opis, klasa = '') => `<div><dt>${opis}</dt><dd class="${klasa}">${n}</dd></div>`;
   const pas = (r) => {
-    const pct = r.total ? Math.round((100 * r.opanowane) / r.total) : 0;
-    const kolor = pct >= 75 ? 'ok' : pct >= 40 ? 'warn' : pct > 0 ? 'danger' : 'muted';
-    return `<div class="pasek-wiersz">
-      <div class="pasek-opis"><span>${esc(r.rozdzial)}</span>
-        <span class="muted">${r.opanowane}/${r.total}${r.nowe ? ` <span class="znaczek">${r.nowe} nowe</span>` : ''}</span></div>
-      <div class="pasek" role="progressbar" aria-label="${esc(r.rozdzial)}" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100">
-        <div class="pasek-wypelnienie tlo-${kolor}" style="width:${pct}%"></div></div></div>`;
+    const wTrakcie = r.total - r.opanowane - r.nowe;
+    const szer = (n) => `style="width:${(100 * n) / r.total}%"`;
+    return `<li><div class="pasek-opis"><span>${esc(r.rozdzial)}</span><span class="muted">${r.total - r.nowe}/${r.total}</span></div>
+      <div class="pasek" role="img" aria-label="opanowane ${r.opanowane}, w trakcie ${wTrakcie}, nowe ${r.nowe}"><i class="opanowane" ${szer(r.opanowane)}></i><i class="w-trakcie" ${szer(wTrakcie)}></i></div></li>`;
   };
-  const alert = s.zalegle > 0
-    ? `<div class="alert alert-warn"><span>Masz <strong>${s.zalegle}</strong> powtórek na dziś.</span><a class="btn btn-warn" href="#/sesja">Ćwicz teraz →</a></div>`
-    : s.nowe > 0
-      ? `<div class="alert alert-ok"><span>Brak zaległości. Czeka ${s.nowe} nowych pojęć.</span><a class="btn btn-ok" href="#/sesja">Nowe pojęcia →</a></div>`
-      : `<div class="alert alert-ok"><span>Wszystko opanowane na dziś. Wróć jutro.</span></div>`;
   return `
-    <h1>Dashboard</h1>
-    <p class="muted podtytul">Wracaj codziennie — powtórki są rozłożone tak, żeby trafiały w moment zapominania.</p>
-    <div class="kafle">
-      <div class="karta kafel"><div class="liczba kolor-danger">${s.passa}</div><div class="muted">dni z rzędu</div></div>
-      <div class="karta kafel"><div class="liczba kolor-warn">${s.zalegle}</div><div class="muted">do powtórki dziś</div></div>
-      <div class="karta kafel"><div class="liczba kolor-ok">${s.opanowane}</div><div class="muted">opanowane (≥${OPANOWANE_OD} dni)</div></div>
-      <div class="karta kafel"><div class="liczba kolor-accent">${s.nowe}</div><div class="muted">jeszcze nietknięte</div></div>
+    <h1 class="ukryty">Nauka</h1>
+    <div class="pulpit">
+      <div>${widokKarta()}<p class="ostatnio muted" role="status">${esc(ostatnio)}</p></div>
+      <dl class="liczby">
+        ${liczba(s.passa, 'dni z rzędu', 'kolor-zderzenie')}
+        ${liczba(s.zalegle, 'zaległe na dziś')}
+        ${liczba(s.opanowane, `opanowane (≥ ${OPANOWANE_OD} dni)`)}
+        ${liczba(s.nowe, 'jeszcze nietknięte')}
+      </dl>
     </div>
-    ${alert}
-    <section class="karta">
-      <h2>Postęp według rozdziałów</h2>
-      ${s.per.map(pas).join('')}
-      <p class="muted stopka-karty">Dni z nauką: <strong>${s.dniLacznie}</strong> · Wszystkich pojęć: <strong>${s.total}</strong></p>
+    <section class="rozdzialy">
+      <div class="naglowek-sekcji"><h2>Postęp według rozdziałów</h2>
+        <p class="legenda muted"><i class="opanowane"></i>opanowane <i class="w-trakcie"></i>w trakcie</p></div>
+      <ul>${s.per.map(pas).join('')}</ul>
+      <p class="muted maly">Dni z nauką: ${s.dniLacznie} · wszystkich pojęć: ${s.total}</p>
     </section>`;
-}
-
-function widokSesja() {
-  ustawTytul('Sesja nauki');
-  return `
-    <h1>Sesja nauki</h1>
-    <p class="muted podtytul">Nowe pojęcie najpierw poznajesz, a dopiero potem program testuje pamięć.</p>
-    <section class="karta">
-      <h2 class="kolor-warn">Szybki start</h2>
-      <p class="muted">Zaległe powtórki, a resztę limitu dopełniają nowe pojęcia.</p>
-      <div class="rzad">${[3, 5, 10, 15, 20].map((n) => `<button class="btn btn-warn" data-akcja="szybka" data-n="${n}">${n} kart</button>`).join('')}</div>
-    </section>
-    <section class="karta">
-      <h2 class="kolor-accent">Własna sesja</h2>
-      <form id="form-sesja" class="formularz">
-        <label>Rozdział
-          <select name="rozdzial"><option value="">Wszystkie rozdziały</option>
-            ${rozdzialy().map((r) => `<option>${esc(r)}</option>`).join('')}</select></label>
-        <div class="rzad">
-          <label>Maks. zaległych powtórek <input type="number" name="limit" value="20" min="0" max="500"></label>
-          <label>Maks. nowych pojęć <input type="number" name="nowe" value="8" min="0" max="200"></label>
-        </div>
-        <button class="btn btn-primary" type="submit">▶ Rozpocznij sesję</button>
-      </form>
-    </section>`;
-}
-
-function zacznijSesje(rozdzial, limitPow, limitNowe) {
-  const dzis = dataISO();
-  const w = koncepty().filter((k) => !rozdzial || k.rozdzial === rozdzial);
-  const powtorki = w.filter((k) => !jestNowe(k) && k.p.due <= dzis).sort((a, b) => a.p.due.localeCompare(b.p.due)).slice(0, limitPow);
-  const nowe = tasuj(w.filter(jestNowe)).slice(0, Math.max(0, limitNowe));
-  sesja = { ids: [...powtorki, ...nowe].map((k) => k.id), idx: 0, faza: null, ctPow: 0, ctNowe: 0 };
-  location.hash = sesja.ids.length ? '#/karta' : '#/koniec';
 }
 
 function biezacaKarta() {
-  if (!sesja || sesja.idx >= sesja.ids.length) return null;
-  return koncepty().find((k) => k.id === sesja.ids[sesja.idx]) || null;
+  const karty = koncepty();
+  let k = biezaca && karty.find((x) => x.id === biezaca.id);
+  if (!k) {
+    k = nastepnaKarta(karty, stan.powroty, stan.licznik, dataISO());
+    biezaca = k && { id: k.id, faza: jestNowe(k) && !stan.powroty.some((x) => x.id === k.id) ? 'nauka' : 'test' };
+  }
+  return k;
+}
+
+// fakty to wyliczenia po średnikach — jako lista czyta się je szybciej (średniki w nawiasach zostają)
+function faktHTML(fakt) {
+  const czesci = fakt.split(/;\s+(?![^(]*\))/).map((c) => esc(c).replace(/ - /g, ' – '));
+  return czesci.length === 1 ? `<p>${czesci[0]}</p>` : `<ul>${czesci.map((c) => `<li>${c}</li>`).join('')}</ul>`;
+}
+
+function kiedyWroci({ powrot, due }) {
+  if (powrot) return `za ${powrot} ${powrot < 5 ? 'karty' : 'kart'}`;
+  const dni = Math.round((new Date(due) - new Date(dataISO())) / 864e5);
+  return dni === 1 ? 'jutro' : `za ${dni} dni`;
 }
 
 function widokKarta() {
   const k = biezacaKarta();
-  if (!k) { location.hash = '#/koniec'; return ''; }
-  const nowa = jestNowe(k);
-  if (!sesja.faza) sesja.faza = nowa ? 'nauka' : 'test';
-  const { idx, ids, faza } = sesja;
-  ustawTytul(`Karta ${idx + 1}/${ids.length}`);
-  const skr = skrotyW(`${k.temat} ${k.fakt}`);
-  const fakt = `<div class="fakt"><div class="etykieta">FAKT</div>${esc(k.fakt)}</div>`;
-  let srodek;
-  if (faza === 'nauka') {
-    srodek = `${fakt}<button class="btn btn-warn" data-akcja="test" autofocus>Zapamiętane, przetestuj mnie → <kbd>spacja</kbd></button>`;
-  } else if (faza === 'test') {
-    srodek = `<p class="muted kursywa">Spróbuj przypomnieć sobie fakt, zanim go odsłonisz…</p>
-      <button class="btn btn-primary" data-akcja="odslon" autofocus>Odsłoń odpowiedź <kbd>spacja</kbd></button>`;
-  } else {
-    const mn = k.p?.mnemonik || '';
-    srodek = `${fakt}
-      <div class="zderzenie">
-        <label class="etykieta kolor-info" for="mnemonik">ZDERZENIE — ${mn ? 'Twoje skojarzenie (możesz poprawić)' : 'wpisz własne skojarzenie (opcjonalnie)'}</label>
-        <textarea id="mnemonik" rows="3" placeholder="Absurdalna scena łącząca pojęcie z faktem…">${esc(mn)}</textarea>
-        <button class="btn btn-ghost" data-akcja="iskra">🎲 Wylosuj iskrę</button>
-        <div id="iskra" class="iskra" hidden></div>
-      </div>
-      <p class="muted">Jak poszło? <span class="podpowiedz">klawisze 1–4</span></p>
-      <div class="oceny">
-        <button class="btn btn-danger" data-akcja="ocena" data-ocena="1">Nie pamiętam <kbd>1</kbd></button>
-        <button class="btn btn-warn" data-akcja="ocena" data-ocena="2">Trudne <kbd>2</kbd></button>
-        <button class="btn btn-primary" data-akcja="ocena" data-ocena="3">Dobrze <kbd>3</kbd></button>
-        <button class="btn btn-ok" data-akcja="ocena" data-ocena="4">Łatwo <kbd>4</kbd></button>
-      </div>`;
+  if (!k) {
+    const kiedy = koncepty().map((x) => x.p.due).sort()[0];
+    return `<article class="karta-nauki pusta"><h2>Na dziś wszystko</h2>
+      <p>Najbliższa powtórka: <strong>${esc(kiedy)}</strong>. Pojęcie wróci samo, gdy zacznie umykać z pamięci.</p></article>`;
   }
+  const { faza } = biezaca;
+  const [temat, uwaga] = k.temat.split(/ — (?=UWAGA)/);
+  const rodzaj = faza === 'nauka' ? 'Nowe pojęcie' : jestNowe(k) ? 'Pierwszy test' : k.p.due > dataISO() ? 'Utrwalenie' : 'Powtórka';
+  const skr = faza === 'test' ? [] : skrotyW(`${k.temat} ${k.fakt}`); // w teście rozwinięcie skrótu zdradzałoby odpowiedź
+  const mn = k.p?.mnemonik || '';
+  const dol = faza === 'test'
+    ? `<div class="pole-faktu zakryte"><p>Przypomnij sobie fakt, zanim go odsłonisz.</p>
+        <button class="btn btn-primary" data-akcja="odslon" data-fokus>Odsłoń fakt <kbd>spacja</kbd></button></div>`
+    : `<div class="pole-faktu ${faza === 'fakt' ? 'zderz' : ''}" ${faza === 'fakt' ? 'tabindex="-1" data-fokus' : ''}>
+        <div class="etykieta">Fakt</div>${faktHTML(k.fakt)}
+        ${skr.length ? `<div class="skroty-karty">${skr.map((s) => `<a class="znaczek" href="#/skroty/${encodeURIComponent(s)}" title="${esc(SKROTY[s].ang)}">${esc(s)}</a>`).join('')}</div>` : ''}
+      </div>
+      <details class="zderzenie" ${mn ? 'open' : ''}>
+        <summary>${mn ? 'Twoje zderzenie' : 'Dopisz zderzenie (skojarzenie)'}</summary>
+        <textarea id="mnemonik" rows="3" aria-label="Zderzenie" placeholder="Absurdalna scena łącząca pojęcie z faktem…">${esc(mn)}</textarea>
+        <button class="btn btn-ghost" data-akcja="iskra">Wylosuj iskrę</button>
+        <p id="iskra" class="iskra" hidden></p>
+      </details>
+      ${faza === 'nauka'
+    ? '<div class="stopka-nauki"><button class="btn btn-primary" data-akcja="dalej" data-fokus>Przeczytane, dalej <kbd>spacja</kbd></button></div>'
+    : `<div class="oceny" role="group" aria-label="Jak poszło?">${[['Nie pamiętam', 'zle'], ['Trudne', 'trudne'], ['Dobrze', 'dobrze'], ['Łatwo', 'latwo']].map(([opis, klasa], i) =>
+      `<button class="ocena ${klasa}" data-akcja="ocena" data-ocena="${i + 1}"><span>${opis} <kbd>${i + 1}</kbd></span><small>${kiedyWroci(wynikOceny(k.p, i + 1, dataISO()))}</small></button>`).join('')}</div>`}`;
   return `
-    <div class="postep-sesji">
-      <span>Karta <strong>${idx + 1}</strong>/${ids.length}</span>
-      <div class="pasek"><div class="pasek-wypelnienie tlo-accent" style="width:${Math.round((100 * idx) / ids.length)}%"></div></div>
-      <span>powtórzone: ${sesja.ctPow} · nowe: ${sesja.ctNowe}</span>
-    </div>
-    <article class="karta">
-      <div class="naglowek-karty muted">#${k.nr} · ${esc(k.rozdzial)} ${nowa ? '<span class="znaczek">NOWE</span>' : ''}
-        ${faza === 'nauka' ? '<span class="kolor-info pogrubione">Pierwsza ekspozycja</span>' : ''}</div>
-      <h1 class="temat">${esc(k.temat)}</h1>
-      ${skr.length ? `<div class="skroty-karty">${skr.map((s) => `<a class="znaczek" href="#/skroty/${encodeURIComponent(s)}">${esc(s)} = ${esc(SKROTY[s].ang)}</a>`).join('')}</div>` : ''}
-      ${srodek}
-    </article>
-    <p><a class="muted" href="#/koniec">Przerwij sesję</a></p>`;
+    <article class="karta-nauki">
+      <header class="pole-pojecia">
+        <div class="etykieta">${rodzaj}${uwaga ? '<span class="blad">częsty błąd</span>' : ''}</div>
+        <h2>${esc(temat)}</h2>
+        <p>${esc(k.rozdzial)}</p>
+      </header>
+      ${dol}
+    </article>`;
 }
 
+function nastepna(k, powrot, opis) {
+  stan.licznik++;
+  stan.powroty = stan.powroty.filter((x) => x.id !== k.id);
+  if (powrot) stan.powroty.push({ id: k.id, po: stan.licznik + powrot });
+  zapisz();
+  ostatnio = `„${k.temat.split(' — UWAGA')[0]}” wróci ${opis}.`;
+  biezaca = null;
+  renderKarty();
+}
+function dalej() {
+  nastepna(biezacaKarta(), PO_NAUCE, `jako test ${kiedyWroci({ powrot: PO_NAUCE })}`);
+}
+function odslon() { biezaca.faza = 'fakt'; renderKarty(); }
 function ocen(ocena) {
   const k = biezacaKarta();
-  if (!k) return;
-  const p = { ...(k.p || {}) };
-  const nowy = nastepnyStan(k.p ? { ease: p.ease, interval: p.interval, repetitions: p.repetitions } : STAN_POCZATKOWY, ocena);
-  const mn = document.getElementById('mnemonik')?.value.trim();
   const dzis = dataISO();
-  stan.postep[k.id] = { ...p, ...nowy, due: dodajDni(dzis, nowy.interval), last: new Date().toISOString(), mnemonik: mn || p.mnemonik || '' };
+  const { powrot, ...srs } = wynikOceny(k.p, ocena, dzis);
+  stan.postep[k.id] = { mnemonik: '', ...k.p, ...srs, last: new Date().toISOString() };
   if (!stan.dni.includes(dzis)) stan.dni.push(dzis);
-  zapisz();
-  if (jestNowe(k)) sesja.ctNowe++; else sesja.ctPow++;
-  sesja.idx++;
-  sesja.faza = null;
-  if (sesja.idx >= sesja.ids.length) location.hash = '#/koniec'; else render();
+  nastepna(k, powrot, kiedyWroci({ powrot, due: srs.due }));
 }
-
-function widokKoniec() {
-  ustawTytul('Koniec sesji');
-  const s = sesja || { ctPow: 0, ctNowe: 0 };
-  sesja = null;
-  return `
-    <section class="karta wysrodkowana">
-      <h1>Sesja zakończona</h1>
-      <p>Powtórzone: <strong>${s.ctPow}</strong> · Nowe: <strong>${s.ctNowe}</strong></p>
-      <div class="rzad srodek"><a class="btn btn-primary" href="#/">Dashboard</a><a class="btn btn-ghost" href="#/sesja">Kolejna sesja</a></div>
-    </section>`;
+function zapiszZderzenie(tekst) {
+  const k = biezacaKarta();
+  stan.postep[k.id] = { ...STAN_POCZATKOWY, due: null, last: null, ...k.p, mnemonik: tekst.trim() };
+  zapisz();
 }
 
 function widokDodaj(komunikat = '') {
@@ -258,7 +224,7 @@ function widokMetoda() {
     <h1>Metoda zderzeniowa i liczby</h1>
     <div class="dwie-kolumny">
       <section class="karta tekst">
-        <h2 class="kolor-accent">Jak działa metoda</h2>
+        <h2>Jak działa metoda</h2>
         <p>Żeby zapamiętać dwie rzeczy razem, zamieniasz je w <strong>jeden absurdalny, ruchomy obraz</strong>, w którym oba elementy dosłownie na siebie wpadają. Im dziwniejszy, bardziej przesadzony i wielozmysłowy obraz, tym mocniej się klei (klasyczna „metoda łączenia”, link method).</p>
         <p><strong>Kluczowa zasada:</strong> obraz buduj wokół 1–3 krótkich, łatwych do wyobrażenia słów-kluczy, a nie wokół całego zdania definicji. „Dijkstra + nieujemne wagi” da się wyobrazić, akapit o poprawności algorytmu — nie.</p>
         <ol>
@@ -269,7 +235,7 @@ function widokMetoda() {
         </ol>
       </section>
       <section class="karta">
-        <h2 class="kolor-warn">System kształtów cyfr</h2>
+        <h2>System kształtów cyfr</h2>
         <div class="cyfry">${Object.entries(KSZTALTY).map(([c, k]) => `<div class="cyfra"><span>${c}</span>${esc(k)}</div>`).join('')}</div>
         <label class="muted" for="liczba">Wpisz liczbę z materiału (np. 65535, 1024, 127):</label>
         <input id="liczba" inputmode="numeric" placeholder="Liczba…" autocomplete="off">
@@ -326,7 +292,7 @@ function widokDane(komunikat = '') {
       <input type="file" id="plik-importu" accept=".json,application/json">
     </section>
     <section class="karta">
-      <h2 class="kolor-danger">Reset</h2>
+      <h2>Reset</h2>
       <button class="btn btn-danger" data-akcja="reset">Usuń cały postęp z tej przeglądarki</button>
     </section>`;
 }
@@ -353,6 +319,7 @@ function importuj(dane) {
   } else {
     throw new Error('nieznany format pliku');
   }
+  biezaca = null;
   zapisz();
   return n;
 }
@@ -361,12 +328,17 @@ function importuj(dane) {
 
 function render(komunikat) {
   const [, trasa = '', arg] = location.hash.split('/');
-  const widoki = { '': widokDashboard, sesja: widokSesja, karta: widokKarta, koniec: widokKoniec, dodaj: widokDodaj, metoda: widokMetoda, skroty: arg ? () => widokSkrot(decodeURIComponent(arg)) : widokSkroty, dane: widokDane };
-  const html = (widoki[trasa] || widokDashboard)(komunikat);
+  const widoki = { '': widokPulpit, dodaj: widokDodaj, metoda: widokMetoda, skroty: arg ? () => widokSkrot(decodeURIComponent(arg)) : widokSkroty, dane: widokDane };
+  const html = (widoki[trasa] || widokPulpit)(komunikat);
   if (html) $app.innerHTML = html;
-  const aktywna = trasa === 'karta' || trasa === 'koniec' ? 'sesja' : trasa;
-  document.querySelectorAll('nav a').forEach((a) => a.toggleAttribute('aria-current', a.dataset.trasa === aktywna));
-  $app.querySelector('[autofocus]')?.focus();
+  const aktywna = widoki[trasa] ? trasa : '';
+  document.querySelectorAll('nav a').forEach((a) => (a.dataset.trasa === aktywna ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+}
+const naPulpicie = () => !!$app.querySelector('.karta-nauki');
+function renderKarty() {
+  render();
+  $app.querySelector('[data-fokus]')?.focus({ preventScroll: true });
+  if ($app.getBoundingClientRect().top < 0) scrollTo(0, 0); // na telefonie oceny są nisko — nowa karta ma zacząć się od góry
 }
 const komunikat = (typ, tekst) => `<div class="alert alert-${typ}">${esc(tekst)}</div>`;
 
@@ -374,17 +346,18 @@ $app.addEventListener('click', (e) => {
   const b = e.target.closest('[data-akcja]');
   if (!b) return;
   const a = b.dataset.akcja;
-  if (a === 'szybka') { const n = +b.dataset.n; zacznijSesje('', n, n); }
-  else if (a === 'test') { sesja.faza = 'test'; render(); }
-  else if (a === 'odslon') { sesja.faza = 'reveal'; render(); }
+  if (a === 'dalej') dalej();
+  else if (a === 'odslon') odslon();
   else if (a === 'ocena') ocen(+b.dataset.ocena);
-  else if (a === 'iskra') { const el = document.getElementById('iskra'); el.textContent = iskra(biezacaKarta()); el.hidden = false; b.textContent = '🎲 Losuj jeszcze raz'; }
+  else if (a === 'iskra') { const el = document.getElementById('iskra'); el.textContent = iskra(biezacaKarta()); el.hidden = false; b.textContent = 'Losuj jeszcze raz'; }
   else if (a === 'eksport') {
     const url = URL.createObjectURL(new Blob([JSON.stringify(stan, null, 2)], { type: 'application/json' }));
     Object.assign(document.createElement('a'), { href: url, download: `zderzeniownik_kopia_${dataISO()}.json` }).click();
     URL.revokeObjectURL(url);
   } else if (a === 'reset' && confirm('Na pewno usunąć cały postęp, zderzenia i własne pojęcia z tej przeglądarki? Tego nie da się cofnąć.')) {
-    stan = { postep: {}, wlasne: [], dni: [] };
+    stan = pustyStan();
+    biezaca = null;
+    ostatnio = '';
     zapisz();
     render(komunikat('ok', 'Postęp usunięty.'));
   }
@@ -393,7 +366,6 @@ $app.addEventListener('click', (e) => {
 $app.addEventListener('submit', (e) => {
   e.preventDefault();
   const f = Object.fromEntries(new FormData(e.target).entries());
-  if (e.target.id === 'form-sesja') zacznijSesje(f.rozdzial, +f.limit || 0, +f.nowe || 0);
   if (e.target.id === 'form-dodaj') {
     const k = { rozdzial: f.rozdzial.trim(), temat: f.temat.trim(), fakt: f.fakt.trim() };
     if (!k.rozdzial || !k.temat || !k.fakt) return render(komunikat('danger', 'Uzupełnij rozdział, temat i fakt.'));
@@ -417,6 +389,7 @@ $app.addEventListener('input', (e) => {
 });
 
 $app.addEventListener('change', async (e) => {
+  if (e.target.id === 'mnemonik') return zapiszZderzenie(e.target.value);
   if (e.target.id !== 'plik-importu' || !e.target.files[0]) return;
   try {
     const n = importuj(JSON.parse(await e.target.files[0].text()));
@@ -427,13 +400,14 @@ $app.addEventListener('change', async (e) => {
 });
 
 document.addEventListener('keydown', (e) => {
-  if (!sesja || !location.hash.startsWith('#/karta') || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (!naPulpicie() || !biezaca || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
   if (['TEXTAREA', 'INPUT', 'SELECT'].includes(e.target.tagName)) return;
   if (e.key === ' ' || e.key === 'Enter') {
     // na przycisku spacja/Enter i tak wywoła jego kliknięcie — nie dubluj akcji
-    if (['BUTTON', 'A'].includes(e.target.tagName)) return;
-    if (sesja.faza === 'nauka' || sesja.faza === 'test') { e.preventDefault(); sesja.faza = sesja.faza === 'nauka' ? 'test' : 'reveal'; render(); }
-  } else if (sesja.faza === 'reveal' && ['1', '2', '3', '4'].includes(e.key)) {
+    if (['BUTTON', 'A', 'SUMMARY'].includes(e.target.tagName) || biezaca.faza === 'fakt') return;
+    e.preventDefault();
+    if (biezaca.faza === 'nauka') dalej(); else odslon();
+  } else if (biezaca.faza === 'fakt' && ['1', '2', '3', '4'].includes(e.key)) {
     ocen(+e.key);
   }
 });
