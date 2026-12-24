@@ -108,8 +108,8 @@ function faktHTML(fakt) {
   return czesci.length === 1 ? `<p>${czesci[0]}</p>` : `<ul>${czesci.map((c) => `<li>${c}</li>`).join('')}</ul>`;
 }
 
-// $…$ to LaTeX (KaTeX z index.html), reszta linii to zwykły tekst
-const wzory = (linia) => linia.split('$').map((c, i) => (i % 2 ? katex.renderToString(`\\displaystyle ${c}`, { throwOnError: false }) : proza(c))).join('');
+// $…$ to LaTeX (KaTeX z index.html), reszta linii to zwykły tekst; bez KaTeX-a zostaje surowy zapis, żeby karta działała
+const wzory = (linia) => linia.split('$').map((c, i) => (i % 2 && window.katex ? katex.renderToString(`\\displaystyle ${c}`, { throwOnError: false }) : proza(c))).join('');
 
 // przykład: ze wzorami — każda linia osobno; wielolinijkowy bez wzorów to kod, zostaje z odstępami jak w edytorze
 function przykladHTML(p) {

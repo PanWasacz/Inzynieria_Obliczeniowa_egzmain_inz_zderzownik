@@ -1334,7 +1334,7 @@
     "temat": "MRS (różnice skończone)",
     "fakt": "zastępuje pochodne w równaniu ilorazami różnicowymi na siatce punktów",
     "teoria": "Najprostsza metoda dla równań cząstkowych: różnica w przód ma błąd O(h), centralna O(h²). Kłopotliwa przy skomplikowanych kształtach.",
-    "przyklad": "$f(x) = x^2, \\quad x = 1, \\quad h = 0{,}1$\nw przód:\n$\\dfrac{f(x+h) - f(x)}{h} = \\dfrac{1{,}21 - 1}{0{,}1} = 2{,}1$\ncentralnie:\n$\\dfrac{f(x+h) - f(x-h)}{2h} = \\dfrac{1{,}21 - 0{,}81}{0{,}2} = 2$\ndokładnie: $f'(1) = 2$\nZastosowanie: temperatura w płaskiej ścianie."
+    "przyklad": "$f(x) = x^2, \\quad x = 1, \\quad h = 0{,}1$\nw przód:\n$\\dfrac{f(x+h) - f(x)}{h} = \\dfrac{1{,}21 - 1}{0{,}1} = 2{,}1$\ncentralnie:\n$f'(x) \\approx \\dfrac{f(x+h) - f(x-h)}{2h}$\n$\\dfrac{1{,}21 - 0{,}81}{0{,}2} = 2$\ndokładnie: $f'(1) = 2$\nZastosowanie: temperatura w płaskiej ścianie."
   },
   {
     "rozdzial": "12. Modelowanie matematyczne",
