@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+import katex from '../strona/katex/katex.min.js';
 import { nastepnyStan, STAN_POCZATKOWY, dodajDni, passa, UMIEM, wynikOceny, nastepnaKarta } from '../strona/srs.js';
 
 const sekwencje = [[3, 3, 3, 3, 3], [4, 4, 4, 4], [1, 3, 2, 4, 3, 1, 3], [2, 2, 2, 2, 2, 2], [3, 1, 1, 1, 4]];
@@ -49,6 +50,14 @@ assert.equal(wynikOceny(um, 3, '2026-12-25').interval, 53);
 // bank: każda karta ma komplet pól, a para rozdział|temat (klucz postępu) się nie powtarza
 const bank = JSON.parse(readFileSync('data/koncepty.json', 'utf-8'));
 for (const k of bank) for (const p of ['rozdzial', 'temat', 'fakt', 'teoria', 'przyklad']) assert.ok(k[p]?.trim(), `${k.temat}: brak pola ${p}`);
+// wzory w przykładach: $ w parach i poprawny LaTeX
+for (const k of bank) {
+  for (const linia of k.przyklad.split('\n')) {
+    const czesci = linia.split('$');
+    assert.ok(czesci.length % 2, `${k.temat}: niesparowany $`);
+    czesci.forEach((c, i) => { if (i % 2) katex.renderToString(c, { throwOnError: true, strict: 'error' }); });
+  }
+}
 assert.equal(new Set(bank.map((k) => `${k.rozdzial}|${k.temat}`)).size, bank.length);
 
 // nastepnaKarta: pora wrócić → zaległe → nowe → powrót przed czasem → koniec

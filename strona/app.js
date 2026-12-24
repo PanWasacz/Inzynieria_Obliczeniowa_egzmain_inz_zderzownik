@@ -108,11 +108,17 @@ function faktHTML(fakt) {
   return czesci.length === 1 ? `<p>${czesci[0]}</p>` : `<ul>${czesci.map((c) => `<li>${c}</li>`).join('')}</ul>`;
 }
 
-// przykład wielolinijkowy to kod albo rachunek — zostaje z odstępami, jak w edytorze
+// $…$ to LaTeX (KaTeX z index.html), reszta linii to zwykły tekst
+const wzory = (linia) => linia.split('$').map((c, i) => (i % 2 ? katex.renderToString(`\\displaystyle ${c}`, { throwOnError: false }) : proza(c))).join('');
+
+// przykład: ze wzorami — każda linia osobno; wielolinijkowy bez wzorów to kod, zostaje z odstępami jak w edytorze
+function przykladHTML(p) {
+  if (p.includes('$')) return `<div class="wzory">${p.split('\n').map((l) => `<p>${wzory(l)}</p>`).join('')}</div>`;
+  return p.includes('\n') ? `<pre>${esc(p)}</pre>` : `<p>${proza(p)}</p>`;
+}
 function teoriaHTML({ teoria, przyklad }) {
-  const przykladHTML = przyklad?.includes('\n') ? `<pre>${esc(przyklad)}</pre>` : `<p>${proza(przyklad)}</p>`;
   return (teoria ? `<div class="etykieta">O co chodzi</div><p>${proza(teoria)}</p>` : '')
-    + (przyklad ? `<div class="etykieta">Przykład</div>${przykladHTML}` : '');
+    + (przyklad ? `<div class="etykieta">Przykład</div>${przykladHTML(przyklad)}` : '');
 }
 
 function kiedyWroci({ powrot, due }) {

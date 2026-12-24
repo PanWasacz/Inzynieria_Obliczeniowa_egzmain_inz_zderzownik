@@ -11,7 +11,7 @@
     "temat": "Metoda dziel i zwyciężaj",
     "fakt": "dzieli problem na niezależne podproblemy tego samego typu i scala częściowe rozwiązania",
     "teoria": "Trzy kroki: podziel, rozwiąż rekurencyjnie, połącz. Opłaca się, gdy łączenie jest tanie. Gdy podproblemy się powtarzają, lepsze jest programowanie dynamiczne.",
-    "przyklad": "Merge sort: T(n) = 2T(n/2) + O(n), czyli O(n log n). Inne: quicksort, wyszukiwanie binarne, szybkie potęgowanie, FFT."
+    "przyklad": "Merge sort: dwie połówki i scalenie\n$T(n) = 2\\,T\\!\\left(\\tfrac{n}{2}\\right) + O(n)$\n$T(n) = O(n \\log n)$\nInne: quicksort, wyszukiwanie binarne, szybkie potęgowanie, FFT."
   },
   {
     "rozdzial": "1. Podstawy informatyki",
@@ -25,35 +25,35 @@
     "temat": "Złożoność O(log n)",
     "fakt": "typowa dla wyszukiwania binarnego - za każdym krokiem problem maleje o połowę",
     "teoria": "Pojawia się, gdy każdy krok odrzuca stałą część danych. Dlatego nawet ogromne dane wymagają niewielu kroków.",
-    "przyklad": "Milion posortowanych elementów: wyszukiwanie binarne potrzebuje ok. 20 porównań, liniowe nawet miliona. Podobnie operacje na drzewie AVL."
+    "przyklad": "Milion posortowanych elementów, wyszukiwanie binarne:\n$\\log_2 10^6 \\approx 20$ porównań\nLiniowe: nawet milion. Podobnie szybkie są operacje na drzewie AVL."
   },
   {
     "rozdzial": "1. Podstawy informatyki",
     "temat": "Złożoność O(n!)",
     "fakt": "przegląd wszystkich permutacji, np. problem komiwojażera",
     "teoria": "Rośnie szybciej niż wykładnicza, więc pełny przegląd działa tylko dla kilkunastu elementów. Dla większych danych używa się programowania dynamicznego albo heurystyk.",
-    "przyklad": "10! ≈ 3,6 mln, ale 20! ≈ 2,4·10¹⁸. Komiwojażera z 50 miastami rozwiązuje się np. algorytmem genetycznym lub metodą 2-opt."
+    "przyklad": "$10! \\approx 3{,}6 \\cdot 10^{6}$\n$20! \\approx 2{,}4 \\cdot 10^{18}$\nKomiwojażera z 50 miastami rozwiązuje się np. algorytmem genetycznym lub metodą 2-opt."
   },
   {
     "rozdzial": "1. Podstawy informatyki",
     "temat": "Notacje O, Ω, Θ — UWAGA korekta",
     "fakt": "to granice wzrostu funkcji (górna/dolna/dokładna) - to NIE są synonimy best/average/worst case!",
     "teoria": "Służą do porównywania algorytmów niezależnie od komputera. Dowolny przypadek (najlepszy, średni, najgorszy) można opisać każdą z tych notacji.",
-    "przyklad": "3n² + 5n + 7 = Θ(n²): stałe i mniejsze składniki pomijamy. Sortowanie przez wstawianie: najlepszy przypadek Θ(n), najgorszy Θ(n²)."
+    "przyklad": "$3n^2 + 5n + 7 = \\Theta(n^2)$\nStałe i mniejsze składniki pomijamy.\nSortowanie przez wstawianie:\nnajlepszy przypadek $\\Theta(n)$, najgorszy $\\Theta(n^2)$"
   },
   {
     "rozdzial": "1. Podstawy informatyki",
     "temat": "Bit i bajt",
     "fakt": "bit to najmniejsza jednostka informacji cyfrowej; 8 bitów = 1 bajt",
     "teoria": "Jeden bit rozróżnia 2 stany, n bitów rozróżnia 2ⁿ. Stąd biorą się zakresy typów, liczba adresów i liczba kolorów.",
-    "przyklad": "1 bajt = 2⁸ = 256 wartości (0-255). Port ma 16 bitów, więc jest 65 536 portów."
+    "przyklad": "1 bajt: $2^8 = 256$ wartości ($0 \\ldots 255$)\nPort ma 16 bitów: $2^{16} = 65\\,536$ portów"
   },
   {
     "rozdzial": "1. Podstawy informatyki",
     "temat": "Entropia informacyjna",
     "fakt": "średnia ilość informacji na symbol źródła (Shannon), w bitach; największa, gdy symbole są jednakowo prawdopodobne; entropia zerowa = źródło w pełni przewidywalne; to dolna granica średniej długości kodu bezstratnego",
     "teoria": "Mówi, jak bardzo dane da się skompresować. Wzór: H = −Σ pᵢ·log₂ pᵢ. Dane losowe mają wysoką entropię i prawie się nie kompresują.",
-    "przyklad": "Uczciwa moneta: H = 1 bit na rzut. Moneta 90/10: H ≈ 0,47 bita, więc wyniki dałoby się zapisać o ponad połowę krócej."
+    "przyklad": "$H = -\\sum_i p_i \\log_2 p_i$\nUczciwa moneta:\n$H = -2 \\cdot \\tfrac12 \\log_2 \\tfrac12 = 1$ bit\nMoneta 90/10:\n$H = -0{,}9\\log_2 0{,}9 - 0{,}1\\log_2 0{,}1$\n$H \\approx 0{,}47$ bita na rzut\nWyniki drugiej monety dałoby się zapisać o ponad połowę krócej."
   },
   {
     "rozdzial": "1. Podstawy informatyki",
@@ -67,7 +67,7 @@
     "temat": "System szesnastkowy",
     "fakt": "podstawa 16, cyfry 0-9 oraz A-F",
     "teoria": "Skrócony zapis binarny: jedna cyfra to dokładnie 4 bity, bajt to 2 cyfry. Używany do adresów pamięci, kolorów i adresów MAC.",
-    "przyklad": "1010 1111₂ = AF₁₆ = 10·16 + 15 = 175. Kolor #FF0000 to czerwony: R = 255, G = 0, B = 0."
+    "przyklad": "$1010\\,1111_2 = \\mathrm{AF}_{16}$\n$\\mathrm{AF}_{16} = 10 \\cdot 16 + 15 = 175$\nKolor #FF0000 to czerwony: R = 255, G = 0, B = 0."
   },
   {
     "rozdzial": "1. Podstawy informatyki",
@@ -109,7 +109,7 @@
     "temat": "Prawa De Morgana i implikacja",
     "fakt": "¬(p ∧ q) = ¬p ∨ ¬q; ¬(p ∨ q) = ¬p ∧ ¬q; implikacja p ⇒ q jest fałszywa TYLKO dla 1 ⇒ 0 i równa się ¬p ∨ q; kontrapozycja: p ⇒ q znaczy to samo co ¬q ⇒ ¬p",
     "teoria": "Służą do upraszczania warunków w kodzie i układów logicznych. Formuła zawsze prawdziwa to tautologia. Dla kwantyfikatorów: „nie każdy” = „istnieje taki, który nie”.",
-    "przyklad": "!(a > 0 && b > 0) to to samo co a <= 0 || b <= 0. „Jeśli pada, jest mokro” = „jeśli nie jest mokro, to nie pada”."
+    "przyklad": "$\\neg(a > 0 \\land b > 0)$\n$\\equiv\\; a \\le 0 \\lor b \\le 0$\n„Jeśli pada, jest mokro” = „jeśli nie jest mokro, to nie pada”:\n$(p \\Rightarrow q) \\equiv (\\neg q \\Rightarrow \\neg p)$"
   },
   {
     "rozdzial": "1. Podstawy informatyki",
@@ -123,21 +123,21 @@
     "temat": "Kombinatoryka: permutacje, wariacje, kombinacje",
     "fakt": "permutacje (ustawienia n elementów): n!; wariacje bez powtórzeń (kolejność ważna): n!/(n−k)!; wariacje z powtórzeniami: nᵏ; kombinacje (kolejność nieważna): n!/(k!(n−k)!)",
     "teoria": "Zadaj dwa pytania: czy kolejność ma znaczenie i czy elementy mogą się powtarzać. Potrzebne w prawdopodobieństwie i do szacowania złożoności.",
-    "przyklad": "PIN 4-cyfrowy: 10⁴ = 10 000. Podium z 8 biegaczy: 8·7·6 = 336. Lotto 6 z 49: 13 983 816 kombinacji."
+    "przyklad": "PIN 4-cyfrowy: $10^4 = 10\\,000$\nPodium z 8 biegaczy: $8 \\cdot 7 \\cdot 6 = 336$\nLotto 6 z 49: $\\binom{49}{6} = 13\\,983\\,816$"
   },
   {
     "rozdzial": "1. Podstawy informatyki",
     "temat": "Kodowanie Huffmana",
     "fakt": "optymalny kod prefiksowy: częste symbole dostają krótkie kody, rzadkie długie; algorytm zachłanny łączy w drzewo dwa najrzadsze symbole, aż zostanie jeden korzeń; prefiksowy = żaden kod nie jest początkiem innego",
     "teoria": "Kompresja bezstratna, element ZIP, PNG i JPEG. Dzięki prefiksowości nie potrzeba separatorów między symbolami.",
-    "przyklad": "Tekst AAAABBC: A → 0, B → 10, C → 11. Razem 4·1 + 2·2 + 1·2 = 10 bitów zamiast 56 w ASCII (7 znaków po 8 bitów)."
+    "przyklad": "Tekst AAAABBC: A → 0, B → 10, C → 11\nHuffman: $4 \\cdot 1 + 2 \\cdot 2 + 1 \\cdot 2 = 10$ bitów\nZwykły zapis: $7 \\cdot 8 = 56$ bitów"
   },
   {
     "rozdzial": "1. Podstawy informatyki",
     "temat": "Wykrywanie i korekcja błędów",
     "fakt": "nadmiarowe bity pozwalają zauważyć lub naprawić błąd transmisji; kod o minimalnej odległości Hamminga d wykrywa d−1 błędów i koryguje ⌊(d−1)/2⌋; wykrywanie: bit parzystości, CRC; korekcja: kod Hamminga",
     "teoria": "Odległość Hamminga to liczba pozycji, na których różnią się dwa słowa. Kompresja usuwa nadmiar, a kodowanie kanałowe celowo go dodaje.",
-    "przyklad": "Potrajanie bitów: 1 wysyłamy jako 111. Odebrane 101 to na pewno błąd, a głosowanie większości daje 1. Tu d = 3: wykrywa 2 błędy, naprawia 1. CRC chroni ramki Ethernet."
+    "przyklad": "Potrajanie bitów: 1 wysyłamy jako 111.\nOdebrane 101 to na pewno błąd, a głosowanie większości daje 1.\nOdległość kodu: $d = 3$\nwykrywa $d - 1 = 2$ błędy\nnaprawia $\\left\\lfloor \\tfrac{d-1}{2} \\right\\rfloor = 1$ błąd"
   },
   {
     "rozdzial": "2. Podstawy programowania",
@@ -263,7 +263,7 @@
     "temat": "Cache hit vs cache miss",
     "fakt": "hit = dane są w cache; miss = nie ma ich i trzeba sięgnąć do wolniejszej pamięci; dostęp do RAM (~50-100 ns) trwa dziesiątki razy dłużej niż do cache L1/L2 (~1-4 ns)",
     "teoria": "Średni czas dostępu = czas trafienia + odsetek chybień × kara. Dlatego nawet mały spadek trafień mocno spowalnia program. Chybienia: obowiązkowe, z braku miejsca, konfliktowe.",
-    "przyklad": "Trafienie 1 ns, kara 100 ns. Przy 1% chybień średnio 2 ns, przy 10% już 11 ns - ponad 5 razy wolniej."
+    "przyklad": "Trafienie 1 ns, kara 100 ns:\n$t = t_{\\mathrm{hit}} + m \\cdot t_{\\mathrm{kara}}$\n1% chybień: $t = 1 + 0{,}01 \\cdot 100 = 2$ ns\n10% chybień: $t = 1 + 0{,}1 \\cdot 100 = 11$ ns\nPonad 5 razy wolniej."
   },
   {
     "rozdzial": "3. Architektury komputerów",
@@ -277,7 +277,7 @@
     "temat": "Pipelining (potokowanie)",
     "fakt": "nakładanie faz fetch/decode/execute/mem/writeback wielu instrukcji jednocześnie",
     "teoria": "Zwiększa przepustowość, ale nie skraca pojedynczego rozkazu. Psują go hazardy: danych (potrzebny wynik poprzednika), sterowania (skoki) i zasobów.",
-    "przyklad": "Potok 5-etapowy: 5 rozkazów w 9 taktach zamiast 25. To jak pralnia: gdy jedno pranie się suszy, drugie już się pierze."
+    "przyklad": "Potok $k = 5$ etapów, $n = 5$ rozkazów:\nbez potoku: $n \\cdot k = 25$ taktów\nz potokiem: $k + n - 1 = 9$ taktów\nTo jak pralnia: gdy jedno pranie się suszy, drugie już się pierze."
   },
   {
     "rozdzial": "3. Architektury komputerów",
@@ -291,7 +291,7 @@
     "temat": "TLB",
     "fakt": "cache tłumaczeń adresów wirtualnych na fizyczne, przyspiesza działanie MMU",
     "teoria": "Bez TLB każdy dostęp do pamięci wymagałby dodatkowego odczytu tablicy stron. Średni czas: h·(t_TLB + t_m) + (1−h)·(t_TLB + 2·t_m).",
-    "przyklad": "TLB 1 ns, RAM 100 ns, trafienia 90%: 0,9·101 + 0,1·201 = 111 ns, zamiast 200 ns bez TLB."
+    "przyklad": "TLB 1 ns, RAM 100 ns, trafienia $h = 0{,}9$:\ntrafienie: $1 + 100 = 101$ ns\nchybienie: $1 + 2 \\cdot 100 = 201$ ns\n$t = 0{,}9 \\cdot 101 + 0{,}1 \\cdot 201 = 111$ ns\nBez TLB: $2 \\cdot 100 = 200$ ns"
   },
   {
     "rozdzial": "3. Architektury komputerów",
@@ -305,14 +305,14 @@
     "temat": "Układy kombinacyjne vs sekwencyjne",
     "fakt": "kombinacyjne: wyjście zależy tylko od bieżących wejść (bramki, sumator, multiplekser); sekwencyjne: zależy też od zapamiętanego stanu (przerzutniki, rejestry, liczniki)",
     "teoria": "Procesor łączy oba: ALU jest kombinacyjna, a rejestry sekwencyjne i taktowane zegarem. Z samych bramek NAND da się zbudować każdą funkcję logiczną.",
-    "przyklad": "Półsumator: S = a XOR b, C = a AND b, więc 1 + 1 daje S = 0, C = 1, czyli 10₂. Licznik kroków w zegarku jest sekwencyjny, bo pamięta poprzednią wartość."
+    "przyklad": "Półsumator (kombinacyjny):\n$S = a \\oplus b, \\quad C = a \\land b$\n$1 + 1$ daje $S = 0,\\ C = 1$, czyli $10_2$\nLicznik kroków w zegarku jest sekwencyjny, bo pamięta poprzednią wartość."
   },
   {
     "rozdzial": "3. Architektury komputerów",
     "temat": "Cykl rozkazowy",
     "fakt": "pobranie (fetch) spod adresu w PC; dekodowanie; wykonanie w ALU; dostęp do pamięci; zapis wyniku do rejestru (write-back)",
     "teoria": "Procesor powtarza to bez przerwy, w rytm zegara. Czas programu = liczba rozkazów × CPI × czas taktu, gdzie CPI to średnia liczba taktów na rozkaz.",
-    "przyklad": "ADD R1, R2, R3: pobierz rozkaz, rozpoznaj dodawanie, odczytaj R2 i R3, dodaj, zapisz R1. Miliard rozkazów przy CPI = 1,5 i zegarze 3 GHz to 0,5 s."
+    "przyklad": "ADD R1, R2, R3: pobierz rozkaz, rozpoznaj dodawanie, odczytaj R2 i R3, dodaj, zapisz R1.\nMiliard rozkazów, CPI = 1,5, zegar 3 GHz:\n$t = \\dfrac{10^9 \\cdot 1{,}5}{3 \\cdot 10^9} = 0{,}5$ s"
   },
   {
     "rozdzial": "3. Architektury komputerów",
@@ -354,28 +354,28 @@
     "temat": "Algorytm Kruskala",
     "fakt": "zachłanny; sortuje krawędzie rosnąco i dodaje je, jeśli nie tworzą cyklu (buduje MST)",
     "teoria": "MST łączy wszystkie wierzchołki najtaniej - np. sieć kabli, dróg, wodociągów. Cykle wykrywa struktura zbiorów rozłącznych (union-find). Koszt O(E log E), dobry dla grafów rzadkich.",
-    "przyklad": "Krawędzie: AB=1, BC=2, AC=3, CD=4. Bierzemy AB i BC, AC odrzucamy (cykl), bierzemy CD. Razem 7."
+    "przyklad": "Krawędzie: AB = 1, BC = 2, AC = 3, CD = 4\nAB (1): bierzemy\nBC (2): bierzemy\nAC (3): odrzucamy, bo tworzy cykl\nCD (4): bierzemy\nKoszt MST: $1 + 2 + 4 = 7$"
   },
   {
     "rozdzial": "4. Algorytmy i struktury danych",
     "temat": "Algorytm Prima",
     "fakt": "rozrasta jedno drzewo od węzła startowego, zawsze dodając najtańszą krawędź na granicy drzewa",
     "teoria": "Daje to samo co Kruskal (MST), ale przez cały czas buduje jedno spójne drzewo. Z kopcem O(E log V), dobry dla grafów gęstych.",
-    "przyklad": "Krawędzie AB=1, BC=2, AC=3, CD=4, start z A: dołączamy B (1), potem C (2, bo AC kosztuje 3), na końcu D (4). Razem 7."
+    "przyklad": "Krawędzie: AB = 1, BC = 2, AC = 3, CD = 4, start z A\ndołączamy B kosztem 1\ndołączamy C kosztem 2 (bo AC kosztuje 3)\ndołączamy D kosztem 4\nKoszt MST: $1 + 2 + 4 = 7$"
   },
   {
     "rozdzial": "4. Algorytmy i struktury danych",
     "temat": "Algorytm Dijkstry",
     "fakt": "najkrótsze ścieżki z jednego źródła - WYMAGA nieujemnych wag krawędzi",
     "teoria": "Nawigacja, routing (OSPF), gry. Zawsze zatwierdza najbliższy nieodwiedzony wierzchołek i poprawia (relaksuje) odległości sąsiadów. Z kopcem O((V+E) log V).",
-    "przyklad": "A→B = 4, A→C = 1, C→B = 2. Start: B=4, C=1. Zatwierdzamy C i poprawiamy B na 1+2 = 3. Najkrótsza droga do B to A→C→B."
+    "przyklad": "Krawędzie:\n$A \\xrightarrow{4} B, \\quad A \\xrightarrow{1} C, \\quad C \\xrightarrow{2} B$\nstart: $d(B) = 4, \\quad d(C) = 1$\nzatwierdzamy C, bo ma najmniej\n$d(B) = \\min(4,\\ 1 + 2) = 3$\nNajkrótsza droga: $A \\to C \\to B$"
   },
   {
     "rozdzial": "4. Algorytmy i struktury danych",
     "temat": "Algorytm Forda-Bellmana — UWAGA korekta",
     "fakt": "najkrótsze ścieżki z jednego źródła także przy ujemnych wagach krawędzi, ale BEZ ujemnych CYKLI (nie: bez cykli w ogóle); ujemny cykl osiągalny ze źródła potrafi wykryć; złożoność O(V·E)",
     "teoria": "Relaksuje wszystkie krawędzie V−1 razy. Jeśli w kolejnym przebiegu coś się jeszcze poprawia, istnieje ujemny cykl. Wolniejszy od Dijkstry, ale ogólniejszy; na nim opiera się protokół RIP.",
-    "przyklad": "A→B = 1, A→C = 2, C→B = −2. Dijkstra od razu zatwierdzi B = 1 i się pomyli, Bellman-Ford znajdzie B = 0."
+    "przyklad": "Krawędzie:\n$A \\xrightarrow{1} B, \\quad A \\xrightarrow{2} C, \\quad C \\xrightarrow{-2} B$\nDijkstra od razu zatwierdza $d(B) = 1$ i się myli\nBellman-Ford:\n$d(B) = \\min(1,\\ 2 - 2) = 0$"
   },
   {
     "rozdzial": "4. Algorytmy i struktury danych",
@@ -417,7 +417,7 @@
     "temat": "Tablica mieszająca (hash table)",
     "fakt": "funkcja skrótu zamienia klucz na indeks; wyszukiwanie średnio O(1), pesymistycznie O(n); kolizje rozwiązuje się listami lub adresowaniem otwartym",
     "teoria": "Najszybszy sposób szukania po kluczu, ale bez porządku elementów. Po zapełnieniu powyżej progu tablica jest powiększana i przeliczana (rehashing).",
-    "przyklad": "h(k) = k mod 7: klucz 15 → 1, klucz 22 → 1, czyli kolizja, więc oba trafiają na listę w komórce 1 (tak robi zwykle std::unordered_map). Przy adresowaniu otwartym 22 szuka innej wolnej komórki - tak działa dict w Pythonie."
+    "przyklad": "$h(k) = k \\bmod 7$\n$h(15) = 1, \\quad h(22) = 1$ - kolizja\nListy: oba klucze trafiają na listę w komórce 1 (tak robi zwykle std::unordered_map).\nAdresowanie otwarte: 22 szuka innej wolnej komórki (tak działa dict w Pythonie)."
   },
   {
     "rozdzial": "4. Algorytmy i struktury danych",
@@ -452,14 +452,14 @@
     "temat": "Problem plecakowy",
     "fakt": "wybór przedmiotów o największej wartości przy limicie wagi; ciągły (można dzielić): zachłannie według wartość/waga, optymalnie; dyskretny 0/1: programowanie dynamiczne O(n·W), problem NP-trudny",
     "teoria": "Klasyczny przykład, że mała zmiana zadania zmienia dobór metody. Model dla budżetu, załadunku i przydziału zasobów.",
-    "przyklad": "Limit 10 kg, przedmioty: A (6 kg, 60 zł), B (5 kg, 45 zł), C (5 kg, 45 zł). Zachłannie: A = 60 zł i nic więcej nie wejdzie. Optymalnie: B + C = 90 zł."
+    "przyklad": "Limit 10 kg: A (6 kg, 60 zł), B (5 kg, 45 zł), C (5 kg, 45 zł)\nZachłannie: A, $6$ kg, razem $60$ zł, nic więcej nie wejdzie\nOptymalnie: B + C, $5 + 5 = 10$ kg\n$45 + 45 = 90$ zł"
   },
   {
     "rozdzial": "5. Systemy operacyjne",
     "temat": "Stronicowanie",
     "fakt": "pamięć logiczna podzielona na strony, a fizyczna na ramki tej samej wielkości, powiązane tablicą stron; eliminuje fragmentację zewnętrzną, ale wprowadza wewnętrzną",
     "teoria": "Program widzi ciągłą pamięć, choć ramki są rozrzucone. Pozwala chronić procesy przed sobą i wymieniać strony z dyskiem. Adres = numer strony + przesunięcie.",
-    "przyklad": "Strony 4 KB, adres 8200 = strona 2, przesunięcie 8. Jeśli strona 2 leży w ramce 5, adres fizyczny = 5·4096 + 8 = 20488."
+    "przyklad": "Strony 4 KB, adres logiczny 8200:\n$8200 = 2 \\cdot 4096 + 8$\nczyli strona 2, przesunięcie 8\nStrona 2 leży w ramce 5, więc adres fizyczny:\n$5 \\cdot 4096 + 8 = 20\\,488$"
   },
   {
     "rozdzial": "5. Systemy operacyjne",
@@ -473,14 +473,14 @@
     "temat": "Planowanie FCFS",
     "fakt": "pierwszy zgłoszony - pierwszy obsłużony; niewywłaszczający; powoduje efekt konwoju",
     "teoria": "Zwykła kolejka FIFO: prosta i bez zbędnych przełączeń, ale zła dla systemów interaktywnych. Dobra dla zadań wsadowych.",
-    "przyklad": "P1 = 24 ms, P2 = 3, P3 = 3: czekają 0, 24 i 27 ms, średnio 17. Gdyby P1 był ostatni: 0, 3, 6, średnio tylko 3 ms."
+    "przyklad": "$P_1 = 24,\\ P_2 = 3,\\ P_3 = 3$ ms\nKolejność $P_1, P_2, P_3$:\n$\\dfrac{0 + 24 + 27}{3} = 17$ ms\nKolejność $P_2, P_3, P_1$:\n$\\dfrac{0 + 3 + 6}{3} = 3$ ms\nTo jest efekt konwoju: jedno długie zadanie blokuje resztę."
   },
   {
     "rozdzial": "5. Systemy operacyjne",
     "temat": "Planowanie SJF",
     "fakt": "najpierw najkrótsze zadanie; DOWIEDZIONO, że minimalizuje ŚREDNI czas oczekiwania, gdy wszystkie zadania są dostępne jednocześnie (nie jest \"optymalne\" pod każdym względem); problemy: długości zadania nie znamy z góry, długie zadania mogą być głodzone",
     "teoria": "Długość następnej fazy szacuje się średnią wykładniczą z poprzednich: τₙ₊₁ = α·tₙ + (1−α)·τₙ. Wersja wywłaszczająca to SRTF. Głodzeniu zapobiega postarzanie (rosnący priorytet).",
-    "przyklad": "Zadania 6, 3, 8, 7 ms: kolejność 3, 6, 7, 8, oczekiwania 0, 3, 9, 16, średnio 7 ms. FCFS dałby 8 ms."
+    "przyklad": "Zadania 6, 3, 8, 7 ms\nSJF (3, 6, 7, 8):\n$\\dfrac{0 + 3 + 9 + 16}{4} = 7$ ms\nFCFS (6, 3, 8, 7):\n$\\dfrac{0 + 6 + 9 + 17}{4} = 8$ ms"
   },
   {
     "rozdzial": "5. Systemy operacyjne",
@@ -1054,7 +1054,7 @@
     "temat": "Maska podsieci",
     "fakt": "określa, która część adresu IP to sieć, a która to host",
     "teoria": "Adres sieci = IP AND maska. Host po masce poznaje, czy cel jest w jego sieci, czy trzeba wysłać pakiet do bramy. Hostów jest 2^(32−n) − 2.",
-    "przyklad": "172.16.200.77/20: maska 255.255.240.0, sieć 172.16.192.0, rozgłoszeniowy 172.16.207.255, hostów 4094. Dla /24: 254 hosty, dla /26: 62."
+    "przyklad": "172.16.200.77/20: maska 255.255.240.0\ntrzeci bajt: $200 \\land 240 = 192$\nsieć 172.16.192.0\nrozgłoszeniowy 172.16.207.255\nhosty: $2^{32-20} - 2 = 4094$\nDla /24: $2^8 - 2 = 254$\nDla /26: $2^6 - 2 = 62$"
   },
   {
     "rozdzial": "9. Sieci komputerowe",
@@ -1117,112 +1117,112 @@
     "temat": "Interpolacja Lagrange'a",
     "fakt": "wielomian przechodzący dokładnie przez zadane punkty - trzeba liczyć od nowa po dodaniu węzła",
     "teoria": "Każdy węzeł ma wielomian bazowy równy 1 w tym węźle i 0 w pozostałych. Wygodna, gdy te same węzły służą wielu zestawom danych, np. funkcje kształtu w MES.",
-    "przyklad": "Punkty (0,1), (1,2), (2,5) → wielomian x² + 1, więc w x = 1,5 wynosi 3,25. Dwa punkty dają zwykłą prostą."
+    "przyklad": "Punkty $(0;\\,1),\\ (1;\\,2),\\ (2;\\,5)$\n$L_0 = \\dfrac{(x-1)(x-2)}{2}$\n$L_1 = -x(x-2)$\n$L_2 = \\dfrac{x(x-1)}{2}$\n$W(x) = 1 \\cdot L_0 + 2 \\cdot L_1 + 5 \\cdot L_2$\n$W(x) = x^2 + 1$\n$W(1{,}5) = 3{,}25$"
   },
   {
     "rozdzial": "10. Metody numeryczne",
     "temat": "Interpolacja Newtona",
     "fakt": "pozwala dodawać kolejne węzły bez przeliczania wszystkiego (ilorazy różnicowe)",
     "teoria": "To ten sam wielomian co u Lagrange'a, tylko inaczej zapisany. Wartość liczy się tanio schematem Hornera.",
-    "przyklad": "Punkty (0,1), (1,2), (2,5): ilorazy 1, potem 3, a drugiego rzędu (3−1)/2 = 1. Wynik: 1 + 1·x + 1·x(x−1) = x² + 1. Nowy punkt dodaje tylko kolejny składnik."
+    "przyklad": "Punkty $(0;\\,1),\\ (1;\\,2),\\ (2;\\,5)$\nilorazy 1. rzędu:\n$\\dfrac{2-1}{1-0} = 1, \\quad \\dfrac{5-2}{2-1} = 3$\niloraz 2. rzędu: $\\dfrac{3-1}{2-0} = 1$\n$W(x) = 1 + 1 \\cdot x + 1 \\cdot x(x-1)$\n$W(x) = x^2 + 1$\nNowy punkt dodaje tylko kolejny składnik."
   },
   {
     "rozdzial": "10. Metody numeryczne",
     "temat": "Metoda najmniejszych kwadratów",
     "fakt": "minimalizuje sumę kwadratów odchyleń między danymi a funkcją aproksymującą",
     "teoria": "Kwadraty sprawiają, że odchylenia się nie znoszą, a duże błędy ważą więcej. Warunek minimum daje układ równań normalnych. Wrażliwa na punkty odstające.",
-    "przyklad": "Punkty (1,2), (2,3), (3,5) → prosta y ≈ 1,5x + 0,33. Zastosowania: kalibracja czujników, regresja, dopasowanie krzywej umocnienia materiału."
+    "przyklad": "Punkty $(1;\\,2),\\ (2;\\,3),\\ (3;\\,5)$, prosta $y = ax + b$\n$\\bar{x} = 2, \\quad \\bar{y} = \\tfrac{10}{3}$\n$a = \\dfrac{\\sum (x_i - \\bar{x})(y_i - \\bar{y})}{\\sum (x_i - \\bar{x})^2} = \\dfrac{3}{2} = 1{,}5$\n$b = \\bar{y} - a\\bar{x} = \\tfrac{10}{3} - 3 \\approx 0{,}33$\n$y \\approx 1{,}5x + 0{,}33$\nZastosowania: kalibracja czujników, regresja, dopasowanie krzywej umocnienia materiału."
   },
   {
     "rozdzial": "10. Metody numeryczne",
     "temat": "Metoda bisekcji",
     "fakt": "dzieli przedział na pół; wymaga funkcji ciągłej i f(a)*f(b)<0; zawsze zbieżna, ale wolna (liniowo)",
     "teoria": "Szuka miejsca zerowego f(x) = 0, gdy nie da się go wyliczyć wzorem. Nie potrzebuje pochodnej i zawsze działa, więc często lokalizuje pierwiastek, a dokładny wynik daje potem szybszy Newton. Każdy krok zmniejsza błąd 2 razy: ok. 3,3 kroku na cyfrę.",
-    "przyklad": "√2, czyli f(x) = x² − 2 na [1, 2]:\nx = 1,5    f > 0  → [1; 1,5]\nx = 1,25   f < 0  → [1,25; 1,5]\nx = 1,375  f < 0  → [1,375; 1,5]   ... → 1,4142\nW inżynierii: równania stanu, punkt równowagi, temperatura spełniająca bilans."
+    "przyklad": "Szukamy $\\sqrt{2}$: $f(x) = x^2 - 2$ na $[1;\\,2]$\n$x = 1{,}5: \\quad f > 0 \\;\\Rightarrow\\; [1;\\ 1{,}5]$\n$x = 1{,}25: \\quad f < 0 \\;\\Rightarrow\\; [1{,}25;\\ 1{,}5]$\n$x = 1{,}375: \\quad f < 0 \\;\\Rightarrow\\; [1{,}375;\\ 1{,}5]$\n$\\ldots \\to 1{,}4142$\nbłąd po $k$ krokach: $\\le \\dfrac{b-a}{2^{k+1}}$\nW inżynierii: równania stanu, punkt równowagi, temperatura spełniająca bilans."
   },
   {
     "rozdzial": "10. Metody numeryczne",
     "temat": "Metoda Newtona-Raphsona (stycznych)",
     "fakt": "wymaga pochodnej; blisko pierwiastka zbieżność kwadratowa (liczba poprawnych cyfr się podwaja), ale bez dobrego punktu startowego może się rozbiec - w przeciwieństwie do bisekcji",
     "teoria": "Prowadzi styczną i bierze jej przecięcie z osią: x₁ = x₀ − f(x₀)/f'(x₀). Zawodzi, gdy pochodna jest bliska zera albo start jest zły. Dla układów równań zamiast pochodnej jest macierz Jacobiego (nieliniowa MES).",
-    "przyklad": "√2 z f(x) = x² − 2, start 3: 1,833 → 1,462 → 1,415 → 1,4142. Cztery kroki, a bisekcja na taką dokładność potrzebuje kilkunastu."
+    "przyklad": "Szukamy $\\sqrt{2}$:\n$f(x) = x^2 - 2, \\quad f'(x) = 2x$\n$x_{n+1} = x_n - \\dfrac{x_n^2 - 2}{2x_n}$\n$x_0 = 3$\n$x_1 = 3 - \\tfrac{7}{6} = 1{,}8333$\n$x_2 = 1{,}4621$\n$x_3 = 1{,}4150$\n$x_4 = 1{,}4142$\nCztery kroki, a bisekcja na taką dokładność potrzebuje kilkunastu."
   },
   {
     "rozdzial": "10. Metody numeryczne",
     "temat": "Metoda Eulera (równania różniczkowe)",
     "fakt": "nowa wartość = stara + krok × pochodna na początku kroku; metoda rzędu 1 (błąd globalny ~h), najprostsza, ale mało dokładna i przy dużym kroku niestabilna",
     "teoria": "Symuluje zmianę w czasie, gdy znamy tylko prędkość zmian: y' = f(t, y). Zakłada stałe nachylenie przez cały krok, stąd błąd. Wersja niejawna jest stabilna także dla równań sztywnych.",
-    "przyklad": "y' = y, y(0) = 1, krok 0,5: y = 1 → 1,5 → 2,25, a dokładnie e ≈ 2,718. Krok 0,25 daje 2,44. Tak liczy się np. stygnięcie herbaty albo ruch w prostej grze."
+    "przyklad": "$y' = y, \\quad y(0) = 1, \\quad h = 0{,}5$\n$y_{n+1} = y_n + h \\cdot y_n$\n$y_0 = 1$\n$y_1 = 1 + 0{,}5 \\cdot 1 = 1{,}5$\n$y_2 = 1{,}5 + 0{,}5 \\cdot 1{,}5 = 2{,}25$\nDokładnie: $y(1) = e \\approx 2{,}718$\nZ krokiem $h = 0{,}25$: $y(1) \\approx 2{,}441$, czyli bliżej\nTak liczy się np. stygnięcie herbaty albo ruch w prostej grze."
   },
   {
     "rozdzial": "10. Metody numeryczne",
     "temat": "Metoda Rungego-Kutty (RK4)",
     "fakt": "liczy 4 przybliżenia nachylenia w jednym kroku i bierze ich średnią ważoną; rząd 4 (błąd globalny ~h⁴) - najpopularniejsza metoda ogólnego przeznaczenia",
     "teoria": "Sprawdza nachylenie na początku, dwa razy w środku i na końcu kroku: y₁ = y₀ + h/6·(k₁ + 2k₂ + 2k₃ + k₄). Wersje RK45 same dobierają krok (ode45, solve_ivp).",
-    "przyklad": "y' = y, y(0) = 1, jeden krok h = 1: wynik 2,7083, a dokładnie 2,7183. Euler tym samym krokiem dałby 2. Zastosowania: tor rakiety, drgania, wahadło."
+    "przyklad": "$y' = y, \\quad y(0) = 1$, jeden krok $h = 1$\n$k_1 = 1$\n$k_2 = 1 + \\tfrac12 \\cdot 1 = 1{,}5$\n$k_3 = 1 + \\tfrac12 \\cdot 1{,}5 = 1{,}75$\n$k_4 = 1 + 1 \\cdot 1{,}75 = 2{,}75$\n$y_1 = 1 + \\tfrac16 (k_1 + 2k_2 + 2k_3 + k_4)$\n$y_1 \\approx 2{,}7083$\nDokładnie: $e \\approx 2{,}7183$. Euler tym samym krokiem dałby 2.\nZastosowania: tor rakiety, drgania, wahadło."
   },
   {
     "rozdzial": "10. Metody numeryczne",
     "temat": "Rozkład LU",
     "fakt": "A = L·U (macierz dolno- i górnotrójkątna); rozwiązanie przez dwa proste podstawienia",
     "teoria": "Rozwiązuje układ Ax = b: Ly = b, potem Ux = y. Rozkład O(n³) robi się raz, a każda nowa prawa strona kosztuje już tylko O(n²). Dla macierzy symetrycznych dodatnio określonych (MES) tańszy jest Cholesky.",
-    "przyklad": "[2 1]   [1 0] [2 1]\n[4 5] = [2 1]·[0 3]\nb = (4, 14)\nLy = b → y = (4, 6)\nUx = y → x = (1, 2)\nTa sama konstrukcja, 50 wariantów obciążenia: jeden rozkład, 50 tanich podstawień."
+    "przyklad": "$\\begin{bmatrix} 2 & 1 \\\\ 4 & 5 \\end{bmatrix} = \\begin{bmatrix} 1 & 0 \\\\ 2 & 1 \\end{bmatrix} \\begin{bmatrix} 2 & 1 \\\\ 0 & 3 \\end{bmatrix}$\n$b = \\begin{bmatrix} 4 \\\\ 14 \\end{bmatrix}$\n$Ly = b$:\n$y_1 = 4, \\quad y_2 = 14 - 2 \\cdot 4 = 6$\n$Ux = y$:\n$x_2 = \\tfrac{6}{3} = 2, \\quad x_1 = \\tfrac{4 - 2}{2} = 1$\nTa sama konstrukcja, 50 wariantów obciążenia: jeden rozkład, 50 tanich podstawień."
   },
   {
     "rozdzial": "10. Metody numeryczne",
     "temat": "Efekt Rungego",
     "fakt": "interpolacja wielomianem wysokiego stopnia na RÓWNOODLEGŁYCH węzłach daje silne oscylacje przy końcach przedziału; lekarstwo: węzły Czebyszewa albo funkcje sklejane (splajny)",
     "teoria": "Pokazuje, że więcej węzłów nie zawsze znaczy lepiej. Splajn kubiczny używa niskiego stopnia na każdym odcinku i gładko je łączy, stąd jego popularność w CAD.",
-    "przyklad": "f(x) = 1/(1 + 25x²) na [−1, 1]: 11 równoodległych węzłów daje przy końcach błąd ok. 1,9, choć sama funkcja nie przekracza 1."
+    "przyklad": "$f(x) = \\dfrac{1}{1 + 25x^2}$ na $[-1;\\,1]$\n$\\max |f| = 1$\n11 równoodległych węzłów: największy błąd $\\approx 1{,}9$, przy końcach"
   },
   {
     "rozdzial": "10. Metody numeryczne",
     "temat": "Uwarunkowanie vs stabilność",
     "fakt": "uwarunkowanie to cecha ZADANIA (czy mała zmiana danych mocno zmienia wynik, np. wskaźnik uwarunkowania macierzy); stabilność to cecha ALGORYTMU (czy nie wzmacnia błędów zaokrągleń)",
     "teoria": "Złego uwarunkowania nie naprawi żaden algorytm, trzeba zmienić sformułowanie lub zwiększyć precyzję. Niestabilność usuwa się zmianą algorytmu, np. wyborem elementu głównego w metodzie Gaussa.",
-    "przyklad": "x + y = 2,  x + 1,0001y = 2,0001  →  x = 1, y = 1\nx + y = 2,  x + 1,0001y = 2,0002  →  x = 0, y = 2\nZmiana danych o 0,0001 całkiem zmieniła wynik: proste są prawie równoległe."
+    "przyklad": "$\\begin{cases} x + y = 2 \\\\ x + 1{,}0001y = 2{,}0001 \\end{cases}$\n$\\Rightarrow\\; x = 1,\\ y = 1$\n$\\begin{cases} x + y = 2 \\\\ x + 1{,}0001y = 2{,}0002 \\end{cases}$\n$\\Rightarrow\\; x = 0,\\ y = 2$\nZmiana danych o 0,0001 całkiem zmieniła wynik: proste są prawie równoległe."
   },
   {
     "rozdzial": "10. Metody numeryczne",
     "temat": "Metoda siecznych i regula falsi",
     "fakt": "sieczne: jak Newton, ale pochodną zastępuje prosta przez dwa ostatnie punkty; regula falsi: sieczna, ale zawsze z przedziałem o różnych znakach na końcach, więc zawsze zbieżna",
     "teoria": "Sieczne przydają się, gdy pochodnej nie znamy lub jest droga (rząd ok. 1,62). Regula falsi jest pewna, ale bywa wolna, bo jeden koniec się nie rusza.",
-    "przyklad": "f(x) = x² − 2 na [1, 2]: prosta przez (1, −1) i (2, 2) przecina oś w x = 1,333. Bisekcja dałaby 1,5, a √2 = 1,414."
+    "przyklad": "$f(x) = x^2 - 2$ na $[1;\\,2]$\n$f(1) = -1, \\quad f(2) = 2$\n$x = 2 - 2 \\cdot \\dfrac{2 - 1}{2 - (-1)} = 1{,}333$\nBisekcja dałaby 1,5, a dokładnie $\\sqrt{2} \\approx 1{,}414$."
   },
   {
     "rozdzial": "10. Metody numeryczne",
     "temat": "Eliminacja Gaussa",
     "fakt": "sprowadza układ Ax = b do macierzy trójkątnej, a potem liczy niewiadome od końca (podstawianie wsteczne); koszt ok. n³/3 mnożeń (ok. 2n³/3 wszystkich działań); wybór elementu głównego chroni przed dzieleniem przez małą liczbę",
     "teoria": "Podstawowa metoda dokładna dla niedużych, gęstych układów, np. siły w prętach kratownicy lub prądy w obwodzie.",
-    "przyklad": "2x +  y = 4\n4x + 5y = 14\nDrugi wiersz − 2·pierwszy: 3y = 6, więc y = 2, a potem x = 1."
+    "przyklad": "$\\begin{cases} 2x + y = 4 \\\\ 4x + 5y = 14 \\end{cases}$\n$w_2 - 2w_1$: $\\quad 3y = 6$\n$y = 2$\n$x = \\dfrac{4 - 2}{2} = 1$"
   },
   {
     "rozdzial": "10. Metody numeryczne",
     "temat": "Metody Jacobiego i Gaussa-Seidla",
     "fakt": "iteracyjne rozwiązywanie Ax = b: z i-tego równania wylicza się xᵢ i powtarza; Jacobi używa samych starych wartości, Gauss-Seidel od razu nowych; pewna zbieżność, gdy macierz jest silnie diagonalnie dominująca",
     "teoria": "Dla ogromnych macierzy rzadkich (MES, MRS), gdzie eliminacja Gaussa zużyłaby za dużo pamięci. Jacobi łatwo zrównoleglić.",
-    "przyklad": "4x + y = 9, x + 3y = 5, start (0, 0). Jacobi: (2,25; 1,667). Gauss-Seidel: (2,25; 0,917), bo y liczy już z nowego x. Dokładnie (2, 1)."
+    "przyklad": "$\\begin{cases} 4x + y = 9 \\\\ x + 3y = 5 \\end{cases}$, start $(0;\\,0)$\n$x = \\dfrac{9 - y}{4}, \\quad y = \\dfrac{5 - x}{3}$\nJacobi (stare wartości):\n$x = 2{,}25, \\quad y = \\tfrac{5}{3} \\approx 1{,}667$\nGauss-Seidel (nowy $x$):\n$x = 2{,}25, \\quad y = \\tfrac{5 - 2{,}25}{3} \\approx 0{,}917$\nDokładnie: $x = 2, \\quad y = 1$"
   },
   {
     "rozdzial": "10. Metody numeryczne",
     "temat": "Rozkład Cholesky'ego",
     "fakt": "A = L·Lᵀ dla macierzy symetrycznej, dodatnio określonej; ok. 2 razy tańszy niż LU (n³/6 mnożeń, ok. n³/3 wszystkich działań) i stabilny bez wyboru elementu głównego",
     "teoria": "Naturalny wybór w MES, bo macierz sztywności po uwzględnieniu podparcia jest zwykle symetryczna i dodatnio określona. Nieudany rozkład to też sprawdzian, że macierz taka nie jest.",
-    "przyklad": "[4 2]   [2 0] [2 1]\n[2 5] = [1 2]·[0 2]"
+    "przyklad": "$\\begin{bmatrix} 4 & 2 \\\\ 2 & 5 \\end{bmatrix} = \\begin{bmatrix} 2 & 0 \\\\ 1 & 2 \\end{bmatrix} \\begin{bmatrix} 2 & 1 \\\\ 0 & 2 \\end{bmatrix}$\n$l_{11} = \\sqrt{4} = 2$\n$l_{21} = \\tfrac{2}{2} = 1$\n$l_{22} = \\sqrt{5 - 1^2} = 2$"
   },
   {
     "rozdzial": "10. Metody numeryczne",
     "temat": "Całkowanie: trapezy, Simpson, Gauss",
     "fakt": "trapezy: łączy punkty odcinkami, błąd O(h²); Simpson: parabole, błąd O(h⁴), wymaga parzystej liczby przedziałów; Gauss: n dobrze dobranych punktów całkuje dokładnie wielomiany do stopnia 2n−1",
     "teoria": "Gdy całki nie da się policzyć wzorem albo mamy tylko pomiary. Kwadratura Gaussa jest standardem przy macierzach elementów w MES.",
-    "przyklad": "∫₀¹ x² dx = 1/3. Trapez jednym odcinkiem: 0,5. Simpson: (0 + 4·0,25 + 1)/6 = 1/3, dokładnie. Gauss na [−1, 1] z 2 punktami: x = ±1/√3, wagi 1."
+    "przyklad": "$\\displaystyle\\int_0^1 x^2\\,dx = \\tfrac13$\ntrapez: $\\tfrac12 (0 + 1) = 0{,}5$\nSimpson: $\\tfrac16 (0 + 4 \\cdot 0{,}25 + 1) = \\tfrac13$, dokładnie\nGauss na $[-1;\\,1]$, 2 punkty: $x = \\pm\\tfrac{1}{\\sqrt{3}}$, wagi 1"
   },
   {
     "rozdzial": "10. Metody numeryczne",
     "temat": "Równania sztywne",
     "fakt": "rozwiązanie ma składniki o bardzo różnych szybkościach zmian; metody jawne wymagają wtedy maleńkiego kroku, by być stabilne; stosuje się niejawne: Euler niejawny, BDF",
     "teoria": "Metoda niejawna liczy nową wartość z równania, w którym ona sama występuje. Krok jest droższy, ale może być dużo większy.",
-    "przyklad": "y' = −100y, krok 0,05: Euler jawny mnoży wynik przez 1 − 5 = −4 i wybucha. Niejawny dzieli przez 1 + 5 = 6 i spokojnie dąży do 0. Przykłady: reakcje chemiczne, układy elektroniczne."
+    "przyklad": "$y' = -100y, \\quad h = 0{,}05$\nEuler jawny:\n$y_{n+1} = (1 - 5)\\,y_n = -4y_n$, wybucha\nEuler niejawny:\n$y_{n+1} = \\dfrac{y_n}{1 + 5} = \\dfrac{y_n}{6}$, dąży do 0\nPrzykłady: reakcje chemiczne, układy elektroniczne."
   },
   {
     "rozdzial": "10. Metody numeryczne",
@@ -1236,7 +1236,7 @@
     "temat": "Błędy numeryczne",
     "fakt": "danych wejściowych (pomiar); obcięcia metody (skończona liczba kroków); zaokrągleń (skończona precyzja); utrata cyfr znaczących przy odejmowaniu bliskich liczb",
     "teoria": "Mniejszy krok zmniejsza błąd metody, ale zwiększa udział zaokrągleń, więc istnieje krok optymalny. Błąd bezwzględny |x − x̃|, względny: podzielony przez |x|.",
-    "przyklad": "√(x+1) − √x dla x = 10¹⁵ traci większość cyfr. Po przekształceniu 1/(√(x+1) + √x) wynik jest dokładny."
+    "przyklad": "$\\sqrt{x+1} - \\sqrt{x}$ dla $x = 10^{15}$\nbliskie liczby, więc ginie większość cyfr\npo przekształceniu: $\\dfrac{1}{\\sqrt{x+1} + \\sqrt{x}}$\nodejmowania już nie ma, wynik jest dokładny"
   },
   {
     "rozdzial": "11. Programowanie aplikacji użytkowych",
@@ -1313,35 +1313,35 @@
     "temat": "Równanie ciągłości",
     "fakt": "zasada zachowania masy - zmiana masy w objętości = bilans przepływu przez jej granice",
     "teoria": "Podstawa obliczeń przepływów: ∂ρ/∂t + ∇·(ρv) = 0. Dla płynu nieściśliwego upraszcza się do ∇·v = 0.",
-    "przyklad": "Zwężenie rury: A₁v₁ = A₂v₂. Gdy przekrój maleje 2 razy, prędkość rośnie 2 razy - jak po przytkaniu palcem węża ogrodowego."
+    "przyklad": "Zwężenie rury, przepływ się nie zmienia:\n$A_1 v_1 = A_2 v_2$\n$A_2 = \\tfrac12 A_1 \\;\\Rightarrow\\; v_2 = 2v_1$\nJak po przytkaniu palcem węża ogrodowego."
   },
   {
     "rozdzial": "12. Modelowanie matematyczne",
     "temat": "Twierdzenie Greena-Gaussa-Ostrogradskiego",
     "fakt": "całka objętościowa z dywergencji pola = strumień tego pola przez powierzchnię zamkniętą ograniczającą obszar; używane do wyprowadzania praw zachowania i w MOS/MES",
     "teoria": "Zamienia całkę po objętości na całkę po powierzchni. Dzięki temu bilans w obszarze przechodzi w równanie różniczkowe, a w MOS dywergencja staje się sumą strumieni przez ścianki.",
-    "przyklad": "Pole F = (x, y, z) i kula o promieniu R: dywergencja 3 razy objętość = 4πR³, a strumień R·4πR² = 4πR³. Zgadza się."
+    "przyklad": "$\\displaystyle\\iiint_V \\nabla \\cdot \\vec{F}\\,dV = \\oiint_S \\vec{F} \\cdot \\vec{n}\\,dS$\nPole $\\vec{F} = (x,\\ y,\\ z)$, kula o promieniu $R$\nlewa: $3 \\cdot \\tfrac43 \\pi R^3 = 4\\pi R^3$\nprawa: $R \\cdot 4\\pi R^2 = 4\\pi R^3$\nZgadza się."
   },
   {
     "rozdzial": "12. Modelowanie matematyczne",
     "temat": "Dywergencja pola",
     "fakt": "dodatnia = więcej wypływa niż wpływa; ujemna = odwrotnie; zerowa = bilans równy",
     "teoria": "∇·v = ∂vx/∂x + ∂vy/∂y + ∂vz/∂z, czyli wydajność źródeł w punkcie. Występuje w prawach zachowania.",
-    "przyklad": "v = (x, y): dywergencja 2, pole rozchodzi się jak woda z fontanny. v = (−y, x): dywergencja 0, sam wir."
+    "przyklad": "$\\vec{v} = (x,\\ y)$: $\\quad \\nabla \\cdot \\vec{v} = 1 + 1 = 2$\npole rozchodzi się jak woda z fontanny\n$\\vec{v} = (-y,\\ x)$: $\\quad \\nabla \\cdot \\vec{v} = 0 + 0 = 0$\nsam wir"
   },
   {
     "rozdzial": "12. Modelowanie matematyczne",
     "temat": "MRS (różnice skończone)",
     "fakt": "zastępuje pochodne w równaniu ilorazami różnicowymi na siatce punktów",
     "teoria": "Najprostsza metoda dla równań cząstkowych: różnica w przód ma błąd O(h), centralna O(h²). Kłopotliwa przy skomplikowanych kształtach.",
-    "przyklad": "f(x) = x², x = 1, h = 0,1: w przód (1,21 − 1)/0,1 = 2,1, centralnie (1,21 − 0,81)/0,2 = 2,0 (dokładnie 2). Zastosowanie: temperatura w płaskiej ścianie."
+    "przyklad": "$f(x) = x^2, \\quad x = 1, \\quad h = 0{,}1$\nw przód:\n$\\dfrac{f(x+h) - f(x)}{h} = \\dfrac{1{,}21 - 1}{0{,}1} = 2{,}1$\ncentralnie:\n$\\dfrac{f(x+h) - f(x-h)}{2h} = \\dfrac{1{,}21 - 0{,}81}{0{,}2} = 2$\ndokładnie: $f'(1) = 2$\nZastosowanie: temperatura w płaskiej ścianie."
   },
   {
     "rozdzial": "12. Modelowanie matematyczne",
     "temat": "MES (elementy skończone)",
     "fakt": "sformułowanie całkowe (słabe); dzieli obszar na elementy (triangulacja) i funkcje kształtu",
     "teoria": "Standard w wytrzymałości i cieple, bo radzi sobie z dowolnym kształtem. Kroki: siatka, funkcje kształtu, macierze elementów, złożenie układu Ku = F, warunki brzegowe, rozwiązanie.",
-    "przyklad": "Wspornik pod obciążeniem: K - sztywność, u - przemieszczenia węzłów, F - siły. Z przemieszczeń liczy się odkształcenia i naprężenia i szuka miejsc zagrożonych. Programy: Abaqus, ANSYS."
+    "przyklad": "Wspornik pod obciążeniem:\n$K u = F$\n$K$ - sztywność, $u$ - przemieszczenia węzłów, $F$ - siły\nZ przemieszczeń liczy się odkształcenia i naprężenia i szuka miejsc zagrożonych. Programy: Abaqus, ANSYS."
   },
   {
     "rozdzial": "12. Modelowanie matematyczne",
@@ -1369,42 +1369,42 @@
     "temat": "Warunki brzegowe Dirichleta i Neumanna",
     "fakt": "Dirichleta - zadana wartość na brzegu (np. temperatura); Neumanna - zadana pochodna normalna, czyli strumień (np. strumień ciepła, izolacja = 0); Robina - kombinacja (konwekcja)",
     "teoria": "Bez warunków brzegowych równanie ma nieskończenie wiele rozwiązań. W zagadnieniach zmiennych w czasie potrzebny jest też warunek początkowy.",
-    "przyklad": "Ściana domu: Dirichlet - powierzchnia ma 20°C; Neumann - izolacja, strumień 0; Robin - wiatr chłodzi: −k·∂T/∂n = α(T − T_otoczenia)."
+    "przyklad": "Ściana domu:\nDirichlet: $T = 20\\,^\\circ\\mathrm{C}$ na powierzchni\nNeumann: $-k\\,\\dfrac{\\partial T}{\\partial n} = 0$, izolacja\nRobin: $-k\\,\\dfrac{\\partial T}{\\partial n} = \\alpha\\,(T - T_{\\mathrm{ot}})$, wiatr chłodzi"
   },
   {
     "rozdzial": "12. Modelowanie matematyczne",
     "temat": "Równanie Naviera-Stokesa",
     "fakt": "II zasada dynamiki dla płynu: ρ(∂v/∂t + v·∇v) = −∇p + μ∇²v + ρg (płyn nieściśliwy); po lewej bezwładność, po prawej siły ciśnienia, lepkości i ciężkości",
     "teoria": "Opisuje pogodę, krew i opływ samolotu. Człon v·∇v jest nieliniowy, więc zwykle rozwiązuje się je numerycznie. Liczba Reynoldsa Re = ρvL/μ mówi, czy przepływ jest laminarny czy turbulentny.",
-    "przyklad": "Woda w rurze 5 cm przy 1 m/s: Re = 1000·1·0,05/0,001 = 50 000, czyli przepływ turbulentny (w rurach laminarny poniżej ok. 2300)."
+    "przyklad": "$\\rho\\left(\\dfrac{\\partial \\vec{v}}{\\partial t} + \\vec{v} \\cdot \\nabla \\vec{v}\\right) = -\\nabla p + \\mu \\nabla^2 \\vec{v} + \\rho \\vec{g}$\nWoda w rurze 5 cm przy 1 m/s:\n$Re = \\dfrac{\\rho v L}{\\mu} = \\dfrac{1000 \\cdot 1 \\cdot 0{,}05}{0{,}001} = 50\\,000$\nPrzepływ turbulentny (w rurach laminarny poniżej ok. 2300)."
   },
   {
     "rozdzial": "12. Modelowanie matematyczne",
     "temat": "Równanie przewodnictwa ciepła",
     "fakt": "prawo Fouriera: q = −k∇T (ciepło płynie od cieplejszego do zimniejszego); bilans energii: ρc·∂T/∂t = ∇·(k∇T) + Q; stan ustalony bez źródeł, stałe k: ∇²T = 0",
     "teoria": "Oblicza temperaturę w ścianach, silnikach, procesorach i przy obróbce cieplnej. Ta sama postać opisuje dyfuzję.",
-    "przyklad": "Ściana 0,2 m, k = 0,5 W/(m·K), 20°C w środku i 0°C na zewnątrz: q = 0,5·20/0,2 = 50 W/m². Dwa razy grubsza ściana traci dwa razy mniej."
+    "przyklad": "Ściana $L = 0{,}2$ m, $k = 0{,}5\\ \\mathrm{\\tfrac{W}{m\\,K}}$, w środku 20°C, na zewnątrz 0°C:\n$q = k\\,\\dfrac{\\Delta T}{L} = 0{,}5 \\cdot \\dfrac{20}{0{,}2} = 50\\ \\mathrm{\\tfrac{W}{m^2}}$\nDwa razy grubsza ściana traci dwa razy mniej."
   },
   {
     "rozdzial": "12. Modelowanie matematyczne",
     "temat": "Prawo Hooke'a",
     "fakt": "w zakresie sprężystym naprężenie jest proporcjonalne do odkształcenia: σ = E·ε; E to moduł Younga; w 3D dochodzi współczynnik Poissona ν; po odciążeniu kształt wraca",
     "teoria": "Model materiału w liniowej MES. Po przekroczeniu granicy plastyczności nie obowiązuje i potrzebny jest model plastyczności.",
-    "przyklad": "Stalowy pręt (E = 210 GPa) o długości 1 m przy naprężeniu 210 MPa: ε = 0,001, więc wydłuży się o 1 mm."
+    "przyklad": "Stalowy pręt: $E = 210$ GPa, $L = 1$ m, $\\sigma = 210$ MPa\n$\\varepsilon = \\dfrac{\\sigma}{E} = \\dfrac{210 \\cdot 10^6}{210 \\cdot 10^9} = 0{,}001$\n$\\Delta L = \\varepsilon L = 1$ mm"
   },
   {
     "rozdzial": "12. Modelowanie matematyczne",
     "temat": "Warunek CFL",
     "fakt": "ogranicza krok czasowy metod jawnych: C = u·Δt/Δx ≤ C_max (często 1); informacja nie może w jednym kroku przeskoczyć więcej niż oczko siatki; złamanie = wynik wybucha",
     "teoria": "Dlatego zagęszczenie siatki wymusza też mniejszy krok czasu. Metody niejawne zwykle tego ograniczenia nie mają, ale duży krok psuje dokładność.",
-    "przyklad": "u = 10 m/s, Δx = 0,01 m: Δt ≤ 0,001 s. Dla jawnego przewodnictwa ciepła 1D: Δt ≤ Δx²/(2a), więc 2 razy gęstsza siatka = 4 razy mniejszy krok."
+    "przyklad": "$u = 10$ m/s, $\\Delta x = 0{,}01$ m\n$\\Delta t \\le \\dfrac{\\Delta x}{u} = \\dfrac{0{,}01}{10} = 0{,}001$ s\nJawne przewodnictwo ciepła 1D:\n$\\Delta t \\le \\dfrac{\\Delta x^2}{2a}$\n2 razy gęstsza siatka = 4 razy mniejszy krok."
   },
   {
     "rozdzial": "12. Modelowanie matematyczne",
     "temat": "Funkcje kształtu w MES",
     "fakt": "wielomiany opisujące rozkład wielkości wewnątrz elementu na podstawie wartości w węzłach: u(x) = Σ Nᵢ(x)·uᵢ; Nᵢ = 1 w swoim węźle i 0 w pozostałych; suma wszystkich Nᵢ = 1",
     "teoria": "MES liczy wartości tylko w węzłach, a funkcje kształtu uzupełniają resztę. Wyższy stopień wielomianu to większa dokładność.",
-    "przyklad": "Element 1D od x = 0 do 2 m, temperatury 20 i 40°C: N₁ = 1 − x/2, N₂ = x/2. W x = 0,5: 0,75·20 + 0,25·40 = 25°C."
+    "przyklad": "Element 1D od $x = 0$ do 2 m, temperatury 20 i 40°C\n$N_1 = 1 - \\tfrac{x}{2}, \\quad N_2 = \\tfrac{x}{2}$\n$T(0{,}5) = N_1 \\cdot 20 + N_2 \\cdot 40$\n$T(0{,}5) = 0{,}75 \\cdot 20 + 0{,}25 \\cdot 40 = 25\\,^\\circ\\mathrm{C}$"
   },
   {
     "rozdzial": "12. Modelowanie matematyczne",
@@ -1432,14 +1432,14 @@
     "temat": "Przedział ufności",
     "fakt": "przedział wyznaczony z próby metodą, która w (1-α)·100% powtórzeń obejmuje prawdziwy parametr populacji (np. 95%); węższy dla większej próby i mniejszej zmienności",
     "teoria": "Pokazuje niepewność oszacowania, a nie tylko jedną liczbę. Dla średniej: x̄ ± t·s/√n. Cztery razy większa próba daje przedział ok. 2 razy węższy.",
-    "przyklad": "Średnia z próby 23, przedział 95%: (19; 27). NIE mówimy „parametr wpadnie tu z prawdopodobieństwem 95%”, tylko „metoda trafia w 95% prób”."
+    "przyklad": "$\\bar{x} \\pm t \\cdot \\dfrac{s}{\\sqrt{n}}$\nŚrednia 23, przedział 95%: $(19;\\ 27)$\nNIE mówimy „parametr wpadnie tu z prawdopodobieństwem 95%”, tylko „metoda trafia w 95% prób”."
   },
   {
     "rozdzial": "13. Statystyczna analiza danych",
     "temat": "Rozkład normalny",
     "fakt": "symetryczny 'dzwon'; średnia = mediana = moda; opisany przez μ i σ",
     "teoria": "Pojawia się, gdy na wynik składa się wiele drobnych, niezależnych wpływów (centralne twierdzenie graniczne). Reguła 3 sigm: 68,3% / 95,4% / 99,7%.",
-    "przyklad": "Wałki o średnicy N(50 mm; 0,1 mm): ok. 95% ma od 49,8 do 50,2 mm. Standaryzacja: z = (50,2 − 50)/0,1 = 2."
+    "przyklad": "Wałki: $\\mu = 50$ mm, $\\sigma = 0{,}1$ mm\nok. 95%: $\\mu \\pm 2\\sigma$, czyli od $49{,}8$ do $50{,}2$ mm\n$z = \\dfrac{x - \\mu}{\\sigma} = \\dfrac{50{,}2 - 50}{0{,}1} = 2$"
   },
   {
     "rozdzial": "13. Statystyczna analiza danych",
@@ -1460,7 +1460,7 @@
     "temat": "Korelacja Pearsona",
     "fakt": "mierzy siłę LINIOWEJ zależności zmiennych ilościowych, wartości od -1 do 1; wrażliwa na wartości odstające; test istotności zakłada normalność; korelacja ≠ przyczynowość",
     "teoria": "Zawsze zacznij od wykresu rozrzutu. Dla danych porządkowych lub z odstającymi lepsza jest korelacja rang Spearmana.",
-    "przyklad": "Wzrost i masa ciała: r dodatnie. y = x² dla x symetrycznych wokół 0: r = 0, choć zależność jest pełna. Lody i utonięcia: korelacja przez upał, nie przyczyna."
+    "przyklad": "Wzrost i masa ciała: $r > 0$\n$y = x^2$ dla $x$ symetrycznych wokół 0: $r = 0$, choć zależność jest pełna\nLody i utonięcia: korelacja przez upał, nie przyczyna."
   },
   {
     "rozdzial": "13. Statystyczna analiza danych",
@@ -1474,21 +1474,21 @@
     "temat": "Wykres ramka-wąsy (boxplot)",
     "fakt": "pokazuje medianę, kwartyle i wartości odstające",
     "teoria": "Ramka to środkowe 50% danych (od Q1 do Q3), a wąsy sięgają najdalszych punktów w odległości 1,5·IQR. Świetny do porównywania grup.",
-    "przyklad": "Q1 = 10, mediana 14, Q3 = 20: IQR = 10, granice −5 i 35. Wynik 40 rysuje się jako osobny punkt odstający."
+    "przyklad": "$Q_1 = 10, \\quad Me = 14, \\quad Q_3 = 20$\n$IQR = 20 - 10 = 10$\ndolna granica: $10 - 1{,}5 \\cdot 10 = -5$\ngórna granica: $20 + 1{,}5 \\cdot 10 = 35$\nWynik 40 rysuje się jako osobny punkt odstający."
   },
   {
     "rozdzial": "13. Statystyczna analiza danych",
     "temat": "p-wartość",
     "fakt": "prawdopodobieństwo uzyskania wyniku co najmniej tak skrajnego jak obserwowany, PRZY ZAŁOŻENIU prawdziwości H0; gdy p < α, odrzucamy H0; to NIE jest prawdopodobieństwo, że H0 jest prawdziwa",
     "teoria": "Mała p-wartość znaczy: takie dane byłyby dziwne, gdyby H0 była prawdziwa. Nie mówi, jak duży ani jak ważny jest efekt.",
-    "przyklad": "Producent deklaruje 500 g. Próba n = 25: średnia 495, s = 10, więc t = −2,5 i p ≈ 0,02 < 0,05. Odrzucamy H0: masa istotnie różni się od 500 g."
+    "przyklad": "Producent deklaruje 500 g. Próba: $n = 25,\\ \\bar{x} = 495,\\ s = 10$\n$t = \\dfrac{\\bar{x} - \\mu_0}{s/\\sqrt{n}} = \\dfrac{495 - 500}{10/5} = -2{,}5$\n$p \\approx 0{,}02 < 0{,}05$\nOdrzucamy $H_0$: masa istotnie różni się od 500 g."
   },
   {
     "rozdzial": "13. Statystyczna analiza danych",
     "temat": "Miary położenia i rozproszenia",
     "fakt": "położenie: średnia, mediana (środkowa wartość), moda (najczęstsza); rozproszenie: wariancja, odchylenie standardowe, rozstęp, IQR = Q3 − Q1; wariancja z próby dzieli przez n−1",
     "teoria": "Średnia i odchylenie są wrażliwe na wartości odstające, mediana i IQR nie. Sama średnia bez rozproszenia mówi mało.",
-    "przyklad": "Zarobki 4, 5, 5, 6, 30 tys.: średnia 10, mediana 5, moda 5. Mediana lepiej opisuje typową osobę."
+    "przyklad": "Zarobki 4, 5, 5, 6, 30 tys.\nśrednia:\n$\\bar{x} = \\dfrac{4 + 5 + 5 + 6 + 30}{5} = 10$\nmediana (środkowa): $5$, moda (najczęstsza): $5$\nMediana lepiej opisuje typową osobę."
   },
   {
     "rozdzial": "13. Statystyczna analiza danych",
@@ -1502,21 +1502,21 @@
     "temat": "Regresja liniowa i R²",
     "fakt": "model y = b₀ + b₁x dopasowany najmniejszymi kwadratami; b₁ mówi, o ile zmienia się y, gdy x rośnie o 1; R² to część zmienności y wyjaśniona modelem (0-1)",
     "teoria": "Do przewidywania i opisu zależności. Reszty powinny być losowe, bez wzoru. Wysokie R² nie dowodzi przyczyny, a przewidywanie poza zakresem danych jest ryzykowne.",
-    "przyklad": "cena [tys. zł] = 50 + 10·metraż, R² = 0,8: każdy m² to 10 tys. więcej, a metraż wyjaśnia 80% różnic cen (liczby przykładowe)."
+    "przyklad": "cena [tys. zł]: $y = 50 + 10x$, gdzie $x$ to metraż\n$x = 40$ m²: $\\quad y = 50 + 10 \\cdot 40 = 450$\n$R^2 = 0{,}8$: metraż wyjaśnia 80% różnic cen\n(liczby przykładowe)"
   },
   {
     "rozdzial": "13. Statystyczna analiza danych",
     "temat": "Rozkład dwumianowy i Poissona",
     "fakt": "dwumianowy: liczba sukcesów w n niezależnych próbach o szansie p, średnia np, wariancja np(1−p); Poissona: liczba rzadkich zdarzeń w ustalonym czasie, średnia = wariancja = λ",
     "teoria": "Dwumianowy przy dużym n i małym p przybliża się Poissonem (λ = np), a przy dużym np i n(1−p) - normalnym.",
-    "przyklad": "10 rzutów monetą, dokładnie 5 orłów: 252/1024 ≈ 24,6%. Średnio 2 awarie w miesiącu, szansa na zero: e⁻² ≈ 13,5%."
+    "przyklad": "10 rzutów monetą, dokładnie 5 orłów:\n$P = \\binom{10}{5} \\left(\\tfrac12\\right)^{10} = \\dfrac{252}{1024} \\approx 24{,}6\\%$\nŚrednio 2 awarie w miesiącu, szansa na zero:\n$P(0) = \\dfrac{\\lambda^0 e^{-\\lambda}}{0!} = e^{-2} \\approx 13{,}5\\%$"
   },
   {
     "rozdzial": "13. Statystyczna analiza danych",
     "temat": "Test t-Studenta i ANOVA",
     "fakt": "test t: porównuje średnią z wartością albo dwie średnie (niezależne lub sparowane); ANOVA: czy co najmniej jedna z 3+ średnich się różni; założenia: rozkład zbliżony do normalnego, podobne wariancje",
     "teoria": "Kilka testów t zamiast ANOVA zwiększa szansę fałszywego alarmu. ANOVA nie mówi, które grupy się różnią - to sprawdza test post-hoc (Tukeya).",
-    "przyklad": "Ciśnienie tych samych pacjentów przed lekiem i po: t sparowany. Dwie maszyny: t niezależny. Trzy stopy metalu: ANOVA. Przy 3 grupach trzy testy t dają ryzyko ok. 14% zamiast 5%."
+    "przyklad": "Ciśnienie tych samych pacjentów przed lekiem i po: t sparowany.\nDwie maszyny: t niezależny. Trzy stopy metalu: ANOVA.\nTrzy testy t zamiast ANOVA, ryzyko fałszywego alarmu:\n$1 - 0{,}95^3 \\approx 14\\%$ zamiast $5\\%$"
   },
   {
     "rozdzial": "13. Statystyczna analiza danych",
@@ -1530,7 +1530,7 @@
     "temat": "Centralne twierdzenie graniczne",
     "fakt": "średnia z wielu niezależnych obserwacji o tym samym rozkładzie ze skończoną wariancją ma w przybliżeniu rozkład normalny, nawet gdy same dane go nie mają; błąd standardowy średniej = σ/√n",
     "teoria": "Dzięki niemu działają przedziały ufności i testy dla większych prób (często podaje się n ≥ 30, ale przy silnej skośności potrzeba więcej).",
-    "przyklad": "Jedna kostka: każdy wynik równie prawdopodobny. Średnia z 30 rzutów: dzwon wokół 3,5. Cztery razy więcej rzutów to 2 razy mniejszy błąd."
+    "przyklad": "Jedna kostka: każdy wynik równie prawdopodobny.\nŚrednia z $n = 30$ rzutów: dzwon wokół $3{,}5$\n$SE = \\dfrac{\\sigma}{\\sqrt{n}} = \\dfrac{1{,}71}{\\sqrt{30}} \\approx 0{,}31$\nCztery razy więcej rzutów to 2 razy mniejszy błąd."
   },
   {
     "rozdzial": "14. Przetwarzanie równoległe i rozproszone",
@@ -1565,14 +1565,14 @@
     "temat": "Prawo Amdahla",
     "fakt": "przyspieszenie ograniczone przez sekwencyjną część programu s: S = 1 / (s + (1−s)/p), więc nawet przy nieskończonej liczbie procesorów S ≤ 1/s (np. s = 5% daje najwyżej 20x)",
     "teoria": "Mówi, czy w ogóle warto dokładać procesory. Wniosek: skracaj część sekwencyjną. Prawo pomija koszt komunikacji, więc rzeczywistość jest jeszcze gorsza.",
-    "przyklad": "s = 10%, p = 8: S = 1/(0,1 + 0,9/8) ≈ 4,7. Nawet z tysiącem procesorów nie przekroczysz 10."
+    "przyklad": "$s = 0{,}1, \\quad p = 8$\n$S = \\dfrac{1}{s + \\frac{1-s}{p}} = \\dfrac{1}{0{,}1 + \\frac{0{,}9}{8}} \\approx 4{,}7$\n$p \\to \\infty$: $\\quad S \\to \\dfrac{1}{0{,}1} = 10$\nNawet z tysiącem procesorów nie przekroczysz 10."
   },
   {
     "rozdzial": "14. Przetwarzanie równoległe i rozproszone",
     "temat": "Prawo Gustafsona",
     "fakt": "gdy rozmiar zadania rośnie razem z liczbą procesorów, przyspieszenie rośnie prawie liniowo: S = p − s·(p−1); koryguje pesymizm Amdahla, który zakłada stały rozmiar zadania",
     "teoria": "Opisuje skalowanie słabe: więcej procesorów to większe zadanie w tym samym czasie. Tak używa się superkomputerów.",
-    "przyklad": "s = 10%, p = 8: S = 8 − 0,1·7 = 7,3. Prognoza pogody: 8 razy więcej procesorów to gęstsza siatka, a nie 8 razy szybsza ta sama prognoza."
+    "przyklad": "$s = 0{,}1, \\quad p = 8$\n$S = p - s(p - 1) = 8 - 0{,}1 \\cdot 7 = 7{,}3$\nPrognoza pogody: 8 razy więcej procesorów to gęstsza siatka, a nie 8 razy szybsza ta sama prognoza."
   },
   {
     "rozdzial": "14. Przetwarzanie równoległe i rozproszone",
@@ -1600,7 +1600,7 @@
     "temat": "Przyspieszenie i efektywność",
     "fakt": "przyspieszenie S = czas sekwencyjny / czas na p procesorach (idealnie p); efektywność E = S / p (idealnie 1)",
     "teoria": "Efektywność mówi, jaka część mocy nie poszła na komunikację, synchronizację i czekanie. S > p (superliniowe) zdarza się dzięki cache.",
-    "przyklad": "Program: 100 s na jednym procesorze, 20 s na ośmiu. S = 5, E = 5/8 = 62,5%."
+    "przyklad": "Program: 100 s na jednym procesorze, 20 s na ośmiu\n$S = \\dfrac{100}{20} = 5$\n$E = \\dfrac{S}{p} = \\dfrac{5}{8} = 62{,}5\\%$"
   },
   {
     "rozdzial": "14. Przetwarzanie równoległe i rozproszone",
@@ -1663,14 +1663,14 @@
     "temat": "Metoda najszybszego spadku",
     "fakt": "kierunek przeciwny do gradientu, a długość kroku dobierana minimalizacją wzdłuż tego kierunku; kolejne kierunki są prostopadłe, więc w wąskich dolinach 'zygzakuje'",
     "teoria": "Wersja ze stałym krokiem (gradient prosty) uczy sieci neuronowe. Za duży krok przeskakuje minimum, za mały wlecze się.",
-    "przyklad": "f(x) = x², start x = 4, stały krok 0,1: x ← x − 0,1·2x, czyli 4 → 3,2 → 2,56 → ... → 0. Z minimalizacją długości kroku trafiłby od razu w 0."
+    "przyklad": "$f(x) = x^2, \\quad f'(x) = 2x$, stały krok $0{,}1$\n$x_{n+1} = x_n - 0{,}1 \\cdot 2x_n = 0{,}8x_n$\n$x_0 = 4$\n$x_1 = 3{,}2$\n$x_2 = 2{,}56$\n$\\ldots \\to 0$\nZ minimalizacją długości kroku trafiłby od razu w 0."
   },
   {
     "rozdzial": "15. Optymalizacja",
     "temat": "Metoda Newtona (optymalizacja)",
     "fakt": "przybliża funkcję celu rozwinięciem Taylora 2. rzędu (gradient + hesjan) i skacze do minimum tej paraboli; bardzo szybka blisko minimum, ale hesjan jest kosztowny, a daleko od minimum metoda może się rozbiec",
     "teoria": "Zbieżność kwadratowa, funkcję kwadratową minimalizuje w jednym kroku. Żeby nie liczyć hesjanu, stosuje się metody quasi-Newtona, np. BFGS.",
-    "przyklad": "f(x) = (x − 3)² + 1, start x = 0: f' = −6, f'' = 2, więc x = 0 + 6/2 = 3. Minimum po jednym kroku."
+    "przyklad": "$f(x) = (x - 3)^2 + 1, \\quad x_0 = 0$\n$f'(0) = -6, \\quad f''(0) = 2$\n$x_1 = x_0 - \\dfrac{f'(x_0)}{f''(x_0)} = 0 + \\dfrac{6}{2} = 3$\nMinimum po jednym kroku, bo funkcja jest kwadratowa."
   },
   {
     "rozdzial": "15. Optymalizacja",
@@ -1698,7 +1698,7 @@
     "temat": "Metoda gradientów sprzężonych",
     "fakt": "nowy kierunek łączy antygradient z poprzednim kierunkiem, więc kierunki są sprzężone - brak zygzakowania; dla funkcji kwadratowej n zmiennych minimum w najwyżej n krokach; mało pamięci",
     "teoria": "Potrzebuje tylko gradientu i kilku wektorów, więc nadaje się do ogromnych zadań. Tak samo rozwiązuje się wielkie układy równań z macierzą symetryczną dodatnio określoną.",
-    "przyklad": "f = ½(x₁² + 10x₂²): najszybszy spadek zygzakuje przez wiele kroków, gradienty sprzężone trafiają w minimum w 2 krokach (n = 2). Układ Ku = F w MES z milionem niewiadomych."
+    "przyklad": "$f = \\tfrac12 \\left(x_1^2 + 10x_2^2\\right)$\nnajszybszy spadek: wiele kroków, zygzak\ngradienty sprzężone: najwyżej $n = 2$ kroki\nW MES tak rozwiązuje się układ $Ku = F$ z milionem niewiadomych."
   },
   {
     "rozdzial": "15. Optymalizacja",
@@ -1719,49 +1719,49 @@
     "temat": "Sformułowanie zadania optymalizacji",
     "fakt": "zmienne decyzyjne (co zmieniamy); funkcja celu (co minimalizujemy lub maksymalizujemy); ograniczenia (równościowe i nierównościowe); max f = −min(−f)",
     "teoria": "Poprawne sformułowanie to połowa rozwiązania i decyduje o doborze metody: liniowe czy nie, z ograniczeniami czy bez, ciągłe czy dyskretne.",
-    "przyklad": "Puszka o objętości 330 cm³: zmienne r i h, cel: minimum powierzchni 2πr² + 2πrh, ograniczenie πr²h = 330. Wynik: h = 2r."
+    "przyklad": "Puszka o objętości 330 cm³, zmienne: $r,\\ h$\ncel: $\\min\\ 2\\pi r^2 + 2\\pi r h$\nograniczenie: $\\pi r^2 h = 330$\nwynik: $h = 2r$"
   },
   {
     "rozdzial": "15. Optymalizacja",
     "temat": "Warunki optymalności",
     "fakt": "konieczny (funkcja gładka, bez ograniczeń): gradient = 0; wystarczający minimum lokalnego: dodatkowo hesjan dodatnio określony; hesjan nieokreślony = punkt siodłowy",
     "teoria": "Gradient zerowy sam nie wystarcza - może to być też maksimum lub siodło. W funkcji wypukłej minimum lokalne jest globalne.",
-    "przyklad": "f = x² + y²: gradient 0 w (0, 0), hesjan dodatni → minimum. f = x² − y²: gradient też 0 w (0, 0), ale to siodło. Dla x³ w zerze: ani minimum, ani maksimum."
+    "przyklad": "$f = x^2 + y^2$: $\\quad \\nabla f = (2x,\\ 2y) = 0$ w $(0;\\,0)$\n$H = \\begin{bmatrix} 2 & 0 \\\\ 0 & 2 \\end{bmatrix}$ dodatnio określony: minimum\n$f = x^2 - y^2$: gradient też 0 w $(0;\\,0)$\n$H = \\begin{bmatrix} 2 & 0 \\\\ 0 & -2 \\end{bmatrix}$ nieokreślony: siodło\nDla $x^3$ w zerze: ani minimum, ani maksimum."
   },
   {
     "rozdzial": "15. Optymalizacja",
     "temat": "Mnożniki Lagrange'a i warunki KKT",
     "fakt": "ograniczenia równościowe: szukamy punktu stacjonarnego L = f + λ·h; KKT dodaje ograniczenia nierównościowe g ≤ 0: mnożnik μ ≥ 0 oraz μ·g = 0 (ograniczenie działa albo jego mnożnik jest zerem)",
     "teoria": "Zamienia zadanie z ograniczeniami na układ równań. Mnożnik mówi, ile zyskamy, luzując ograniczenie. KKT są konieczne, gdy ograniczenia są regularne, a wystarczające w zadaniach wypukłych.",
-    "przyklad": "Min x² + y² przy x + y = 2: 2x + λ = 0 i 2y + λ = 0, więc x = y = 1. Geometrycznie: punkt prostej najbliższy zera."
+    "przyklad": "$\\min\\ x^2 + y^2$ przy $x + y = 2$\n$L = x^2 + y^2 + \\lambda(x + y - 2)$\n$2x + \\lambda = 0, \\quad 2y + \\lambda = 0 \\;\\Rightarrow\\; x = y$\n$x + y = 2 \\;\\Rightarrow\\; x = y = 1$\nGeometrycznie: punkt prostej najbliższy zera."
   },
   {
     "rozdzial": "15. Optymalizacja",
     "temat": "Programowanie liniowe",
     "fakt": "liniowa funkcja celu i liniowe ograniczenia; obszar dopuszczalny to wielościan, a jeśli optimum istnieje i ma on wierzchołki, to któryś z nich jest optymalny; metoda simpleks przechodzi po wierzchołkach",
     "teoria": "Planowanie produkcji, transport, mieszanki, diety. Gdy zmienne muszą być całkowite, zadanie staje się dużo trudniejsze.",
-    "przyklad": "Max 3x + 2y przy x + y ≤ 4, x ≤ 2, x, y ≥ 0. Wierzchołki: (0,0) → 0, (2,0) → 6, (2,2) → 10, (0,4) → 8. Najlepszy: x = 2, y = 2."
+    "przyklad": "$\\max\\ 3x + 2y$\n$x + y \\le 4, \\quad x \\le 2, \\quad x, y \\ge 0$\nWierzchołki:\n$(0;\\,0) \\to 0$\n$(2;\\,0) \\to 6$\n$(2;\\,2) \\to 10$ - najlepszy\n$(0;\\,4) \\to 8$"
   },
   {
     "rozdzial": "15. Optymalizacja",
     "temat": "Metoda złotego podziału",
     "fakt": "szuka minimum funkcji jednej zmiennej z jednym minimum w przedziale; każdy krok zostawia 0,618 długości przedziału i wymaga tylko JEDNEGO nowego obliczenia funkcji; nie potrzebuje pochodnej",
     "teoria": "Odpowiednik bisekcji, tyle że szuka minimum, a nie miejsca zerowego. Używana do wyboru długości kroku w metodach wielowymiarowych.",
-    "przyklad": "f(x) = (x−2)² na [0, 5]: punkty 1,91 i 3,09. f(1,91) < f(3,09), więc zostaje [0; 3,09]. Po 10 krokach przedział ma ok. 0,04."
+    "przyklad": "$f(x) = (x - 2)^2$ na $[0;\\,5]$\n$x_1 = 5 - 0{,}618 \\cdot 5 = 1{,}91$\n$x_2 = 0{,}618 \\cdot 5 = 3{,}09$\n$f(x_1) < f(x_2) \\;\\Rightarrow\\; [0;\\ 3{,}09]$\npo 10 krokach: $5 \\cdot 0{,}618^{10} \\approx 0{,}04$"
   },
   {
     "rozdzial": "15. Optymalizacja",
     "temat": "Metoda funkcji kary",
     "fakt": "ograniczenia wchodzą do funkcji celu jako kara za ich złamanie: F = f + r·Σ max(0, g)²; kara zewnętrzna: r stopniowo rośnie; bariera (kara wewnętrzna) nie pozwala wyjść z obszaru",
     "teoria": "Pozwala użyć zwykłych metod bez ograniczeń. Zbyt duże r od razu psuje uwarunkowanie, dlatego zwiększa się je stopniowo.",
-    "przyklad": "Min x² przy x ≥ 1: F = x² + r·max(0, 1−x)². Dla r = 1 wychodzi x = 0,5, dla r = 9 x = 0,9, dla r = 99 x = 0,99 → 1."
+    "przyklad": "$\\min\\ x^2$ przy $x \\ge 1$\n$F = x^2 + r \\cdot \\max(0,\\ 1 - x)^2$\nminimum: $x = \\dfrac{r}{1 + r}$\n$r = 1: \\quad x = 0{,}5$\n$r = 9: \\quad x = 0{,}9$\n$r = 99: \\quad x = 0{,}99 \\to 1$"
   },
   {
     "rozdzial": "15. Optymalizacja",
     "temat": "Symulowane wyżarzanie",
     "fakt": "metoda stochastyczna: lepsze rozwiązanie przyjmuje zawsze, gorsze z prawdopodobieństwem e^(−Δ/T); temperatura T stopniowo maleje, więc na końcu gorsze prawie nie przechodzą",
     "teoria": "Dzięki przyjmowaniu gorszych wydostaje się z minimów lokalnych. Wzorowane na wolnym studzeniu metalu. Pracuje na jednym rozwiązaniu, a algorytm genetyczny na populacji.",
-    "przyklad": "Trasa kuriera: zamień dwa miasta. Krócej - bierz. O 10 km dłużej przy T = 20: przyjmij z szansą e^(−0,5) ≈ 61%, a przy T = 2 już tylko 0,7%."
+    "przyklad": "Trasa kuriera: zamień dwa miasta. Krócej - bierz. O 10 km dłużej:\n$T = 20: \\quad P = e^{-10/20} \\approx 61\\%$\n$T = 2: \\quad P = e^{-10/2} \\approx 0{,}7\\%$\nIm zimniej, tym rzadziej przyjmujemy gorsze."
   },
   {
     "rozdzial": "16. Wizualizacja danych",
@@ -1775,14 +1775,14 @@
     "temat": "Głębia koloru",
     "fakt": "liczba bitów na piksel; 24-bit daje ok. 16,7 mln kolorów (RGB)",
     "teoria": "b bitów daje 2ᵇ kolorów. 8 bitów to 256 barw (np. odcienie szarości), 32 bity to 24 bity koloru i 8 bitów przezroczystości.",
-    "przyklad": "Obraz 1920×1080 w 24 bitach: 1920·1080·3 bajty ≈ 6,2 MB bez kompresji."
+    "przyklad": "Obraz 1920×1080 w 24 bitach (3 bajty na piksel):\n$1920 \\cdot 1080 \\cdot 3 \\approx 6{,}2 \\cdot 10^6$ B\nczyli ok. 6,2 MB bez kompresji"
   },
   {
     "rozdzial": "16. Wizualizacja danych",
     "temat": "Rozdzielczość (ppi)",
     "fakt": "liczba pikseli przypadająca na cal długości obrazu",
     "teoria": "Decyduje o ostrości wydruku i ekranu. Ta sama liczba pikseli na większej powierzchni daje mniejsze ppi. Do druku przyjmuje się ok. 300 ppi.",
-    "przyklad": "Zdjęcie 10×15 cm w 300 ppi wymaga ok. 1181×1772 pikseli. Zdjęcie 600×900 px w tym rozmiarze będzie już nieostre."
+    "przyklad": "Zdjęcie 10×15 cm w 300 ppi (cal = 2,54 cm):\n$\\dfrac{10}{2{,}54} \\cdot 300 \\approx 1181$ px\n$\\dfrac{15}{2{,}54} \\cdot 300 \\approx 1772$ px\nZdjęcie 600×900 px w tym rozmiarze będzie już nieostre."
   },
   {
     "rozdzial": "16. Wizualizacja danych",
@@ -1831,21 +1831,21 @@
     "temat": "Transformacje i współrzędne jednorodne",
     "fakt": "przesunięcie, obrót i skalowanie zapisane jako mnożenie macierzy 4×4; punkt dostaje czwartą współrzędną w = 1; kolejność ma znaczenie, bo mnożenie macierzy nie jest przemienne",
     "teoria": "Sam obrót i skalowanie mieszczą się w 3×3, a przesunięcie nie - stąd czwarta współrzędna. Wiele przekształceń składa się w jedną macierz.",
-    "przyklad": "Punkt (1, 0): obrót o 90°, potem przesunięcie o (2, 0) → (2, 1). W odwrotnej kolejności → (0, 3)."
+    "przyklad": "Punkt $(1;\\,0)$, obrót o 90° i przesunięcie o $(2;\\,0)$\nobrót, potem przesunięcie:\n$(1;\\,0) \\to (0;\\,1) \\to (2;\\,1)$\nprzesunięcie, potem obrót:\n$(1;\\,0) \\to (3;\\,0) \\to (0;\\,3)$\nPrzesunięcie jako macierz (2D):\n$\\begin{bmatrix} 1 & 0 & 2 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 1 \\end{bmatrix} \\begin{bmatrix} x \\\\ y \\\\ 1 \\end{bmatrix} = \\begin{bmatrix} x + 2 \\\\ y \\\\ 1 \\end{bmatrix}$"
   },
   {
     "rozdzial": "16. Wizualizacja danych",
     "temat": "Rzut równoległy i perspektywiczny",
     "fakt": "równoległy: promienie równoległe, wymiary i równoległość zachowane, brak głębi; perspektywiczny: promienie zbiegają się w oku, dalsze obiekty są mniejsze",
     "teoria": "Równoległy w rysunku technicznym i CAD, bo można z niego mierzyć. Perspektywiczny w grach i wizualizacjach, bo tak widzi człowiek.",
-    "przyklad": "x' = d·x/z: słup wysoki na 2 m w odległości 10 m wygląda dwa razy większy niż w odległości 20 m. Tory kolejowe zbiegają się na horyzoncie."
+    "przyklad": "$x' = \\dfrac{d \\cdot x}{z}$\nSłup wysoki na 2 m, $d = 1$:\n$z = 10$ m: $\\quad x' = \\tfrac{2}{10} = 0{,}2$\n$z = 20$ m: $\\quad x' = \\tfrac{2}{20} = 0{,}1$\nDwa razy dalej = dwa razy mniejszy. Tory kolejowe zbiegają się na horyzoncie."
   },
   {
     "rozdzial": "16. Wizualizacja danych",
     "temat": "Model oświetlenia Phonga",
     "fakt": "jasność punktu = składowa otoczenia (stała) + rozproszona (zależna od kąta między światłem a normalną, N·L) + odblask (R·V)ⁿ, im większe n, tym mniejszy i ostrzejszy",
     "teoria": "Tani, lokalny model: nie liczy sam z siebie cieni ani odbić innych obiektów. Czym innym jest CIENIOWANIE Phonga, czyli interpolacja normalnych.",
-    "przyklad": "Kreda: prawie sama składowa rozproszona. Bila: mocny odblask, n ok. 100. Światło padające pod kątem 60° do normalnej daje połowę jasności (cos 60° = 0,5)."
+    "przyklad": "$I = I_a + I_d\\,(N \\cdot L) + I_s\\,(R \\cdot V)^n$\nŚwiatło pod kątem 60° do normalnej:\n$N \\cdot L = \\cos 60^\\circ = 0{,}5$, połowa jasności\nKreda: prawie sama składowa rozproszona. Bila: mocny odblask, $n \\approx 100$."
   },
   {
     "rozdzial": "16. Wizualizacja danych",
@@ -1936,7 +1936,7 @@
     "temat": "Weryfikacja i walidacja modelu",
     "fakt": "weryfikacja: czy dobrze rozwiązujemy równania (zbieżność siatki, zadania ze znanym wynikiem); walidacja: czy to właściwe równania (porównanie z eksperymentem)",
     "teoria": "Kolorowy obraz z programu nie jest dowodem. Najpierw weryfikacja, potem walidacja. Kalibracja to dostrajanie parametrów i wymaga innych danych niż walidacja.",
-    "przyklad": "Belka wspornikowa: weryfikacja - ugięcie z MES zgodne ze wzorem FL³/(3EI). Walidacja - ugięcie prawdziwej belki zmierzone czujnikiem."
+    "przyklad": "Belka wspornikowa:\nweryfikacja - ugięcie z MES zgodne ze wzorem\n$\\delta = \\dfrac{F L^3}{3 E I}$\nwalidacja - ugięcie prawdziwej belki zmierzone czujnikiem"
   },
   {
     "rozdzial": "17. Narzędzia modelowania w inżynierii",

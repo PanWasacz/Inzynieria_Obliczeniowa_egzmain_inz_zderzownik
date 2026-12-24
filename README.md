@@ -34,6 +34,7 @@ Cloudflare Pages albo GitHub Pages (patrz „Publikacja strony” niżej).
   a w kolejne dni powtórki ustala SM-2 (zaległe mają pierwszeństwo przed nowymi).
 - „Już to umiem” od razu zalicza pojęcie do opanowanych; wróci sprawdzić po 21 dniach.
 - Pod faktem jest krótka teoria i przykład (pola `teoria` i `przyklad`, tylko na stronie).
+  W `przyklad` wzory pisze się w LaTeX-u między znakami `$`, każdy krok w osobnej linii.
 - Klawiatura: spacja odsłania fakt i przechodzi dalej, 1–4 to ocena, 5 to „Już to umiem”.
 
 Lokalnie (przeglądarka nie wczyta danych z `file://`):
@@ -43,7 +44,8 @@ python -m http.server 8000      # w folderze projektu, potem http://localhost:80
 node testy/srs.test.mjs         # test: SM-2 w JS liczy to samo co app/srs.py + kolejka kart
 ```
 
-Kroje pisma w `strona/fonty/` (Bricolage Grotesque, Onest) są na licencji OFL.
+Kroje pisma w `strona/fonty/` (Bricolage Grotesque, Onest) są na licencji OFL,
+a KaTeX 0.19.1 w `strona/katex/` (wzory) na licencji MIT.
 
 ## Instalacja
 

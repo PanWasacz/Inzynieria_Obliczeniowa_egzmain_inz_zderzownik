@@ -77,6 +77,9 @@ main { max-width: 1120px; margin: 0 auto; padding: 20px 28px 64px; outline: none
 .teoria { padding: 0 36px 14px; }
 .teoria p { margin: 0 0 18px; max-width: 66ch; }
 .teoria pre { margin: 0 0 18px; padding: 14px 16px; background: var(--bg); border-radius: 12px; font: .86rem/1.6 ui-monospace, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.wzory { margin: 0 0 18px; padding: 14px 16px; background: var(--bg); border-radius: 12px; }
+.teoria .wzory p { margin: 0; padding: 4px 0; overflow-x: auto; overflow-y: hidden; }
+.wzory .katex { font-size: 1.08em; }
 .stopka-nauki { display: flex; flex-wrap: wrap; gap: 10px; padding: 0 36px 32px; }
 .oceny { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 0 36px 10px; }
 .ocena { --k: var(--dobrze); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font: 600 1rem/1.4 Onest, sans-serif; color: var(--k); background: color-mix(in oklab, var(--k) 13%, var(--panel)); border: 0; border-radius: 13px; padding: 12px 8px; cursor: pointer; transition: background .15s; }
